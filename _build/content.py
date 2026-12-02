@@ -1,0 +1,144 @@
+# ICONICS Website – alle Inhalte an einer Stelle.
+# Texte hier ändern, dann `python3 _build/build.py` ausführen.
+import json, os
+_S = json.load(open(os.path.join(os.path.dirname(__file__), 'scraped.json'), encoding='utf-8'))
+
+SITE = {
+    'url': 'https://iconicsband.de',
+    'name': 'ICONICS',
+    'email': 'info@iconicsband.de',
+    'phone': '0176 55522914',
+    'phone_link': '+4917655522914',
+    'whatsapp': 'https://wa.me/4917655522914',
+    'street': 'Schützenstr. 17', 'zip': '76137', 'city': 'Karlsruhe',
+    'instagram': 'https://www.instagram.com/iconics.band',
+    'youtube': 'https://www.youtube.com/@ICONICS_BAND',
+    'spotify': 'https://open.spotify.com/playlist/5xG9tp369SOCX8Vrmmatmi',
+    # Formular -> gleiches Google-Apps-Script wie mickelaloeffel.de (landet in Monday)
+    'form_url': 'https://script.google.com/macros/s/AKfycbyCTqnsQ4g1HnYq5gJ4x_I5k250EEYOVr_IJGGp7PLwxjpchEzIJvg3474PqyKLtaYJDQ/exec',
+}
+
+NAV = [('Home', ''), ('Angebot', [('Firmenevents', 'unternehmen/'), ('Hochzeiten', 'hochzeiten/'), ('Sonstige Events', 'veranstaltungen/')]),
+       ('Musik', 'musik/'), ('Band', 'band/'), ('FAQ', 'faq/'), ('Kontakt', 'kontakt/')]
+
+LOGOS = [('logo-the-voice.svg', 'The Voice of Germany'), ('logo-das-fest.svg', 'Das Fest Karlsruhe'), ('logo-zdf.webp', 'ZDF Fernsehgarten'),
+         ('logo-die-neue-welle.webp', 'die neue welle'), ('logo-tsg-hoffenheim.webp', 'TSG Hoffenheim'), ('logo-sparkasse.webp', 'Sparkasse')]
+
+B = _S['bios']
+MEMBERS = [
+    {'name': 'Mickela Löffel', 'role': 'Vocals & Bandleitung', 'img': 'band-mickela-loeffel', 'quote': B['Mickela Löffel']['quote'],
+     'bio': 'Mickela Löffel ist die Sängerin und Bandleaderin von ICONICS. Sie hat an der renommierten Popakademie Baden-Württemberg Gesang und Songwriting studiert. Als Halbfinalistin von „The Voice of Germany“ begeisterte sie ein Millionenpublikum und stand seither unter anderem im ZDF Fernsehgarten und auf Festivals wie „Das Fest“ auf der Bühne. Mit ihrer ausdrucksstarken Stimme und viel Bühnenerfahrung verleiht sie jedem Event eine unverwechselbare Note.',
+     'social': [('Instagram', 'https://www.instagram.com/mickela_music'), ('TikTok', 'https://www.tiktok.com/@mickela_music')]},
+    {'name': 'Noah Deppler', 'role': 'Gitarre & Vocals', 'img': 'band-noah-deppler', 'quote': '', 'bio': B['Noah Deppler']['bio'],
+     'social': [('Instagram', 'https://www.instagram.com/noahdeppler')]},
+    {'name': 'Joshua Hunter', 'role': 'Piano & Keys', 'img': 'band-joshua-hunter', 'quote': '', 'bio': B['Joshua Hunter']['bio'],
+     'social': [('Instagram', 'https://www.instagram.com/joshys_music')]},
+    {'name': 'Oscar Lange-Bangs', 'role': 'Bass', 'img': 'band-oscar-lange-bangs', 'quote': '', 'bio': B['Oscar Lange-Bangs']['bio'],
+     'social': [('Instagram', 'https://www.instagram.com/_oscrrbangs')]},
+    {'name': 'Benjamin Braun', 'role': 'Schlagzeug', 'img': 'band-benjamin-braun', 'quote': '', 'bio': B['Benjamin Braun']['bio'],
+     'social': [('Instagram', 'https://www.instagram.com/benjamin_braun_drums'), ('TikTok', 'https://www.tiktok.com/@benjamin_braun_drums'), ('YouTube', 'https://www.youtube.com/@benjaminbraun7327')]},
+]
+
+TESTIMONIALS = [
+    {'tag': 'Hochzeit', 'who': 'Saskia & Anton Kleimann – Oberkirch', 'text': 'Mickela und Nico haben unsere Hochzeit im letzten Dezember einfach wunderbar begleitet. Nachdem uns sehr kurzfristig unsere Sängerin abgesprungen ist, haben wir die beiden auf eine Empfehlung hin angeschrieben. Nicht nur waren die beiden in der Kommunikation super schnell, sondern auch noch sehr nett und verständnisvoll. […] Am Tag selbst haben sie nicht nur wahnsinnig abgeliefert, sondern waren einfach zauberhafte Menschen und sehr flexibel. Abends haben sie dann für einen wunderbaren Übergang zur Party gesorgt und wir wurden noch Wochen später von unseren Gästen auf die beiden angesprochen.'},
+    {'tag': 'Hochzeit', 'who': 'Julia & Dennis Liebwein – Sinzheim', 'text': 'Mickela und Nico haben auf unserer Hochzeit gespielt und gesungen. Es war einfach ein atemberaubendes Highlight des Tages, wodurch vor allem bei uns als Brautpaar die Tränen die Augen erfüllt haben. Wir hätten keine besseren Musiker an unserer Hochzeit haben können. Beide sind einfach nur empfehlenswert und bereichern absolut jede Hochzeit!'},
+    {'tag': 'Geburtstag · Google', 'who': 'Stefan Happich', 'text': 'Wir hatten ICONICS für die Geburtstagsfeier meiner Frau gebucht. Die Band liebt und lebt, was sie machen. Vom Aufbau über Soundcheck war alles reibungslos. Schon mit dem ersten Lied haben sie uns in ihren Bann gezogen. Es war einfach klasse! Wir haben dann noch die Option gezogen, dass sie ein weiteres 4. Set für uns spielen, weil es einfach grandios war.'},
+    {'tag': 'Event · Google', 'who': 'Tim Zeller', 'text': 'Ich habe schon mehrfach mit der Partyband ICONICS zusammengearbeitet und sie sogar selbst zu einer Veranstaltung eingeladen – und ich kann nur sagen: absolut großartig! Gerade Mickela, die Lead-Sängerin, ist für mich ein echter Star. Die Band ist perfekt aufeinander abgestimmt, hat sichtlich Spaß am Spielen und steckt damit das ganze Publikum an.'},
+    {'tag': 'ICONICS GALA · Google', 'who': 'Chiara Rinck', 'text': 'Was für ein Abend! Wir waren am Freitag auf der Gala. Tolle Live-Musik, mega Stimmung und einfach richtig gute Vibes. Diese Band weiß einfach, wie man einen Abend unvergesslich macht. Absolute Empfehlung!'},
+    {'tag': 'ICONICS GALA · Google', 'who': 'Phil Do', 'text': 'Ich war am Freitag auf der ICONICS Gala, es war ein großartiges Event! Die Stimmen, die Musiker, die Atmosphäre … eine absolute Spitzenband. Ich habe den Abend sehr genossen.'},
+    {'tag': 'Google', 'who': 'Melissa B.', 'text': 'Richtig tolle Band! Die Musiker sind außerdem unglaublich sympathisch und bereichern jede Feier. Gute Stimmung garantiert!'},
+    {'tag': 'Google', 'who': 'Annika Pierce-Saunderson', 'text': 'Sympathische Mitglieder, die echt coole und gute Musik machen. Verbreiten gute Laune, die Sängerin verbreitet eine Hammer Stimmung!'},
+]
+GOOGLE_REVIEWS = 'https://maps.app.goo.gl/NeJtsQLxhuupAxWi9'
+
+VIDEOS = [('dN2RD29eckA', 'The Climb – Miley Cyrus (ICONICS Live-Cover)'), ('a6jrqk-kDvg', 'Best of Both Worlds – Hannah Montana (ICONICS Cover)')]
+AUDIO = [('iconics-raise-your-glass.m4a', 'Raise Your Glass – P!nk'), ('iconics-bitch.m4a', 'Bitch – Meredith Brooks')]
+
+SETLIST = ['Alcazar – Crying at the Discoteque', 'Amy Winehouse – Back to Black', 'Avril Lavigne – Sk8er Boi', 'Backstreet Boys – Everybody', 'Beyoncé – Texas Hold’em', 'Billie Eilish – Bad Guy', 'Black Eyed Peas – I Gotta Feeling', 'Blues Brothers – Everybody Needs Somebody to Love', 'Britney Spears – Baby One More Time', 'BTS – Dynamite', 'Camila Cabello – Bam Bam', 'Cascada – Evacuate the Dancefloor', 'Céline Dion – I’m Alive', 'Depeche Mode – Enjoy the Silence', 'Die Ärzte – Männer sind Schweine', 'Die Atzen – Das geht ab', 'Eagles – Hotel California', 'Echt – Du trägst keine Liebe in dir', 'Elton John – I’m Still Standing', 'Elvis Presley – Burning Love', 'Fleetwood Mac – Go Your Own Way', 'Hannah Montana – The Best of Both Worlds', 'High School Musical – Breaking Free', 'Irene Cara – Flashdance', 'Jackson 5 – I Want You Back', 'Jessie J – Domino', 'Juli – Geile Zeit', 'Katy Perry – Hot N Cold', 'Kiss – I Was Made for Lovin’ You', 'Klaus Lage – 1000 und 1 Nacht', 'Lady Gaga – Born This Way', 'Liquido – Narcotic', 'Lucilectric – Mädchen', 'Madonna – Hung Up', 'Manfred Mann’s Earth Band – Blinded by the Light', 'Maroon 5 – Moves Like Jagger', 'Meredith Brooks – Bitch', 'MGMT – Kids', 'Michael Sembello – Maniac', 'Münchener Freiheit – Ohne Dich', 'Nena – Irgendwie, irgendwo, irgendwann', 'Owl City – Fireflies', 'Phil Collins – So ein Mann', 'P!nk – Raise Your Glass', 'Prince – Purple Rain', 'Pur – Ich liebe dich', 'Rihanna – We Found Love', 'Rio Reiser – König von Deutschland', 'Sido – Bilder im Kopf', 'Spider Murphy Gang – Skandal', 'Taylor Swift – Shake It Off', 'The Disco Boys – For You', 'The Rolling Stones – Start Me Up', 'Tina Turner – The Best', 'Die Toten Hosen – Schrei nach Liebe', 'Toto – Hold the Line', 'U2 – I Still Haven’t Found What I’m Looking For', 'Van Halen – Jump', 'Whitney Houston – How Will I Know', 'Wir sind Helden – Guten Tag']
+
+STEPS = [('Anfrage & Beratung', 'Ihr teilt uns die Eckdaten eures Events mit, wir beraten euch persönlich und erstellen das passende musikalische Konzept. Ob dezente Hintergrundmusik, stilvolle Dinner-Begleitung oder mitreißende Partyband: Wir finden die Lösung, die zu euch passt.'),
+         ('Planung & Abstimmung', 'Gemeinsam klären wir alle Details: Setlist, Ablauf, Technik. Ihr braucht zusätzlich Moderation, weitere Musiker oder eine komplette Techniklösung? Kein Problem, wir passen unser Angebot individuell an.'),
+         ('Live mit Gänsehaut-Garantie', 'Am Tag selbst sorgen wir für eine zuverlässige, reibungslose Umsetzung: professioneller Sound, erstklassige Musiker und eine Show, die eure Gäste begeistert. Ihr lehnt euch zurück, wir kümmern uns um den Rest.')]
+STEP_AFTER = ('After-Event-Service', 'Ihr möchtet euer Event noch einmal erleben oder braucht Mitschnitte für Marketing und Social Media? Auf Wunsch gibt es professionelle Aufnahmen eures Abends, perfekt für interne Highlights oder eure Außendarstellung.')
+
+FAQ = _S['faq']  # 27 Fragen von der alten Seite
+FAQ_GENERAL, FAQ_BUSINESS, FAQ_WEDDING = FAQ[:12], FAQ[12:20], FAQ[20:27]
+
+PROMISE = ['Professionelle Live-Musik', 'Flexible Besetzung', 'Reibungslose Organisation', 'Unvergessliche Atmosphäre']
+
+OFFERS = {
+ 'hochzeiten': {
+  'title': 'Hochzeitsband in Karlsruhe, Heidelberg, Stuttgart, Mannheim | ICONICS',
+  'desc': 'Emotionale Live-Musik zur Trauung, Sektempfang, Dinner oder Party? ICONICS spielt als Duo, Trio oder Band. Finde heraus, ob euer Termin noch frei ist.',
+  'eyebrow': 'Hochzeiten', 'h1': 'Deine Hochzeit', 'img': 'hochzeit-brautpaar',
+  'intro': 'Mit ICONICS wird eure Hochzeit musikalisch unvergesslich. Ob gefühlvolle Balladen zur Trauung, entspannte Lounge-Musik zum Dinner oder eine mitreißende Party-Show: Wir sorgen in jedem Moment für die passende Stimmung und begleiten euren großen Tag mit einem maßgeschneiderten Musikkonzept.',
+  'cards': [('Sektempfang', 'Beginnt eure Feier stilvoll: Mit Akustik-Arrangements schaffen wir die perfekte Atmosphäre für einen entspannten Empfang, bei dem sich eure Gäste auf den besonderen Tag einstimmen.', 'iconics-saengerin-live'),
+            ('Trauung', 'Emotionale Musik für den schönsten Moment eures Lebens. Das ICONICS DUO begleitet eure Trauung mit gefühlvollen Interpretationen, live und mit Gänsehaut-Garantie.', 'hochzeit-location-garten'),
+            ('Hochzeitsparty', 'Feiert ausgelassen mit der ICONICS BAND! Mit mitreißenden Hits und energiegeladener Performance verwandeln wir eure Party in eine Nacht, die euch und euren Gästen lange in Erinnerung bleibt.', 'iconics-band-buehne')],
+  'adv': [('Jeder Moment mit Musik', 'Eure Hochzeit besteht aus vielen besonderen Momenten, und wir untermalen sie: Balladen zur Trauung, Lounge beim Dinner, Partyhits am Abend.'),
+          ('Hauptberufliche Musiker', 'Unsere Band besteht aus erfahrenen Musikern, die auf großen Bühnen spielen und genau wissen, wie man euch und eure Gäste begeistert.'),
+          ('Volle Tanzfläche', 'Mit den größten Hits der letzten Jahrzehnte und aktuellen Songs bringen wir alle Generationen zusammen, die Tanzfläche bleibt nie leer.'),
+          ('Entspannt planen', 'Von der Songauswahl bis zur Technik kümmern wir uns um den musikalischen Part, damit ihr euren Tag sorgenfrei genießen könnt.'),
+          ('Alles aus einer Hand', 'Technik, Licht oder Moderation? Wir stellen individuelle Pakete zusammen, abgestimmt auf eure Location und eure Wünsche.'),
+          ('Erinnerungen für immer', 'Mit professionellen Mitschnitten oder Highlights für euer Hochzeitsvideo erlebt ihr eure Momente immer wieder.')],
+  'faq': FAQ_WEDDING, 'after': False},
+ 'unternehmen': {
+  'title': 'Live-Band für Firmenfeiern, Business Events, Tagungen & Galas | ICONICS',
+  'desc': 'Professionelle Live-Band für dein Unternehmen: ICONICS spielt die größten Hits auf Firmenfeier, Messe, Jubiläum, Weihnachtsfeier oder Gala. Jetzt unverbindlich anfragen.',
+  'eyebrow': 'Firmenevents', 'h1': 'Dein Firmenevent', 'img': 'iconics-firmenevent-buehne',
+  'intro': 'ICONICS macht euer Firmenevent zu einem Erlebnis, über das man noch lange spricht. Unsere professionellen Musiker sorgen für erstklassigen Sound, ob dezente Lounge-Musik, stilvolle Dinner-Begleitung oder mitreißende Party-Show. Mit flexiblen Konzepten und reibungsloser Organisation.',
+  'cards': [('Jubiläen', 'Feiert euer Firmenjubiläum mit ICONICS: Elegante Begleitung und mitreißende Hits schaffen eine Atmosphäre, die Kollegen und Gäste begeistert.', 'iconics-liveband-auftritt'),
+            ('Tagungen & Messen', 'Ob dezente Hintergrundmusik oder energiegeladene Showeinlage: ICONICS setzt eure Veranstaltung in Szene und beeindruckt Gäste und Geschäftspartner.', 'iconics-keyboard'),
+            ('Weihnachtsfeiern', 'Stimmungsvolle Klassiker und mitreißende Partyhits: ICONICS bringt festliche Stimmung und beste Unterhaltung auf eure Weihnachtsfeier.', 'iconics-band-neon')],
+  'adv': [('Erstklassige Musiker', 'Erfahrene, hauptberufliche Musiker sorgen für erstklassigen Sound und eine mitreißende Show, abgestimmt auf euer Event.'),
+          ('Individuell abgestimmt', 'Dezente Dinner-Musik, Lounge-Atmosphäre oder Party: Wir passen Repertoire, Lautstärke und Timing an euer Format an.'),
+          ('Zuverlässig von A bis Z', 'Von der ersten Anfrage bis zur letzten Note arbeiten wir professionell und sorgen für einen stressfreien Ablauf.'),
+          ('Mehr als Musik', 'Zusätzliche Musiker, Background-Sänger, Technik, Moderation oder Mitschnitte für Marketing und Social Media: alles möglich.'),
+          ('Gäste, die schwärmen', 'Musik schafft Emotionen, und wir sorgen dafür, dass eure Gäste noch lange über diesen Abend sprechen.'),
+          ('Eindruck, der bleibt', 'Eine professionelle Live-Band hebt euer Event auf das nächste Level, stilvoll und hochwertig, für Kunden, Partner und Team.')],
+  'faq': FAQ_BUSINESS, 'after': True},
+ 'veranstaltungen': {
+  'title': 'Partyband für Geburtstage, Vereinsfeste & private Feiern | ICONICS',
+  'desc': 'Geburtstag, Vereinsfest, Stadtfest oder Charity-Event: ICONICS liefert die perfekte Live-Musik für jede Feier in Karlsruhe, Stuttgart und Umgebung. Jetzt anfragen.',
+  'eyebrow': 'Sonstige Events', 'h1': 'Dein Event', 'img': 'iconics-band-buehne',
+  'intro': 'ICONICS macht deine Feier zu einem unvergesslichen Erlebnis. Unsere professionellen Musiker sorgen für die passende Stimmung, ob dezente Hintergrundmusik, stimmungsvolle Abendbegleitung oder mitreißende Party-Show. Mit flexiblen Programmen und reibungsloser Organisation.',
+  'cards': [('Geburtstage', 'Eine Geburtstagsparty, von der noch lange gesprochen wird: abwechslungsreiches Repertoire, energiegeladene Performance und echte Live-Emotion.', 'iconics-gitarre-live'),
+            ('Vereinsfeste', 'Ob Sportverein, Kulturfest oder Gemeindeveranstaltung: Wir bringen Stimmung auf die Bühne und sorgen für ein Fest, das in Erinnerung bleibt.', 'iconics-liveband-auftritt'),
+            ('Charity-Events', 'Stilvolle, emotionale Musik für eine inspirierende Atmosphäre. Live-Musik macht eure Veranstaltung berührend und einzigartig.', 'mickela-loeffel-gesang')],
+  'adv': [('Erstklassige Musiker', 'Erfahrene, hauptberufliche Musiker sorgen für erstklassigen Sound und eine mitreißende Show.'),
+          ('Individuell abgestimmt', 'Ob Hintergrundmusik beim Essen oder Party bis spät in die Nacht: Wir passen uns eurer Feier an.'),
+          ('Zuverlässig von A bis Z', 'Von der ersten Anfrage bis zur letzten Note arbeiten wir professionell und sorgen für einen stressfreien Ablauf.'),
+          ('Mehr als Musik', 'Zusätzliche Musiker, Technik, Licht, Moderation oder Mitschnitte: Wir stellen das passende Paket für eure Feier zusammen.'),
+          ('Gäste, die schwärmen', 'Musik schafft Emotionen, und wir sorgen dafür, dass eure Gäste noch lange über diesen Abend sprechen.'),
+          ('Für jede Größe', 'Vom Duo für den kleinen Rahmen bis zur vollen Band für hunderte Gäste: Die Besetzung richtet sich nach eurer Feier.')],
+  'faq': FAQ_GENERAL[:6], 'after': True},
+}
+
+CITIES = {
+ 'karlsruhe': {'name': 'Karlsruhe', 'img': 'hochzeit-location-schloss',
+  'local_h': 'Karlsruhe ist unser Zuhause.',
+  'local': 'ICONICS ist in Karlsruhe zuhause. Für euch heißt das: kurze Wege, persönliche Vorgespräche und eine Band, die die Locations der Region kennt. Ob Trauung mit Blick aufs Schloss, Feier auf einem Weingut am Turmberg in Durlach oder Scheunenhochzeit im Umland: Wir bringen auf Wunsch die komplette Ton- und Lichttechnik mit und stimmen Aufbau und Ablauf direkt mit eurer Location ab.',
+  'near': 'Durlach, Ettlingen, Bruchsal, Rastatt, Stutensee, Rheinstetten'},
+ 'mannheim': {'name': 'Mannheim', 'img': 'hochzeit-location-ballsaal',
+  'local_h': 'Mannheim: unsere musikalische Heimat.',
+  'local': 'Mehrere ICONICS-Musiker haben an der Popakademie Baden-Württemberg und der Musikhochschule Mannheim studiert oder studieren dort noch. Die Stadt der Musik ist für uns deshalb mehr als ein Auftrittsort. Ob festlicher Saal in der Quadratestadt, Industrie-Location im Hafen oder Weingut an der Bergstraße: Wir spielen in der gesamten Rhein-Neckar-Region und sind von Karlsruhe aus schnell bei euch.',
+  'near': 'Ludwigshafen, Heidelberg, Weinheim, Schwetzingen, Viernheim, Speyer'},
+ 'stuttgart': {'name': 'Stuttgart', 'img': 'hochzeit-location-saal',
+  'local_h': 'Stuttgart: Weinberge, Schlösser, Stadtflair.',
+  'local': 'Stuttgart verbindet Weinkultur, historische Schlösser und moderne Eventlocations, und für jede davon gibt es die passende Besetzung. Zur Trauung in den Weinbergen reicht oft unser Duo, für die Party im Festsaal kommt die volle Band. Wir kennen die Anforderungen größerer Locations, bringen bei Bedarf eigene Technik mit und stimmen uns mit Hochzeitsplanern und DJs ab.',
+  'near': 'Esslingen, Ludwigsburg, Böblingen, Sindelfingen, Waiblingen, Leonberg'},
+ 'baden-baden': {'name': 'Baden-Baden', 'img': 'hochzeit-location-ballsaal',
+  'local_h': 'Baden-Baden: Eleganz trifft Schwarzwald.',
+  'local': 'Grandhotels, Kurhaus, Lichtentaler Allee und der Schwarzwald direkt vor der Tür: Wer in Baden-Baden heiratet, legt Wert auf einen stilvollen Rahmen. Genau dafür ist ICONICS gemacht. Elegante Akustik-Sets für Empfang und Dinner, danach eine Party-Show, die den festlichen Rahmen sprengt. Von Karlsruhe aus sind wir in rund einer halben Stunde bei euch.',
+  'near': 'Rastatt, Gaggenau, Bühl, Sinzheim, Iffezheim, Gernsbach'},
+ 'heidelberg': {'name': 'Heidelberg', 'img': 'hochzeit-location-schloss',
+  'local_h': 'Heidelberg: Romantik wie gemalt.',
+  'local': 'Schloss, Alte Brücke, Neckar und Altstadt: Heidelberg ist eine Kulisse, die nach großer Musik verlangt. Bei historischen Locations mit besonderen Bedingungen klären wir Aufbau, Lautstärke und Ablauf vorab mit dem Haus, damit am Tag selbst alles sitzt. Ob Trauung im Grünen an der Bergstraße oder Party im Festsaal: Wir spielen drinnen wie draußen.',
+  'near': 'Mannheim, Schwetzingen, Wiesloch, Leimen, Neckargemünd, Sinsheim'},
+ 'pforzheim': {'name': 'Pforzheim', 'img': 'hochzeit-location-garten',
+  'local_h': 'Pforzheim: Goldstadt am Tor zum Schwarzwald.',
+  'local': 'Zwischen Enz, Nordschwarzwald und Kraichgau gibt es wunderschöne Orte zum Heiraten, von der Gartenlocation bis zum festlichen Saal. Pforzheim liegt nur rund eine halbe Stunde von unserem Zuhause in Karlsruhe entfernt, ihr bekommt also eine Band aus der Region, die eure Location gerne vorab kennenlernt und den Abend mit euch Schritt für Schritt plant.',
+  'near': 'Mühlacker, Calw, Bad Liebenzell, Neuenbürg, Bretten, Bad Wildbad'},
+}
+
+REGION = ['Karlsruhe', 'Stuttgart', 'Mannheim', 'Heidelberg', 'Baden-Baden', 'Pforzheim', 'Freiburg', 'Heilbronn', 'Ulm', 'Ludwigsburg', 'Esslingen', 'Tübingen', 'Reutlingen', 'Konstanz', 'Ludwigshafen', 'Speyer', 'Landau', 'Mainz', 'Kaiserslautern', 'Worms', 'Trier', 'Koblenz', 'München', 'Nürnberg', 'Augsburg', 'Würzburg']

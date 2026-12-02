@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://iconicsband.de/sitemap.xml

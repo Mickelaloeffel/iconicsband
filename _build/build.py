@@ -1,0 +1,313 @@
+#!/usr/bin/env python3
+# Baut alle Seiten der ICONICS-Website aus content.py. Aufruf: python3 _build/build.py
+import os, sys, json, html as H, datetime
+sys.path.insert(0, os.path.dirname(__file__))
+from content import *
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TODAY = datetime.date.today().isoformat()
+PAGES = []  # für sitemap
+e = H.escape
+
+def img(name, alt, cls='', lazy=True, w=None, h=None):
+    a = f' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
+    return f'<img src="{{R}}assets/img/{name}.webp" alt="{e(alt)}"{a}{f" class={cls}" if cls else ""}>'
+
+def btn_anfrage(label='Band buchen', pre='', cls='btn'):
+    return f'<a href="{{R}}kontakt/#anfrage" class="{cls}" data-anfrage="{pre}">{label}</a>'
+
+def header(cur):
+    items = []
+    for label, t in NAV:
+        if isinstance(t, list):
+            sub = ''.join(f'<a href="{{R}}{u}">{l}</a>' for l, u in t)
+            items.append(f'<div class="dd"><button aria-haspopup="true">{label} ▾</button><div class="menu">{sub}</div></div>')
+        else:
+            items.append(f'<a href="{{R}}{t}"{" class=on" if cur is not None and t == cur else ""}>{label}</a>')
+    mob = []
+    for label, t in NAV:
+        if isinstance(t, list):
+            mob += [f'<a class="sub" href="{{R}}{u}">{l}</a>' for l, u in t]
+        else:
+            mob.append(f'<a href="{{R}}{t}">{label}</a>')
+    return f'''<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="hdr"><div class="wrap">
+<a href="{{R}}" class="logo" aria-label="ICONICS Startseite"><img src="{{R}}assets/img/iconics-logo.svg" alt="ICONICS" width="98" height="30"></a>
+<nav class="nav" aria-label="Hauptnavigation">{"".join(items)}</nav>
+{btn_anfrage()}
+<button class="burger" data-menu aria-label="Menü öffnen">☰</button>
+</div></header>
+<nav class="mnav" id="mnav" aria-label="Mobile Navigation"><button class="x" data-menu aria-label="Menü schließen">×</button>{"".join(mob)}{btn_anfrage("Band buchen")}</nav>'''
+
+def footer():
+    off = ''.join(f'<li><a href="{{R}}{u}">{l}</a></li>' for l, u in NAV[1][1])
+    orte = ''.join(f'<li><a href="{{R}}hochzeitsband-{k}/">Hochzeitsband {c["name"]}</a></li>' for k, c in CITIES.items())
+    return f'''<footer><div class="wrap"><div class="cols">
+<div><img src="{{R}}assets/img/iconics-logo.svg" alt="ICONICS" width="120" height="37" loading="lazy" style="height:34px;width:auto;margin-bottom:16px">
+<p>Live-Band für Hochzeiten, Firmenfeiern und Events aus Karlsruhe. Vom Duo bis zur großen Band.</p>
+<ul style="margin-top:14px"><li><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></li><li><a href="tel:{SITE["phone_link"]}">{SITE["phone"]}</a></li><li><a href="{SITE["instagram"]}" rel="noopener" target="_blank">Instagram</a> · <a href="{SITE["youtube"]}" rel="noopener" target="_blank">YouTube</a></li></ul></div>
+<div><h4>Angebot</h4><ul>{off}<li><a href="{{R}}musik/">Musik & Setlist</a></li><li><a href="{{R}}band/">Die Band</a></li></ul></div>
+<div><h4>Orte</h4><ul>{orte}</ul></div>
+<div><h4>Infos</h4><ul><li><a href="{{R}}faq/">FAQ</a></li><li><a href="{{R}}kontakt/">Kontakt</a></li><li><a href="{{R}}iconics-gala-2026/">ICONICS GALA</a></li><li><a href="{{R}}impressum/">Impressum</a></li><li><a href="{{R}}datenschutz/">Datenschutz</a></li></ul></div>
+</div><div class="bottom"><span>© {datetime.date.today().year} ICONICS · Karlsruhe</span><span>Fotos: Martin Krubasik</span></div></div></footer>
+<a class="wa" href="{SITE["whatsapp"]}" target="_blank" rel="noopener">WhatsApp</a>'''
+
+def radio(name, opts, req=True):
+    return '<div class="opts">' + ''.join(f'<label><input type="radio" name="{name}" value="{o}"{" required" if req and i == 0 else ""}> {o}</label>' for i, o in enumerate(opts)) + '</div>'
+
+def modal():
+    nav = lambda back=True, last=False: '<p class="msg"></p><div class="wnav">' + ('<button type="button" class="btn ghost" data-back>Zurück</button>' if back else '<span></span>') + ('<button type="submit" class="btn">Anfrage senden</button>' if last else '<button type="button" class="btn" data-next>Weiter</button>') + '</div>'
+    teile = ''.join(f'<label><input type="checkbox" name="teile" value="{t}"> {t}</label>' for t in ['Trauung', 'Sektempfang', 'Dinner', 'Party'])
+    return f'''<div class="modal" id="anfrage" role="dialog" aria-modal="true" aria-labelledby="anfrageT" data-url="{SITE["form_url"]}"><div class="mbox">
+<button class="x" aria-label="Schließen">×</button><span class="eyebrow">Unverbindlich anfragen</span><h2 id="anfrageT" style="font-size:1.6rem">Band buchen</h2>
+<div class="prog"><i style="width:25%"></i></div><form novalidate>
+<div class="ws on"><h3>Was feiert ihr?</h3><p class="hint">Schritt 1 von 4</p>{radio("anlass", ["Hochzeit", "Firmenevent", "Geburtstag / Privatfeier", "Sonstiges Event"])}{nav(False)}</div>
+<div class="ws"><h3>Wann und wo?</h3><p class="hint">Schritt 2 von 4</p>
+<div class="fld"><label for="f-datum">Datum *</label><input id="f-datum" type="date" name="datum" required></div>
+<div class="fld"><label for="f-ort">Ort / Location *</label><input id="f-ort" name="ort" required placeholder="z. B. Karlsruhe, Schlosshotel"></div>
+<div class="fld"><label for="f-gaeste">Anzahl Gäste</label><input id="f-gaeste" name="gaeste" inputmode="numeric" placeholder="ca. 120"></div>{nav()}</div>
+<div class="ws"><h3>Welche Besetzung?</h3><p class="hint">Schritt 3 von 4 · Wir beraten euch gerne, wenn ihr unsicher seid.</p>
+{radio("besetzung", ["Duo", "Trio", "Volle Band", "Weiß ich noch nicht"])}
+<p class="hint" style="margin:18px 0 10px">Musik gewünscht für (optional):</p><div class="opts">{teile}</div>
+<div class="fld" style="margin-top:16px"><label for="f-budget">Budget (optional)</label><input id="f-budget" name="budget" placeholder="z. B. 2.500 €"></div>{nav()}</div>
+<div class="ws"><h3>Wie erreichen wir euch?</h3><p class="hint">Schritt 4 von 4</p>
+<div class="fld"><label for="f-name">Name *</label><input id="f-name" name="name" required autocomplete="name"></div>
+<div class="fld"><label for="f-email">E-Mail *</label><input id="f-email" type="email" name="email" required autocomplete="email"></div>
+<div class="fld"><label for="f-tel">Telefon</label><input id="f-tel" type="tel" name="telefon" autocomplete="tel"></div>
+<div class="fld"><label for="f-msg">Nachricht</label><textarea id="f-msg" name="nachricht" placeholder="Was ist euch wichtig? Wunschsongs, Ablauf, Fragen …"></textarea></div>
+<label class="small" style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" required style="margin-top:4px"> Ich habe die <a href="{{R}}datenschutz/" target="_blank">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden.</label>{nav(True, True)}</div>
+<div class="ws"><h3>Danke für eure Anfrage!</h3><p style="margin-top:12px">Wir melden uns in der Regel innerhalb von 48 Stunden mit einem individuellen Angebot. Eilig? Ruft uns an unter <a href="tel:{SITE["phone_link"]}">{SITE["phone"]}</a>.</p></div>
+</form></div></div>'''
+
+def org_schema():
+    return {"@type": "MusicGroup", "@id": SITE['url'] + "/#band", "name": "ICONICS", "url": SITE['url'] + "/",
+            "logo": SITE['url'] + "/assets/img/iconics-logo.svg", "image": SITE['url'] + "/assets/img/iconics-band-live-hero.webp",
+            "description": "Live-Band aus Karlsruhe für Hochzeiten, Firmenfeiern und Events. Als Duo, Trio oder volle Band buchbar.",
+            "genre": ["Pop", "Rock", "Soul", "Disco"], "email": SITE['email'], "telephone": SITE['phone_link'],
+            "address": {"@type": "PostalAddress", "streetAddress": SITE['street'], "postalCode": SITE['zip'], "addressLocality": SITE['city'], "addressRegion": "Baden-Württemberg", "addressCountry": "DE"},
+            "areaServed": REGION[:12] + ["Deutschland"],
+            "member": [{"@type": "Person", "name": m['name'], "roleName": m['role']} for m in MEMBERS],
+            "sameAs": [SITE['instagram'], SITE['youtube']]}
+
+def faq_schema(items):
+    return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f['q'], "acceptedAnswer": {"@type": "Answer", "text": f['a']}} for f in items]}
+
+def page(path, title, desc, body, cur='', schema=None, ogimg='iconics-band-live-hero', noindex=False):
+    depth = path.count('/')
+    R = '../' * depth
+    url = SITE['url'] + '/' + path
+    graph = [org_schema()] + (schema or [])
+    ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+    doc = f'''<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}">
+{'<meta name="robots" content="noindex,follow">' if noindex else ''}<link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="ICONICS">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE['url']}/assets/img/{ogimg}.webp"><meta name="theme-color" content="#141617">
+<link rel="icon" type="image/svg+xml" href="{{R}}favicon.svg"><link rel="preload" href="{{R}}assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{R}}assets/site.css?v={TODAY}">
+<script type="application/ld+json">{ld}</script></head>
+<body>{header(cur)}
+<main id="main">{body}</main>
+{footer()}{modal()}
+<script src="{{R}}assets/site.js?v={TODAY}" defer></script></body></html>'''
+    doc = doc.replace('{R}', R)
+    out = os.path.join(ROOT, path, 'index.html') if path else os.path.join(ROOT, 'index.html')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, 'w', encoding='utf-8').write(doc)
+    if not noindex: PAGES.append(path)
+
+# ---------- Bausteine ----------
+def hero(eyebrow, h1, lead, image, btns, sub=True, alt=''):
+    return f'''<section class="hero{' sub' if sub else ''} center">{img(image, alt or h1, lazy=False)}<div class="wrap">
+<span class="eyebrow">{eyebrow}</span><h1>{h1}</h1><p class="lead">{lead}</p><div class="btns">{btns}</div></div></section>'''
+
+def logos():
+    return '<section style="padding:30px 0 10px"><div class="wrap"><p class="logos-label">Bekannt aus & gespielt für</p><div class="logos">' + ''.join(
+        f'<img src="{{R}}assets/img/{f}" alt="{a}" loading="lazy">' for f, a in LOGOS) + '</div></div></section>'
+
+def sec_head(eyebrow, h2, lead='', center=True):
+    return f'<div class="sec-head{" center" if center else ""}"><span class="eyebrow">{eyebrow}</span><h2>{h2}</h2>{f"<p class=lead>{lead}</p>" if lead else ""}</div>'
+
+def members(full=False):
+    cards = []
+    for m in MEMBERS:
+        soc = ' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in m['social'])
+        q = f'<blockquote>„{m["quote"]}“</blockquote>' if full and m['quote'] else ''
+        bio = f'<p class="bio">{m["bio"]}</p>' if full else ''
+        cards.append(f'<article class="member">{img(m["img"], m["name"] + " – " + m["role"] + " bei ICONICS")}<div class="in"><h3>{m["name"]}</h3><span class="role">{m["role"]}</span>{q}{bio}<div class="soc">{soc}</div></div></article>')
+    return f'<div class="grid {"g3" if full else "g5"}">' + ''.join(cards) + '</div>'
+
+def testimonials(n=6, wedding_first=False):
+    ts = TESTIMONIALS if wedding_first else [TESTIMONIALS[i] for i in (3, 4, 0, 2, 1, 5, 6, 7) if i < len(TESTIMONIALS)]
+    cards = ''.join(f'<figure class="quote"><span class="tag">{t["tag"]}</span><span class="stars" aria-label="5 von 5 Sternen">★★★★★</span><p>{t["text"]}</p><figcaption class="who">{t["who"]}</figcaption></figure>' for t in ts[:n])
+    return f'<div class="grid g3">{cards}</div><div class="btns" style="justify-content:center"><a class="btn ghost" href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">Alle Bewertungen auf Google</a></div>'
+
+def video(vid, title):
+    return f'<div><div class="yt" data-id="{vid}" data-title="{e(title)}" role="button" tabindex="0" aria-label="Video abspielen: {e(title)}"><img src="{{R}}assets/img/yt-{vid}.jpg" alt="{e(title)}" loading="lazy"><div class="play"><span></span></div></div><p class="yt-cap">{title}</p><p class="yt-note">Beim Abspielen wird eine Verbindung zu YouTube hergestellt.</p></div>'
+
+def videos():
+    return '<div class="grid g2">' + ''.join(video(v, t) for v, t in VIDEOS) + '</div>'
+
+def audio():
+    return '<div class="audio">' + ''.join(f'<div><strong>{t}</strong><audio controls preload="none" src="{{R}}assets/audio/{f}"></audio></div>' for f, t in AUDIO) + '</div>'
+
+def steps(after=False):
+    s = STEPS + ([STEP_AFTER] if after else [])
+    return f'<div class="grid {"g4" if after else "g3"} steps">' + ''.join(f'<div class="card step"><h4>{t}</h4><p>{d}</p></div>' for t, d in s) + '</div>'
+
+def faq_list(items):
+    return '<div class="faq">' + ''.join(f'<details><summary>{f["q"]}</summary><p>{f["a"]}</p></details>' for f in items) + '</div>'
+
+def cta(h='Lasst uns über euer Event sprechen', lead='Erzählt uns in einer Minute, was ihr plant. Wir melden uns schnell mit einem individuellen Angebot.', pre=''):
+    return f'''<section class="cta" id="kontakt"><div class="wrap narrow"><span class="eyebrow">Jetzt anfragen</span><h2>{h}</h2><p class="lead" style="margin-top:16px">{lead}</p>
+<div class="btns">{btn_anfrage("Unverbindlich anfragen", pre)}<a class="btn ghost" href="{SITE["whatsapp"]}" target="_blank" rel="noopener">WhatsApp schreiben</a></div>
+<div class="contact-row"><a href="tel:{SITE["phone_link"]}">{SITE["phone"]}</a><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></div></div></section>'''
+
+def orte_tags():
+    return '<div class="tags">' + ''.join(f'<a href="{{R}}hochzeitsband-{k}/">{c["name"]}</a>' for k, c in CITIES.items()) + ''.join(f'<span>{r}</span>' for r in REGION if r not in [c['name'] for c in CITIES.values()]) + '</div>'
+
+def event_cards():
+    data = [('Firmenevents', 'Jubiläum, Weihnachtsfeier, Gala oder Messe: dezente Dinner-Musik, Lounge-Atmosphäre oder mitreißende Party-Show, mit reibungsloser Organisation.', 'unternehmen/', 'Firmenevent'),
+            ('Hochzeiten', 'Gefühlvolle Balladen zur Trauung, entspannte Musik zum Dinner und eine Party-Show, die eure Tanzfläche füllt. Mit maßgeschneidertem Musikkonzept.', 'hochzeiten/', 'Hochzeit'),
+            ('Sonstige Events', 'Geburtstag, Vereinsfest oder Charity-Event: Live-Musik, die eure Feier zum Highlight macht, vom Duo bis zur vollen Band.', 'veranstaltungen/', 'Geburtstag / Privatfeier')]
+    return '<div class="grid g3">' + ''.join(f'<div class="card gold"><h3>{t}</h3><p>{d}</p><a class="btn" href="{{R}}{u}">Zum Angebot →</a></div>' for t, d, u, _ in data) + '</div>'
+
+# ---------- Seiten ----------
+def build_home():
+    body = hero('Live-Band aus Karlsruhe', 'Deine Band für Hochzeiten, Firmenfeiern & Events',
+                'Live-Musik, die dein Event unvergesslich macht. Von ikonischen Klassikern bis zu modernen Hits: Wir machen deine Hochzeit oder dein Event in Karlsruhe und deutschlandweit zu etwas ganz Besonderem.',
+                'iconics-band-live-hero', btn_anfrage('Band buchen') + '<a class="btn ghost" href="#musik">Reinhören</a>', sub=False, alt='ICONICS Band live auf der Bühne')
+    body += logos()
+    body += f'''<section><div class="wrap">{sec_head("Dein Event", "Für jeden Anlass die passende Besetzung", "Als professionelle Musiker spielen wir als Duo, Trio oder volle Band, von der stilvollen Begleitung bis zur Party bis spät in die Nacht. In Karlsruhe, Stuttgart, Mannheim und ganz Deutschland.")}{event_cards()}</div></section>'''
+    body += f'''<section class="alt"><div class="wrap">{sec_head("Deine Band", "Fünf Profis, ein Sound", "Ausgebildet an der Popakademie, der Musikhochschule Mannheim und dem Drummers Institute, erprobt auf großen Bühnen.")}{members()}<div class="btns" style="justify-content:center"><a class="btn ghost" href="{{R}}band/">Mehr über die Band</a></div></div></section>'''
+    body += f'''<section id="musik"><div class="wrap">{sec_head("Deine Musik", "Hör und sieh selbst", "Ob pulsierende Party-Nacht, stilvolle Gala oder romantische Hochzeit: ICONICS liefert den Soundtrack, mit legendären Klassikern und aktuellen Hits.")}{videos()}<div class="btns" style="justify-content:center"><a class="btn ghost" href="{{R}}musik/">Zur Setlist</a></div></div></section>'''
+    body += f'''<section class="alt"><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials()}</div></section>'''
+    body += f'''<section><div class="wrap split"><div>{img("iconics-buehne-gala", "Bühne der ICONICS GALA in Karlsruhe")}</div><div><span class="eyebrow">ICONICS GALA · Karlsruhe</span><h2>Danke für die Gala 2026</h2><p class="lead" style="margin-top:16px">Am 23. Oktober 2026 haben wir den Zieglersaal der Akropolis in Karlsruhe in einen Abend voller ikonischer Songs verwandelt. Danke an alle Gäste, Partner und Sponsoren.</p><div class="btns"><a class="btn ghost" href="{{R}}iconics-gala-2026/">Zur Gala</a></div></div></div></section>'''
+    body += f'''<section class="alt"><div class="wrap center">{sec_head("Wir kommen zu dir", "Unterwegs in ganz Süddeutschland", "Wir kommen aus Karlsruhe und spielen vor allem in Baden-Württemberg und den angrenzenden Regionen, auf Anfrage auch deutschlandweit.")}{orte_tags()}</div></section>'''
+    body += cta()
+    page('', 'ICONICS – Live-Band für Hochzeiten, Firmenfeiern & Events in Karlsruhe',
+         'Buche ICONICS als Hochzeitsband, Partyband oder Coverband, als Duo, Trio oder volle Band mit Sängerin. Erstklassige Live-Musik für Events, Trauung, Sektempfang & Party.', body, '')
+
+def build_offer(slug, o):
+    body = hero(o['eyebrow'], o['h1'], o['intro'], o['img'], btn_anfrage('Jetzt anfragen', 'Hochzeit' if slug == 'hochzeiten' else 'Firmenevent' if slug == 'unternehmen' else '') + '<a class="btn ghost" href="#ablauf">Zum Ablauf</a>')
+    body += f'''<section><div class="wrap split"><div><span class="eyebrow">Unser Versprechen</span><h2>Erstklassige Live-Musik, perfekte Organisation</h2><p class="lead" style="margin-top:16px">ICONICS steht für unvergessliche Momente. Wir liefern professionelle Performance, maßgeschneiderte Konzepte und eine Atmosphäre, die begeistert.</p><ul class="checks">{"".join(f"<li>{p}</li>" for p in PROMISE)}</ul></div><div>{img("iconics-band-gruppenfoto", "Die Band ICONICS")}</div></div></section>'''
+    body += '<section class="alt"><div class="wrap">' + sec_head('Unser Angebot', 'Musik für jeden Moment') + '<div class="grid g3">' + ''.join(f'<article class="card img">{img(i, t + " mit ICONICS")}<div class="in"><h3>{t}</h3><p>{d}</p></div></article>' for t, d, i in o['cards']) + '</div></div></section>'
+    body += '<section><div class="wrap">' + sec_head('Dein Vorteil', 'Warum ICONICS') + '<div class="grid g3">' + ''.join(f'<div class="card"><span class="ico">★</span><h4>{t}</h4><p>{d}</p></div>' for t, d in o['adv']) + '</div></div></section>'
+    body += f'<section class="alt" id="ablauf"><div class="wrap">{sec_head("Deine Buchung", "So einfach geht’s")}{steps(o["after"])}</div></section>'
+    body += f'<section><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials(6, slug == "hochzeiten")}</div></section>'
+    body += f'<section class="alt"><div class="wrap narrow">{sec_head("FAQ", "Noch Fragen?")}{faq_list(o["faq"])}<p class="center" style="margin-top:26px"><a href="{{R}}faq/">Alle Fragen ansehen →</a></p></div></section>'
+    if slug == 'hochzeiten':
+        body += f'<section><div class="wrap center">{sec_head("Regionen", "Eure Hochzeitsband in der Region")}{orte_tags()}</div></section>'
+    body += cta(pre='Hochzeit' if slug == 'hochzeiten' else '')
+    page(slug + '/', o['title'], o['desc'], body, slug + '/', [faq_schema(o['faq'])], ogimg=o['img'])
+
+def build_city(k, c):
+    n = c['name']
+    o = OFFERS['hochzeiten']
+    body = hero('Hochzeitsband ' + n, f'Deine Hochzeitsband in {n}',
+                f'Ihr sucht eine Band für eure Hochzeit in {n}? Ob gefühlvolle Balladen zur Trauung, entspannte Live-Musik zum Dinner oder eine mitreißende Party-Show: ICONICS spielt als Duo, Trio oder volle Band und sorgt für die perfekte Stimmung.',
+                c['img'], btn_anfrage('Termin prüfen', 'Hochzeit') + '<a class="btn ghost" href="#musik">Reinhören</a>', alt=f'Hochzeitslocation in der Region {n}')
+    body += f'''<section><div class="wrap split"><div><span class="eyebrow">Hochzeit in {n}</span><h2>{c["local_h"]}</h2><p class="lead" style="margin-top:16px">{c["local"]}</p><p style="margin-top:16px">Wir spielen auch in {c["near"]} und überall dazwischen.</p></div><div>{img("iconics-liveband-auftritt", f"ICONICS live auf einer Hochzeit in {n}")}</div></div></section>'''
+    body += '<section class="alt"><div class="wrap">' + sec_head('Euer Tag', 'Musik für jeden Moment eurer Hochzeit') + '<div class="grid g3">' + ''.join(f'<article class="card img">{img(i, t + " – Hochzeitsband " + n)}<div class="in"><h3>{t}</h3><p>{d}</p></div></article>' for t, d, i in o['cards']) + '</div></div></section>'
+    body += f'<section id="musik"><div class="wrap">{sec_head("Reinhören", "So klingt ICONICS")}{videos()}</div></section>'
+    body += f'<section class="alt"><div class="wrap">{sec_head("Stimmen", "Was Hochzeitspaare sagen")}{testimonials(6, True)}</div></section>'
+    body += f'<section><div class="wrap">{sec_head("Eure Buchung", "In drei Schritten zur Hochzeitsband")}{steps()}</div></section>'
+    body += f'<section class="alt"><div class="wrap narrow">{sec_head("FAQ", f"Fragen zur Hochzeitsband in {n}")}{faq_list(FAQ_WEDDING)}</div></section>'
+    body += cta(f'Eure Hochzeit in {n}: Lasst uns sprechen', 'Unverbindliche Anfrage in unter einer Minute. Wir prüfen euren Termin und melden uns mit einem individuellen Angebot.', 'Hochzeit')
+    page(f'hochzeitsband-{k}/', f'Hochzeitsband {n} – ICONICS | Live-Musik für Trauung & Party',
+         f'Hochzeitsband für {n} gesucht? ICONICS spielt als Duo, Trio oder volle Band zur Trauung, zum Sektempfang, Dinner und zur Party. Jetzt Termin prüfen.', body, None, [faq_schema(FAQ_WEDDING)], ogimg=c['img'])
+
+def build_musik():
+    songs = ''.join(f'<li><b>{s.split(" – ")[0]}</b> – {s.split(" – ", 1)[1]}</li>' for s in SETLIST)
+    body = hero('Musik', 'Deine Musik', 'ICONICS steht für ikonische Songs, mitreißende Live-Performances und unvergessliche Momente. Unser Repertoire vereint Klassiker und aktuelle Hits, perfekt für jede Veranstaltung.', 'iconics-saengerin-live', '<a class="btn" href="#setlist">Zur Setlist</a>' + btn_anfrage('Jetzt anfragen', cls='btn ghost'))
+    body += f'<section><div class="wrap">{sec_head("Schau mal rein", "Live-Mitschnitte")}{videos()}</div></section>'
+    body += f'<section class="alt"><div class="wrap narrow">{sec_head("Hörbeispiele", "Studio-Sound von ICONICS")}{audio()}</div></section>'
+    body += f'''<section id="setlist"><div class="wrap">{sec_head("Deine Playlist", "Unsere Setlist", "Partykracher, emotionale Balladen oder dezente Hintergrundmusik: Finde deine Lieblingssongs. Wunschtitel studieren wir gerne für euch ein.")}
+<input id="setq" class="setsearch" type="search" placeholder="Song oder Künstler suchen …" aria-label="Setlist durchsuchen"><ul class="setlist">{songs}</ul>
+<div class="btns" style="justify-content:center"><a class="btn ghost" href="{SITE["spotify"]}" target="_blank" rel="noopener">Playlist auf Spotify</a></div></div></section>'''
+    body += cta()
+    page('musik/', 'ICONICS – Musik & Setlist | Die Musik-Ikonen der letzten Jahrzehnte',
+         'Das Repertoire von ICONICS: ikonische Klassiker, gefühlvolle Balladen, Rock- und Pop-Hits und moderne Partykracher. Videos, Hörbeispiele und komplette Setlist.', body, 'musik/', ogimg='iconics-saengerin-live')
+
+def build_band():
+    body = hero('Die Band', 'Deine Band', 'ICONICS, das sind fünf professionelle Musiker mit einer gemeinsamen Leidenschaft: ikonische Songs, die begeistern. Ob Klassiker oder moderne Hits, unsere Musik macht dein Event unvergesslich.', 'iconics-band-neon', btn_anfrage('Band buchen') + '<a class="btn ghost" href="#musik">Reinhören</a>')
+    body += f'<section><div class="wrap split"><div><span class="eyebrow">Über uns</span><h2>Mehr als nur eine Cover-Band</h2><p class="lead" style="margin-top:16px">{json.load(open(os.path.join(os.path.dirname(__file__), "scraped.json")))["about"]}</p></div><div>{img("iconics-band-gruppenfoto", "Gruppenfoto der Band ICONICS")}</div></div></section>'
+    body += f'<section class="alt"><div class="wrap">{sec_head("Line-up", "Die Musiker")}{members(True)}</div></section>'
+    body += f'<section id="musik"><div class="wrap">{sec_head("Schau mal rein", "ICONICS live")}{videos()}</div></section>'
+    body += f'<section class="alt"><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials()}</div></section>'
+    body += cta()
+    page('band/', 'ICONICS – Die Band | Professionelle Live-Musik mit Leidenschaft',
+         'Lerne ICONICS kennen: Sängerin Mickela Löffel (The Voice of Germany) und vier Profimusiker aus Popakademie, Musikhochschule Mannheim und Drummers Institute.', body, 'band/', ogimg='iconics-band-neon')
+
+def build_faq():
+    body = hero('FAQ', 'Kurze Frage, kurze Antwort', 'Alles Wichtige rund um Buchung, Besetzung, Technik und Ablauf. Eure Frage ist nicht dabei? Ruft uns an oder schreibt uns.', 'iconics-band-buehne', btn_anfrage('Anfrage stellen') + f'<a class="btn ghost" href="{SITE["whatsapp"]}" target="_blank" rel="noopener">WhatsApp</a>')
+    body += f'<section><div class="wrap narrow faq"><h3>Allgemein</h3>{faq_list(FAQ_GENERAL)}<h3>Firmenevents</h3>{faq_list(FAQ_BUSINESS)}<h3>Hochzeiten</h3>{faq_list(FAQ_WEDDING)}</div></section>'
+    body += cta()
+    page('faq/', 'FAQ – Häufige Fragen zur Live-Band | ICONICS', 'Was kostet eine Live-Band? Wie lange spielt ICONICS? Was muss ich bereitstellen? Antworten auf die häufigsten Fragen zu Buchung, Technik und Ablauf.', body, 'faq/', [faq_schema(FAQ)])
+
+def build_kontakt():
+    body = hero('Kontakt', 'Buche jetzt deine Band', 'Buche ICONICS so, wie es zu deinem Event und deinem Budget passt. Ob Duo oder die ganze Band: Wir haben das passende Angebot für dich.', 'iconics-liveband-auftritt', btn_anfrage('Anfrage starten') + '<a class="btn ghost" href="#ablauf">So funktioniert’s</a>')
+    body += f'''<section><div class="wrap grid g3">
+<div class="card"><span class="ico">✉</span><h4>Anfrage-Formular</h4><p>In vier kurzen Schritten zu eurem individuellen Angebot.</p>{btn_anfrage("Formular öffnen")}</div>
+<div class="card"><span class="ico">☎</span><h4>Telefon & WhatsApp</h4><p><a href="tel:{SITE["phone_link"]}">{SITE["phone"]}</a></p><a class="btn ghost" href="{SITE["whatsapp"]}" target="_blank" rel="noopener">WhatsApp schreiben</a></div>
+<div class="card"><span class="ico">@</span><h4>E-Mail</h4><p><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></p><p class="small">ICONICS · {SITE["street"]} · {SITE["zip"]} {SITE["city"]}</p></div>
+</div></section>'''
+    body += f'<section class="alt" id="ablauf"><div class="wrap">{sec_head("Deine Buchung", "So einfach geht’s")}{steps(True)}</div></section>'
+    body += f'<section><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials()}</div></section>'
+    body += f'<section class="alt"><div class="wrap center">{sec_head("Wir kommen zu dir", "Unser Einzugsgebiet", "Wir kommen aus Karlsruhe und spielen vor allem in Süddeutschland.")}{orte_tags()}</div></section>'
+    page('kontakt/', 'Kontakt – Buche jetzt deine Band für Hochzeit, Feier oder Event | ICONICS',
+         'Live-Band aus Karlsruhe für Hochzeiten, Firmenfeiern und Events anfragen: Formular, Telefon, WhatsApp oder E-Mail. Wir melden uns schnell mit einem Angebot.', body, 'kontakt/')
+
+def build_gala():
+    body = hero('Karlsruhe · 23. Oktober 2026', 'ICONICS GALA', 'Roter Teppich, Sektempfang, ikonische Live-Musik und DJ-Aftershow im historischen Zieglersaal der Akropolis Karlsruhe.', 'iconics-buehne-gala', '<a class="btn" href="' + SITE['instagram'] + '" target="_blank" rel="noopener">Folgt uns für News</a>' + btn_anfrage('ICONICS buchen', cls='btn ghost'))
+    body += f'''<section><div class="wrap split"><div><span class="eyebrow">Rückblick</span><h2>Danke, Karlsruhe!</h2><p class="lead" style="margin-top:16px">Der Vorhang öffnete sich, die ersten Akkorde erklangen, und mit einem Mal waren alle wieder 20: singend, tanzend, lachend. Am 23. Oktober 2026 haben wir mit euch die ikonischsten Momente der Musikgeschichte gefeiert.</p><p style="margin-top:16px">Danke an alle Gäste, Sponsoren und Partner, die diesen Abend möglich gemacht haben. Und ja: Die ICONICS GALA kommt wieder. Folgt uns auf Instagram, dann erfahrt ihr als Erste, wann es weitergeht.</p><ul class="checks"><li>Roter Teppich & Sektempfang</li><li>Ikonische Live-Songs von ICONICS</li><li>Historischer Zieglersaal der Akropolis</li><li>DJ-Aftershow bis in den frühen Morgen</li></ul></div><div>{img("iconics-gala-plakat", "Plakat der ICONICS GALA 2026")}</div></div></section>'''
+    body += cta('Eure eigene Gala mit ICONICS?', 'Firmengala, Jubiläum oder festlicher Abend: Wir bringen die Gala-Show auch auf eure Bühne.', 'Firmenevent')
+    page('iconics-gala-2026/', 'ICONICS GALA 2026 – Live-Konzert im Zieglersaal Karlsruhe', 'Rückblick auf die ICONICS GALA am 23. Oktober 2026 im Akropolis Zieglersaal Karlsruhe: roter Teppich, Sektempfang, ikonische Live-Musik und DJ-Aftershow.', body, None, ogimg='iconics-gala-plakat')
+
+def build_legal():
+    imp = f'''<section style="padding-top:150px"><div class="wrap narrow prose"><h1>Impressum</h1>
+<h2>Angaben gemäß § 5 DDG</h2><p>ICONICS GbR<br>{SITE["street"]}<br>{SITE["zip"]} {SITE["city"]}</p>
+<h2>Vertreten durch</h2><p>Mickela Löffel, Benjamin Braun (vertretungsberechtigte Gesellschafter)</p>
+<h2>Kontakt</h2><p>Telefon: {SITE["phone"]}<br>E-Mail: <a href="mailto:{SITE["email"]}">{SITE["email"]}</a></p>
+<h2>Verantwortlich für den Inhalt</h2><p>Mickela Löffel, Anschrift wie oben</p>
+<h2>Social Media</h2><p>Dieses Impressum gilt auch für <a href="{SITE["instagram"]}">instagram.com/iconics.band</a> und <a href="{SITE["youtube"]}">youtube.com/@ICONICS_BAND</a>.</p>
+<h2>Bildnachweise</h2><p>Fotos: © Martin Krubasik (Martinomedia)</p>
+<h2>Verbraucherstreitbeilegung</h2><p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p></div></section>'''
+    page('impressum/', 'Impressum – ICONICS', 'Impressum der Live-Band ICONICS aus Karlsruhe.', imp, None, noindex=True)
+    ds = f'''<section style="padding-top:150px"><div class="wrap narrow prose"><h1>Datenschutz­erklärung</h1>
+<h2>1. Verantwortliche Stelle</h2><p>ICONICS GbR, {SITE["street"]}, {SITE["zip"]} {SITE["city"]}<br>E-Mail: <a href="mailto:{SITE["email"]}">{SITE["email"]}</a>, Telefon: {SITE["phone"]}</p>
+<h2>2. Überblick</h2><p>Diese Website setzt keine Cookies, verwendet keine Analyse- oder Tracking-Dienste und lädt Schriften lokal vom eigenen Server. Personenbezogene Daten verarbeiten wir nur, soweit es für den Betrieb der Website und die Bearbeitung eurer Anfragen nötig ist.</p>
+<h2>3. Hosting</h2><p>Die Website wird bei GitHub Pages gehostet (GitHub Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit, aufgerufene Seite und Browserinformationen, um die Website auszuliefern und die Sicherheit zu gewährleisten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren, stabilen Website). GitHub ist unter dem EU-US Data Privacy Framework zertifiziert. Weitere Informationen: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+<h2>4. Anfrage-Formular</h2><p>Wenn ihr uns über das Formular eine Anfrage sendet, verarbeiten wir eure Angaben (z. B. Name, E-Mail, Telefon, Datum, Ort, Nachricht), um die Anfrage zu beantworten und ein Angebot zu erstellen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) sowie eure Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Die Übermittlung erfolgt über Google Apps Script (Google Ireland Ltd., Gordon House, Barrow Street, Dublin 4, Irland), die Anfragen werden anschließend in unserem Projektmanagement-Tool monday.com (monday.com Ltd., Tel Aviv, Israel) gespeichert. Beide Anbieter verarbeiten die Daten in unserem Auftrag; für Übermittlungen in Drittländer bestehen Angemessenheitsbeschlüsse bzw. Zertifizierungen unter dem EU-US Data Privacy Framework. Wir löschen eure Daten, sobald sie für den Zweck nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+<h2>5. Kontakt per E-Mail, Telefon oder WhatsApp</h2><p>Kontaktiert ihr uns direkt, verarbeiten wir eure Angaben zur Bearbeitung der Anfrage (Art. 6 Abs. 1 lit. b bzw. f DSGVO). Bei Kontakt über WhatsApp gelten zusätzlich die Datenschutzbestimmungen von WhatsApp (Meta Platforms Ireland Ltd.). Der WhatsApp-Button ist ein einfacher Link; Daten werden erst übertragen, wenn ihr ihn anklickt.</p>
+<h2>6. YouTube-Videos</h2><p>Videos binden wir im erweiterten Datenschutzmodus (youtube-nocookie.com) ein. Eine Verbindung zu YouTube (Google Ireland Ltd.) entsteht erst, wenn ihr auf ein Video klickt. Dabei können Daten wie eure IP-Adresse an Google übertragen werden. Rechtsgrundlage ist eure Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO).</p>
+<h2>7. Links zu sozialen Netzwerken</h2><p>Links zu Instagram, TikTok, YouTube und Spotify sind einfache Verlinkungen. Erst beim Anklicken gelangt ihr auf die jeweilige Plattform, deren Datenschutzbestimmungen dann gelten.</p>
+<h2>8. Eure Rechte</h2><p>Ihr habt das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO) sowie das Recht, eine Einwilligung jederzeit für die Zukunft zu widerrufen. Außerdem könnt ihr euch bei einer Aufsichtsbehörde beschweren, z. B. beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Baden-Württemberg.</p>
+<p class="small" style="margin-top:30px">Stand: {datetime.date.today().strftime("%m/%Y")}</p></div></section>'''
+    page('datenschutz/', 'Datenschutzerklärung – ICONICS', 'Datenschutzerklärung der Website iconicsband.de.', ds, None, noindex=True)
+
+def redirect(path, target):
+    d = os.path.join(ROOT, path); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w').write(f'<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><title>Weiterleitung</title><link rel="canonical" href="{SITE["url"]}/{target}"><meta http-equiv="refresh" content="0; url=/{target}"><meta name="robots" content="noindex"></head><body><a href="/{target}">Weiter</a></body></html>')
+
+def build_extra():
+    redirect('buchen', 'kontakt/'); redirect('home', ''); redirect('wartung', '')
+    page_404 = hero('404', 'Seite nicht gefunden', 'Diese Seite gibt es nicht (mehr). Aber unsere Musik schon.', 'iconics-band-live-hero', '<a class="btn" href="/">Zur Startseite</a>')
+    page('404/', 'Seite nicht gefunden – ICONICS', 'Diese Seite existiert nicht.', page_404, None, noindex=True)
+    os.replace(os.path.join(ROOT, '404', 'index.html'), os.path.join(ROOT, '404.html')); os.rmdir(os.path.join(ROOT, '404'))
+    # 404.html liegt im Root, aber Pfade wurden für Tiefe 1 gebaut -> auf absolut umstellen
+    p = os.path.join(ROOT, '404.html'); open(p, 'w').write(open(p).read().replace('"../', '"/'))
+    sm = ''.join(f'<url><loc>{SITE["url"]}/{p}</loc><lastmod>{TODAY}</lastmod></url>' for p in PAGES)
+    open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
+    open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE["url"]}/sitemap.xml\n')
+    # CNAME erst beim Domain-Umzug aktivieren:
+    # open(os.path.join(ROOT, 'CNAME'), 'w').write('iconicsband.de\n')
+    open(os.path.join(ROOT, '.nojekyll'), 'w').write('')
+
+build_home()
+for k, o in OFFERS.items(): build_offer(k, o)
+for k, c in CITIES.items(): build_city(k, c)
+build_musik(); build_band(); build_faq(); build_kontakt(); build_gala(); build_legal(); build_extra()
+print('OK', len(PAGES), 'Seiten')
