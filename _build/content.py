@@ -72,9 +72,9 @@ OFFERS = {
   'desc': 'Emotionale Live-Musik zur Trauung, Sektempfang, Dinner oder Party? ICONICS spielt als Duo, Trio oder Band. Finde heraus, ob euer Termin noch frei ist.',
   'eyebrow': 'Hochzeiten', 'h1': 'Deine Hochzeit', 'img': 'hochzeit-brautpaar',
   'intro': 'Mit ICONICS wird eure Hochzeit musikalisch unvergesslich. Ob gefühlvolle Balladen zur Trauung, entspannte Lounge-Musik zum Dinner oder eine mitreißende Party-Show: Wir sorgen in jedem Moment für die passende Stimmung und begleiten euren großen Tag mit einem maßgeschneiderten Musikkonzept.',
-  'cards': [('Sektempfang', 'Beginnt eure Feier stilvoll: Mit Akustik-Arrangements schaffen wir die perfekte Atmosphäre für einen entspannten Empfang, bei dem sich eure Gäste auf den besonderen Tag einstimmen.', 'iconics-saengerin-live'),
-            ('Trauung', 'Emotionale Musik für den schönsten Moment eures Lebens. Das ICONICS DUO begleitet eure Trauung mit gefühlvollen Interpretationen, live und mit Gänsehaut-Garantie.', 'hochzeit-location-garten'),
-            ('Hochzeitsparty', 'Feiert ausgelassen mit der ICONICS BAND! Mit mitreißenden Hits und energiegeladener Performance verwandeln wir eure Party in eine Nacht, die euch und euren Gästen lange in Erinnerung bleibt.', 'iconics-band-buehne')],
+  'cards': [('Sektempfang', 'Beginnt eure Feier stilvoll: Mit Akustik-Arrangements schaffen wir die perfekte Atmosphäre für einen entspannten Empfang, bei dem sich eure Gäste auf den besonderen Tag einstimmen.', 'iconics-duo-gesang'),
+            ('Trauung', 'Emotionale Musik für den schönsten Moment eures Lebens. Das ICONICS DUO begleitet eure Trauung mit gefühlvollen Interpretationen, live und mit Gänsehaut-Garantie.', 'hochzeit-trauung-duo'),
+            ('Hochzeitsparty', 'Feiert ausgelassen mit der ICONICS BAND! Mit mitreißenden Hits und energiegeladener Performance verwandeln wir eure Party in eine Nacht, die euch und euren Gästen lange in Erinnerung bleibt.', 'iconics-party-tanz')],
   'adv': [('Jeder Moment mit Musik', 'Eure Hochzeit besteht aus vielen besonderen Momenten, und wir untermalen sie: Balladen zur Trauung, Lounge beim Dinner, Partyhits am Abend.'),
           ('Hauptberufliche Musiker', 'Unsere Band besteht aus erfahrenen Musikern, die auf großen Bühnen spielen und genau wissen, wie man euch und eure Gäste begeistert.'),
           ('Volle Tanzfläche', 'Mit den größten Hits der letzten Jahrzehnte und aktuellen Songs bringen wir alle Generationen zusammen, die Tanzfläche bleibt nie leer.'),
@@ -85,10 +85,10 @@ OFFERS = {
  'unternehmen': {
   'title': 'Live-Band für Firmenfeiern, Business Events, Tagungen & Galas | ICONICS',
   'desc': 'Professionelle Live-Band für dein Unternehmen: ICONICS spielt die größten Hits auf Firmenfeier, Messe, Jubiläum, Weihnachtsfeier oder Gala. Jetzt unverbindlich anfragen.',
-  'eyebrow': 'Firmenevents', 'h1': 'Dein Firmenevent', 'img': 'iconics-firmenevent-buehne',
+  'eyebrow': 'Firmenevents', 'h1': 'Dein Firmenevent', 'img': 'iconics-gala-buehne',
   'intro': 'ICONICS macht euer Firmenevent zu einem Erlebnis, über das man noch lange spricht. Unsere professionellen Musiker sorgen für erstklassigen Sound, ob dezente Lounge-Musik, stilvolle Dinner-Begleitung oder mitreißende Party-Show. Mit flexiblen Konzepten und reibungsloser Organisation.',
-  'cards': [('Jubiläen', 'Feiert euer Firmenjubiläum mit ICONICS: Elegante Begleitung und mitreißende Hits schaffen eine Atmosphäre, die Kollegen und Gäste begeistert.', 'iconics-liveband-auftritt'),
-            ('Tagungen & Messen', 'Ob dezente Hintergrundmusik oder energiegeladene Showeinlage: ICONICS setzt eure Veranstaltung in Szene und beeindruckt Gäste und Geschäftspartner.', 'iconics-keyboard'),
+  'cards': [('Jubiläen', 'Feiert euer Firmenjubiläum mit ICONICS: Elegante Begleitung und mitreißende Hits schaffen eine Atmosphäre, die Kollegen und Gäste begeistert.', 'iconics-firmenevent-gala'),
+            ('Tagungen & Messen', 'Ob dezente Hintergrundmusik oder energiegeladene Showeinlage: ICONICS setzt eure Veranstaltung in Szene und beeindruckt Gäste und Geschäftspartner.', 'iconics-team-keys'),
             ('Weihnachtsfeiern', 'Stimmungsvolle Klassiker und mitreißende Partyhits: ICONICS bringt festliche Stimmung und beste Unterhaltung auf eure Weihnachtsfeier.', 'iconics-band-neon')],
   'adv': [('Erstklassige Musiker', 'Erfahrene, hauptberufliche Musiker sorgen für erstklassigen Sound und eine mitreißende Show, abgestimmt auf euer Event.'),
           ('Individuell abgestimmt', 'Dezente Dinner-Musik, Lounge-Atmosphäre oder Party: Wir passen Repertoire, Lautstärke und Timing an euer Format an.'),
@@ -100,11 +100,11 @@ OFFERS = {
  'veranstaltungen': {
   'title': 'Partyband für Geburtstage, Vereinsfeste & private Feiern | ICONICS',
   'desc': 'Geburtstag, Vereinsfest, Stadtfest oder Charity-Event: ICONICS liefert die perfekte Live-Musik für jede Feier in Karlsruhe, Stuttgart und Umgebung. Jetzt anfragen.',
-  'eyebrow': 'Sonstige Events', 'h1': 'Dein Event', 'img': 'iconics-band-buehne',
+  'eyebrow': 'Sonstige Events', 'h1': 'Dein Event', 'img': 'iconics-festival-buehne',
   'intro': 'ICONICS macht deine Feier zu einem unvergesslichen Erlebnis. Unsere professionellen Musiker sorgen für die passende Stimmung, ob dezente Hintergrundmusik, stimmungsvolle Abendbegleitung oder mitreißende Party-Show. Mit flexiblen Programmen und reibungsloser Organisation.',
-  'cards': [('Geburtstage', 'Eine Geburtstagsparty, von der noch lange gesprochen wird: abwechslungsreiches Repertoire, energiegeladene Performance und echte Live-Emotion.', 'iconics-gitarre-live'),
-            ('Vereinsfeste', 'Ob Sportverein, Kulturfest oder Gemeindeveranstaltung: Wir bringen Stimmung auf die Bühne und sorgen für ein Fest, das in Erinnerung bleibt.', 'iconics-liveband-auftritt'),
-            ('Charity-Events', 'Stilvolle, emotionale Musik für eine inspirierende Atmosphäre. Live-Musik macht eure Veranstaltung berührend und einzigartig.', 'mickela-loeffel-gesang')],
+  'cards': [('Geburtstage', 'Eine Geburtstagsparty, von der noch lange gesprochen wird: abwechslungsreiches Repertoire, energiegeladene Performance und echte Live-Emotion.', 'mickela-das-fest'),
+            ('Vereinsfeste', 'Ob Sportverein, Kulturfest oder Gemeindeveranstaltung: Wir bringen Stimmung auf die Bühne und sorgen für ein Fest, das in Erinnerung bleibt.', 'iconics-vereinsfest-truck'),
+            ('Charity-Events', 'Stilvolle, emotionale Musik für eine inspirierende Atmosphäre. Live-Musik macht eure Veranstaltung berührend und einzigartig.', 'mickela-neon-live')],
   'adv': [('Erstklassige Musiker', 'Erfahrene, hauptberufliche Musiker sorgen für erstklassigen Sound und eine mitreißende Show.'),
           ('Individuell abgestimmt', 'Ob Hintergrundmusik beim Essen oder Party bis spät in die Nacht: Wir passen uns eurer Feier an.'),
           ('Zuverlässig von A bis Z', 'Von der ersten Anfrage bis zur letzten Note arbeiten wir professionell und sorgen für einen stressfreien Ablauf.'),
@@ -115,27 +115,27 @@ OFFERS = {
 }
 
 CITIES = {
- 'karlsruhe': {'name': 'Karlsruhe', 'img': 'hochzeit-location-schloss',
+ 'karlsruhe': {'name': 'Karlsruhe', 'img': 'iconics-das-fest-karlsruhe',
   'local_h': 'Karlsruhe ist unser Zuhause.',
   'local': 'ICONICS ist in Karlsruhe zuhause. Für euch heißt das: kurze Wege, persönliche Vorgespräche und eine Band, die die Locations der Region kennt. Ob Trauung mit Blick aufs Schloss, Feier auf einem Weingut am Turmberg in Durlach oder Scheunenhochzeit im Umland: Wir bringen auf Wunsch die komplette Ton- und Lichttechnik mit und stimmen Aufbau und Ablauf direkt mit eurer Location ab.',
   'near': 'Durlach, Ettlingen, Bruchsal, Rastatt, Stutensee, Rheinstetten'},
- 'mannheim': {'name': 'Mannheim', 'img': 'hochzeit-location-ballsaal',
+ 'mannheim': {'name': 'Mannheim', 'img': 'iconics-band-live-blau',
   'local_h': 'Mannheim: unsere musikalische Heimat.',
   'local': 'Mehrere ICONICS-Musiker haben an der Popakademie Baden-Württemberg und der Musikhochschule Mannheim studiert oder studieren dort noch. Die Stadt der Musik ist für uns deshalb mehr als ein Auftrittsort. Ob festlicher Saal in der Quadratestadt, Industrie-Location im Hafen oder Weingut an der Bergstraße: Wir spielen in der gesamten Rhein-Neckar-Region und sind von Karlsruhe aus schnell bei euch.',
   'near': 'Ludwigshafen, Heidelberg, Weinheim, Schwetzingen, Viernheim, Speyer'},
- 'stuttgart': {'name': 'Stuttgart', 'img': 'hochzeit-location-saal',
+ 'stuttgart': {'name': 'Stuttgart', 'img': 'iconics-buehne-licht',
   'local_h': 'Stuttgart: Weinberge, Schlösser, Stadtflair.',
   'local': 'Stuttgart verbindet Weinkultur, historische Schlösser und moderne Eventlocations, und für jede davon gibt es die passende Besetzung. Zur Trauung in den Weinbergen reicht oft unser Duo, für die Party im Festsaal kommt die volle Band. Wir kennen die Anforderungen größerer Locations, bringen bei Bedarf eigene Technik mit und stimmen uns mit Hochzeitsplanern und DJs ab.',
   'near': 'Esslingen, Ludwigsburg, Böblingen, Sindelfingen, Waiblingen, Leonberg'},
- 'baden-baden': {'name': 'Baden-Baden', 'img': 'hochzeit-location-ballsaal',
+ 'baden-baden': {'name': 'Baden-Baden', 'img': 'iconics-band-gala-anzug',
   'local_h': 'Baden-Baden: Eleganz trifft Schwarzwald.',
   'local': 'Grandhotels, Kurhaus, Lichtentaler Allee und der Schwarzwald direkt vor der Tür: Wer in Baden-Baden heiratet, legt Wert auf einen stilvollen Rahmen. Genau dafür ist ICONICS gemacht. Elegante Akustik-Sets für Empfang und Dinner, danach eine Party-Show, die den festlichen Rahmen sprengt. Von Karlsruhe aus sind wir in rund einer halben Stunde bei euch.',
   'near': 'Rastatt, Gaggenau, Bühl, Sinzheim, Iffezheim, Gernsbach'},
- 'heidelberg': {'name': 'Heidelberg', 'img': 'hochzeit-location-schloss',
+ 'heidelberg': {'name': 'Heidelberg', 'img': 'iconics-band-outdoor',
   'local_h': 'Heidelberg: Romantik wie gemalt.',
   'local': 'Schloss, Alte Brücke, Neckar und Altstadt: Heidelberg ist eine Kulisse, die nach großer Musik verlangt. Bei historischen Locations mit besonderen Bedingungen klären wir Aufbau, Lautstärke und Ablauf vorab mit dem Haus, damit am Tag selbst alles sitzt. Ob Trauung im Grünen an der Bergstraße oder Party im Festsaal: Wir spielen drinnen wie draußen.',
   'near': 'Mannheim, Schwetzingen, Wiesloch, Leimen, Neckargemünd, Sinsheim'},
- 'pforzheim': {'name': 'Pforzheim', 'img': 'hochzeit-location-garten',
+ 'pforzheim': {'name': 'Pforzheim', 'img': 'iconics-band-see',
   'local_h': 'Pforzheim: Goldstadt am Tor zum Schwarzwald.',
   'local': 'Zwischen Enz, Nordschwarzwald und Kraichgau gibt es wunderschöne Orte zum Heiraten, von der Gartenlocation bis zum festlichen Saal. Pforzheim liegt nur rund eine halbe Stunde von unserem Zuhause in Karlsruhe entfernt, ihr bekommt also eine Band aus der Region, die eure Location gerne vorab kennenlernt und den Abend mit euch Schritt für Schritt plant.',
   'near': 'Mühlacker, Calw, Bad Liebenzell, Neuenbürg, Bretten, Bad Wildbad'},
@@ -169,10 +169,10 @@ EXTENDED = ('Erweiterte Besetzung', 'Für längere Abende ab drei Sets spielen w
 
 # Einzelne Musiker auf der Seite zeigen? (False = nur Mickela + Team)
 SHOW_MEMBERS = False
-LEADER = {'name': 'Mickela Löffel', 'role': 'Sängerin & Bandleaderin', 'img': 'mickela-iconics-live',
+LEADER = {'name': 'Mickela Löffel', 'role': 'Sängerin & Bandleaderin', 'img': 'mickela-loeffel-bandleaderin',
   'bio': 'Mickela ist das Gesicht und die Stimme von ICONICS, und bei jedem Auftritt live dabei. Sie hat an der Popakademie Baden-Württemberg Gesang und Songwriting studiert, stand als Halbfinalistin von „The Voice of Germany“ vor einem Millionenpublikum und spielte seither unter anderem im ZDF Fernsehgarten und auf Festivals wie „Das Fest“. Als Bandleaderin plant sie jedes Event persönlich mit euch, vom ersten Telefonat bis zum letzten Song.'}
 TEAM_TEXT = 'Hinter ICONICS steht ein Team aus hauptberuflichen Musikern: ausgebildet an der Popakademie Baden-Württemberg, der Musikhochschule Mannheim und dem Drummers Institute, erprobt auf großen Bühnen, in TV-Produktionen und auf hunderten Events. Alle spielen mit derselben Setlist, denselben Arrangements und professionellem In-Ear- und Click-System. So klingt ICONICS bei jedem Auftritt nach ICONICS.'
 TEAM_POINTS = ['Hauptberufliche Profimusiker', 'Ausbildung an Popakademie, Musikhochschule & Drummers Institute', 'Eingespielte Arrangements mit Click und In-Ear', 'Mickela ist bei jedem Auftritt live dabei']
 TEAM_NOTE = 'Je nach Termin und Besetzung spielen wir mit festen Musikern aus unserem Team. Wer bei euch spielt, steht in eurem Angebot.'
-TEAM_PHOTOS = [('iconics-band-gruppenfoto', 'Die Band ICONICS'), ('iconics-liveband-auftritt', 'ICONICS live auf der Bühne'), ('iconics-band-buehne', 'ICONICS Bühnenshow'),
-               ('iconics-gitarrist', 'Gitarrist von ICONICS live'), ('iconics-drums', 'Schlagzeug bei ICONICS')]
+TEAM_PHOTOS = [('iconics-band-buehne-publikum', 'ICONICS mit Publikum nach der Show'), ('iconics-team-drums', 'Schlagzeug bei ICONICS live'), ('iconics-team-bass', 'Bass bei ICONICS live'),
+               ('iconics-team-keys', 'Keys bei ICONICS live'), ('iconics-team-gitarre', 'Gitarre bei ICONICS live')]
