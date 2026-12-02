@@ -146,7 +146,7 @@ REGION = ['Karlsruhe', 'Stuttgart', 'Mannheim', 'Heidelberg', 'Baden-Baden', 'Pf
 # Anfrage-Formular: Pakete mit "ab"-Preis (price=None -> kein Preis anzeigen)
 PACKAGES = [
     {'id': 'Duo', 'name': 'ICONICS DUO', 'desc': 'Gesang & Gitarre/Piano. Ideal für Trauung, Sektempfang und Dinner.', 'price': None},
-    {'id': 'Trio', 'name': 'ICONICS TRIO', 'desc': 'Mehr Fülle im Sound. Für Empfang, Dinner und entspannte Party.', 'price': None},
+    {'id': 'Trio', 'name': 'ICONICS TRIO', 'desc': 'Gesang, Keys/Gitarre und Drums. Mehr Fülle für Empfang, Dinner und Party.', 'price': None},
     {'id': 'Band', 'name': 'ICONICS BAND', 'desc': 'Die volle Partyband inklusive Ton- und Lichttechnik.', 'price': None},
     {'id': 'Beratung', 'name': 'Berat mich', 'desc': 'Ihr seid unsicher? Wir finden gemeinsam die passende Besetzung.', 'price': None},
 ]
