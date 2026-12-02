@@ -166,3 +166,13 @@ LINEUPS = [
     ('BAND + DJ', 'Band & DJ', 'Live-Sets und DJ im Wechsel', 'Party ohne Pause bis spät in die Nacht'),
 ]
 EXTENDED = ('Erweiterte Besetzung', 'Für längere Abende ab drei Sets spielen wir zu sechst, mit zusätzlichen Musikern aus unserem festen Team. So bleibt die Energie bis zum letzten Song oben.')
+
+# Einzelne Musiker auf der Seite zeigen? (False = nur Mickela + Team)
+SHOW_MEMBERS = False
+LEADER = {'name': 'Mickela Löffel', 'role': 'Sängerin & Bandleaderin', 'img': 'mickela-iconics-live',
+  'bio': 'Mickela ist das Gesicht und die Stimme von ICONICS, und bei jedem Auftritt live dabei. Sie hat an der Popakademie Baden-Württemberg Gesang und Songwriting studiert, stand als Halbfinalistin von „The Voice of Germany“ vor einem Millionenpublikum und spielte seither unter anderem im ZDF Fernsehgarten und auf Festivals wie „Das Fest“. Als Bandleaderin plant sie jedes Event persönlich mit euch, vom ersten Telefonat bis zum letzten Song.'}
+TEAM_TEXT = 'Hinter ICONICS steht ein Team aus hauptberuflichen Musikern: ausgebildet an der Popakademie Baden-Württemberg, der Musikhochschule Mannheim und dem Drummers Institute, erprobt auf großen Bühnen, in TV-Produktionen und auf hunderten Events. Alle spielen mit derselben Setlist, denselben Arrangements und professionellem In-Ear- und Click-System. So klingt ICONICS bei jedem Auftritt nach ICONICS.'
+TEAM_POINTS = ['Hauptberufliche Profimusiker', 'Ausbildung an Popakademie, Musikhochschule & Drummers Institute', 'Eingespielte Arrangements mit Click und In-Ear', 'Mickela ist bei jedem Auftritt live dabei']
+TEAM_NOTE = 'Je nach Termin und Besetzung spielen wir mit festen Musikern aus unserem Team. Wer bei euch spielt, steht in eurem Angebot.'
+TEAM_PHOTOS = [('iconics-band-gruppenfoto', 'Die Band ICONICS'), ('iconics-liveband-auftritt', 'ICONICS live auf der Bühne'), ('iconics-band-buehne', 'ICONICS Bühnenshow'),
+               ('iconics-gitarrist', 'Gitarrist von ICONICS live'), ('iconics-drums', 'Schlagzeug bei ICONICS')]

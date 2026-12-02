@@ -97,7 +97,7 @@ def org_schema():
             "genre": ["Pop", "Rock", "Soul", "Disco"], "email": SITE['email'], "telephone": SITE['phone_link'],
             "address": {"@type": "PostalAddress", "streetAddress": SITE['street'], "postalCode": SITE['zip'], "addressLocality": SITE['city'], "addressRegion": "Baden-Württemberg", "addressCountry": "DE"},
             "areaServed": REGION[:12] + ["Deutschland"],
-            "member": [{"@type": "Person", "name": m['name'], "roleName": m['role']} for m in MEMBERS],
+            "member": [{"@type": "Person", "name": LEADER['name'], "roleName": LEADER['role']}],
             "sameAs": [SITE['instagram'], SITE['youtube']]}
 
 def faq_schema(items):
@@ -152,6 +152,17 @@ def members(full=False):
         cards.append(f'<article class="member ext"><div class="ext-ico"><img src="{{R}}favicon.svg" alt="" width="90" height="90"></div><div class="in"><h3>{EXTENDED[0]}</h3><span class="role">Ab 3 Sets zu sechst</span><p class="bio">{EXTENDED[1]}</p></div></article>')
     return f'<div class="grid {"g3" if full else "g5"}">' + ''.join(cards) + '</div>'
 
+def leader_block(short=False):
+    q = f'<blockquote class="lq">„{MEMBERS[0]["quote"]}“</blockquote>' if not short else ''
+    soc = ' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in MEMBERS[0]['social'])
+    more = '<div class="btns"><a class="btn ghost" href="{R}band/">Mehr über die Band</a></div>' if short else f'<div class="soc" style="margin-top:18px">{soc}</div>'
+    return f'''<div class="split"><div>{img(LEADER["img"], LEADER["name"] + ", " + LEADER["role"] + " von ICONICS")}</div><div><span class="eyebrow">{LEADER["role"]}</span><h2>{LEADER["name"]}</h2>{q}<p class="lead" style="margin-top:16px">{LEADER["bio"]}</p>{more}</div></div>'''
+
+def team_block():
+    pts = ''.join(f'<li>{t}</li>' for t in TEAM_POINTS)
+    gal = ''.join(f'<figure>{img(f, a)}</figure>' for f, a in TEAM_PHOTOS)
+    return f'''<div class="split" style="align-items:start"><div><span class="eyebrow">Das Team</span><h2>Profis, auf die ihr euch verlassen könnt</h2><p class="lead" style="margin-top:16px">{TEAM_TEXT}</p><ul class="checks">{pts}</ul><p class="small" style="margin-top:18px">{TEAM_NOTE}</p></div><div class="gal">{gal}</div></div>'''
+
 def testimonials(n=6, wedding_first=False):
     ts = TESTIMONIALS if wedding_first else [TESTIMONIALS[i] for i in (3, 4, 0, 2, 1, 5, 6, 7) if i < len(TESTIMONIALS)]
     cards = ''.join(f'<figure class="quote"><span class="tag">{t["tag"]}</span><span class="stars" aria-label="5 von 5 Sternen">★★★★★</span><p>{t["text"]}</p><figcaption class="who">{t["who"]}</figcaption></figure>' for t in ts[:n])
@@ -202,7 +213,7 @@ def build_home():
                 'iconics-band-live-hero', btn_anfrage('Band buchen') + '<a class="btn ghost" href="#musik">Reinhören</a>', sub=False, alt='ICONICS Band live auf der Bühne')
     body += logos()
     body += f'''<section><div class="wrap">{sec_head("Dein Event", "Für jeden Anlass die passende Besetzung", "Als professionelle Musiker spielen wir als Duo, Trio oder volle Band, von der stilvollen Begleitung bis zur Party bis spät in die Nacht. In Karlsruhe, Stuttgart, Mannheim und ganz Deutschland.")}{event_cards()}</div></section>'''
-    body += f'''<section class="alt"><div class="wrap">{sec_head("Deine Band", "Fünf Profis, ein Sound", "Ausgebildet an der Popakademie, der Musikhochschule Mannheim und dem Drummers Institute, erprobt auf großen Bühnen.")}{members()}<div class="btns" style="justify-content:center"><a class="btn ghost" href="{{R}}band/">Mehr über die Band</a></div></div></section>'''
+    body += f'<section class="alt"><div class="wrap">{leader_block(True)}</div></section>'
     body += f'''<section id="musik"><div class="wrap">{sec_head("Deine Musik", "Hör und sieh selbst", "Ob pulsierende Party-Nacht, stilvolle Gala oder romantische Hochzeit: ICONICS liefert den Soundtrack, mit legendären Klassikern und aktuellen Hits.")}{videos()}<div class="btns" style="justify-content:center"><a class="btn ghost" href="{{R}}musik/">Zur Setlist</a></div></div></section>'''
     body += f'''<section class="alt"><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials()}</div></section>'''
     body += f'''<section><div class="wrap split"><div>{img("iconics-gala-live-mickela", "Mickela Löffel live auf der ICONICS GALA")}</div><div><span class="eyebrow">ICONICS GALA · Karlsruhe</span><h2>Danke für die Gala 2026</h2><p class="lead" style="margin-top:16px">Am 23. Oktober 2026 haben wir den Zieglersaal der Akropolis in Karlsruhe in einen Abend voller ikonischer Songs verwandelt. Danke an alle Gäste, Partner und Sponsoren.</p><div class="btns"><a class="btn ghost" href="{{R}}iconics-gala-2026/">Zur Gala</a></div></div></div></section>'''
@@ -254,14 +265,18 @@ def build_musik():
          'Das Repertoire von ICONICS: ikonische Klassiker, gefühlvolle Balladen, Rock- und Pop-Hits und moderne Partykracher. Videos, Hörbeispiele und komplette Setlist.', body, 'musik/', ogimg='iconics-saengerin-live')
 
 def build_band():
-    body = hero('Die Band', 'Deine Band', 'ICONICS, das sind fünf professionelle Musiker mit einer gemeinsamen Leidenschaft: ikonische Songs, die begeistern. Ob Klassiker oder moderne Hits, unsere Musik macht dein Event unvergesslich.', 'iconics-band-neon', btn_anfrage('Band buchen') + '<a class="btn ghost" href="#musik">Reinhören</a>')
-    body += f'<section><div class="wrap split"><div><span class="eyebrow">Über uns</span><h2>Mehr als nur eine Cover-Band</h2><p class="lead" style="margin-top:16px">{json.load(open(os.path.join(os.path.dirname(__file__), "scraped.json")))["about"]}</p></div><div>{img("iconics-band-gruppenfoto", "Gruppenfoto der Band ICONICS")}</div></div></section>'
-    body += f'<section class="alt"><div class="wrap">{sec_head("Line-up", "Die Musiker")}{members(True)}</div></section>'
+    body = hero('Die Band', 'Deine Band', 'ICONICS, das sind professionelle Musiker mit einer gemeinsamen Leidenschaft: ikonische Songs, die begeistern. Ob Klassiker oder moderne Hits, unsere Musik macht dein Event unvergesslich.', 'iconics-band-neon', btn_anfrage('Band buchen') + '<a class="btn ghost" href="#musik">Reinhören</a>')
+    body += f'<section><div class="wrap split"><div><span class="eyebrow">Über uns</span><h2>Mehr als nur eine Cover-Band</h2><p class="lead" style="margin-top:16px">{json.load(open(os.path.join(os.path.dirname(__file__), "scraped.json")))["about"]}</p></div><div>{img("iconics-band-neon", "Die Band ICONICS vor dem Neon-Logo")}</div></div></section>'
+    body += f'<section class="alt"><div class="wrap">{leader_block()}</div></section>'
+    body += f'<section><div class="wrap">{team_block()}</div></section>'
+    body += f'<section class="alt"><div class="wrap">{sec_head("Besetzungen", "Vom Duo bis zur großen Band", EXTENDED[1])}{lineup_cards()}</div></section>'
+    if SHOW_MEMBERS:
+        body += f'<section><div class="wrap">{sec_head("Line-up", "Die Musiker")}{members(True)}</div></section>'
     body += f'<section id="musik"><div class="wrap">{sec_head("Schau mal rein", "ICONICS live")}{videos()}</div></section>'
     body += f'<section class="alt"><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials()}</div></section>'
     body += cta()
     page('band/', 'ICONICS – Die Band | Professionelle Live-Musik mit Leidenschaft',
-         'Lerne ICONICS kennen: Sängerin Mickela Löffel (The Voice of Germany) und vier Profimusiker aus Popakademie, Musikhochschule Mannheim und Drummers Institute.', body, 'band/', ogimg='iconics-band-neon')
+         'Lerne ICONICS kennen: Sängerin und Bandleaderin Mickela Löffel (The Voice of Germany) und ein Team aus Profimusikern von Popakademie, Musikhochschule Mannheim und Drummers Institute.', body, 'band/', ogimg='iconics-band-neon')
 
 def build_faq():
     body = hero('FAQ', 'Kurze Frage, kurze Antwort', 'Alles Wichtige rund um Buchung, Besetzung, Technik und Ablauf. Eure Frage ist nicht dabei? Ruft uns an oder schreibt uns.', 'iconics-band-buehne', btn_anfrage('Anfrage stellen') + f'<a class="btn ghost" href="{SITE["whatsapp"]}" target="_blank" rel="noopener">WhatsApp</a>')

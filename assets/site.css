@@ -223,3 +223,8 @@ footer .bottom{border-top:1px solid var(--line);margin-top:46px;padding-top:22px
 .member.ext{justify-content:flex-start}
 .ext-ico{aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(circle,rgba(227,204,120,.18),transparent 65%),var(--bg2)}
 .ext-ico img{width:34%;height:auto}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gal figure{margin:0}.gal img{aspect-ratio:1;object-fit:cover;width:100%;border-radius:14px}
+.gal figure:first-child{grid-column:1/-1}.gal figure:first-child img{aspect-ratio:16/9}
+.lq{font-style:italic;color:var(--cream);border-left:3px solid var(--gold);padding-left:16px;margin-top:16px;font-size:1.1rem}
+.split img{max-height:680px}
