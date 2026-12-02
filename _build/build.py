@@ -287,10 +287,15 @@ def build_gala():
     body += cta('Eure eigene Gala mit ICONICS?', 'Firmengala, Jubiläum oder festlicher Abend: Wir bringen die Gala-Show auch auf eure Bühne.', 'Firmenevent')
     page('iconics-gala-2026/', 'ICONICS GALA 2026 – Live-Konzert im Zieglersaal Karlsruhe', 'Rückblick auf die ICONICS GALA am 23. Oktober 2026 im Akropolis Zieglersaal Karlsruhe: roter Teppich, Sektempfang, ikonische Live-Musik und DJ-Aftershow.', body, None, ogimg='iconics-gala-plakat')
 
+# Ab 01.01.2027 führt Mickela ICONICS allein -> nach diesem Datum einmal neu bauen
+NEW_OWNER = datetime.date.today() >= datetime.date(2027, 1, 1)
+OWNER_BLOCK = (f'<p>ICONICS<br>Inhaberin: Mickela Löffel<br>{SITE["street"]}<br>{SITE["zip"]} {SITE["city"]}</p>' if NEW_OWNER else
+               f'<p>ICONICS GbR<br>{SITE["street"]}<br>{SITE["zip"]} {SITE["city"]}</p><h2>Vertreten durch</h2><p>Mickela Löffel, Benjamin Braun (vertretungsberechtigte Gesellschafter)</p>')
+OWNER_SHORT = 'ICONICS, Inhaberin Mickela Löffel' if NEW_OWNER else 'ICONICS GbR'
+
 def build_legal():
     imp = f'''<section style="padding-top:150px"><div class="wrap narrow prose"><h1>Impressum</h1>
-<h2>Angaben gemäß § 5 DDG</h2><p>ICONICS GbR<br>{SITE["street"]}<br>{SITE["zip"]} {SITE["city"]}</p>
-<h2>Vertreten durch</h2><p>Mickela Löffel, Benjamin Braun (vertretungsberechtigte Gesellschafter)</p>
+<h2>Angaben gemäß § 5 DDG</h2>{OWNER_BLOCK}
 <h2>Kontakt</h2><p>Telefon: {SITE["phone"]}<br>E-Mail: <a href="mailto:{SITE["email"]}">{SITE["email"]}</a></p>
 <h2>Verantwortlich für den Inhalt</h2><p>Mickela Löffel, Anschrift wie oben</p>
 <h2>Social Media</h2><p>Dieses Impressum gilt auch für <a href="{SITE["instagram"]}">instagram.com/iconics.band</a> und <a href="{SITE["youtube"]}">youtube.com/@ICONICS_BAND</a>.</p>
@@ -298,7 +303,7 @@ def build_legal():
 <h2>Verbraucherstreitbeilegung</h2><p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p></div></section>'''
     page('impressum/', 'Impressum – ICONICS', 'Impressum der Live-Band ICONICS aus Karlsruhe.', imp, None, noindex=True)
     ds = f'''<section style="padding-top:150px"><div class="wrap narrow prose"><h1>Datenschutz­erklärung</h1>
-<h2>1. Verantwortliche Stelle</h2><p>ICONICS GbR, {SITE["street"]}, {SITE["zip"]} {SITE["city"]}<br>E-Mail: <a href="mailto:{SITE["email"]}">{SITE["email"]}</a>, Telefon: {SITE["phone"]}</p>
+<h2>1. Verantwortliche Stelle</h2><p>{OWNER_SHORT}, {SITE["street"]}, {SITE["zip"]} {SITE["city"]}<br>E-Mail: <a href="mailto:{SITE["email"]}">{SITE["email"]}</a>, Telefon: {SITE["phone"]}</p>
 <h2>2. Überblick</h2><p>Diese Website setzt keine Cookies, verwendet keine Analyse- oder Tracking-Dienste und lädt Schriften lokal vom eigenen Server. Personenbezogene Daten verarbeiten wir nur, soweit es für den Betrieb der Website und die Bearbeitung eurer Anfragen nötig ist.</p>
 <h2>3. Hosting</h2><p>Die Website wird bei GitHub Pages gehostet (GitHub Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit, aufgerufene Seite und Browserinformationen, um die Website auszuliefern und die Sicherheit zu gewährleisten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren, stabilen Website). GitHub ist unter dem EU-US Data Privacy Framework zertifiziert. Weitere Informationen: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
 <h2>4. Anfrage-Formular</h2><p>Wenn ihr uns über das Formular eine Anfrage sendet, verarbeiten wir eure Angaben (z. B. Name, E-Mail, Telefon, Datum, Ort, Nachricht), um die Anfrage zu beantworten und ein Angebot zu erstellen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) sowie eure Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Die Übermittlung erfolgt über Google Apps Script (Google Ireland Ltd., Gordon House, Barrow Street, Dublin 4, Irland), die Anfragen werden anschließend in unserem Projektmanagement-Tool monday.com (monday.com Ltd., Tel Aviv, Israel) gespeichert. Beide Anbieter verarbeiten die Daten in unserem Auftrag; für Übermittlungen in Drittländer bestehen Angemessenheitsbeschlüsse bzw. Zertifizierungen unter dem EU-US Data Privacy Framework. Wir löschen eure Daten, sobald sie für den Zweck nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
