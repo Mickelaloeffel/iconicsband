@@ -219,3 +219,7 @@ footer .bottom{border-top:1px solid var(--line);margin-top:46px;padding-top:22px
 .bad input,.bad select,.opts.bad label{border-color:#ff9f9f!important}
 .pkgcard .price{font-size:1.6rem;font-weight:800;color:var(--gold);line-height:1.1}
 .pkgcard .btn{margin-top:auto;align-self:flex-start}
+.lineup h3{font-size:1.4rem}
+.member.ext{justify-content:flex-start}
+.ext-ico{aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(circle,rgba(227,204,120,.18),transparent 65%),var(--bg2)}
+.ext-ico img{width:34%;height:auto}

@@ -148,6 +148,8 @@ def members(full=False):
         q = f'<blockquote>„{m["quote"]}“</blockquote>' if full and m['quote'] else ''
         bio = f'<p class="bio">{m["bio"]}</p>' if full else ''
         cards.append(f'<article class="member">{img(m["img"], m["name"] + " – " + m["role"] + " bei ICONICS")}<div class="in"><h3>{m["name"]}</h3><span class="role">{m["role"]}</span>{q}{bio}<div class="soc">{soc}</div></div></article>')
+    if full:
+        cards.append(f'<article class="member ext"><div class="ext-ico"><img src="{{R}}favicon.svg" alt="" width="90" height="90"></div><div class="in"><h3>{EXTENDED[0]}</h3><span class="role">Ab 3 Sets zu sechst</span><p class="bio">{EXTENDED[1]}</p></div></article>')
     return f'<div class="grid {"g3" if full else "g5"}">' + ''.join(cards) + '</div>'
 
 def testimonials(n=6, wedding_first=False):
@@ -167,6 +169,10 @@ def audio():
 def steps(after=False):
     s = STEPS + ([STEP_AFTER] if after else [])
     return f'<div class="grid {"g4" if after else "g3"} steps">' + ''.join(f'<div class="card step"><h4>{t}</h4><p>{d}</p></div>' for t, d in s) + '</div>'
+
+def lineup_cards():
+    cards = ''.join(f'<div class="card lineup"><span class="eyebrow" style="margin:0">{n}</span><h3>{who}</h3><p>{what}</p><p class="small">Ideal für: {use}</p></div>' for n, who, what, use in LINEUPS)
+    return f'<div class="grid g4">{cards}</div><p class="small center" style="margin-top:20px">Alle Besetzungen auf Wunsch erweiterbar, z. B. mit Geige, Cello, Saxofon oder DJ. Preise seht ihr direkt im Anfrageformular.</p>'
 
 def pkg_cards():
     cards = ''.join(f'<div class="card pkgcard"><h3>{p["name"]}</h3><p class="price">ab {p["price"]}</p><p>{p["desc"]}</p>{btn_anfrage("Anfragen", cls="btn ghost")}</div>' for p in PACKAGES if p['price'])
@@ -210,6 +216,7 @@ def build_offer(slug, o):
     body += f'''<section><div class="wrap split"><div><span class="eyebrow">Unser Versprechen</span><h2>Erstklassige Live-Musik, perfekte Organisation</h2><p class="lead" style="margin-top:16px">ICONICS steht für unvergessliche Momente. Wir liefern professionelle Performance, maßgeschneiderte Konzepte und eine Atmosphäre, die begeistert.</p><ul class="checks">{"".join(f"<li>{p}</li>" for p in PROMISE)}</ul></div><div>{img("iconics-band-gruppenfoto", "Die Band ICONICS")}</div></div></section>'''
     body += '<section class="alt"><div class="wrap">' + sec_head('Unser Angebot', 'Musik für jeden Moment') + '<div class="grid g3">' + ''.join(f'<article class="card img">{img(i, t + " mit ICONICS")}<div class="in"><h3>{t}</h3><p>{d}</p></div></article>' for t, d, i in o['cards']) + '</div></div></section>'
     body += '<section><div class="wrap">' + sec_head('Dein Vorteil', 'Warum ICONICS') + '<div class="grid g3">' + ''.join(f'<div class="card"><span class="ico">★</span><h4>{t}</h4><p>{d}</p></div>' for t, d in o['adv']) + '</div></div></section>'
+    body += f'<section id="besetzung"><div class="wrap">{sec_head("Besetzungen", "Vom Duo bis zur großen Band", "Ihr wählt die Besetzung, die zu eurem Event passt. Für längere Abende kombinieren wir auch: Duo zur Trauung, Band zur Party.")}{lineup_cards()}</div></section>'
     body += f'<section class="alt" id="ablauf"><div class="wrap">{sec_head("Deine Buchung", "So einfach geht’s")}{steps(o["after"])}</div></section>'
     body += f'<section><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials(6, slug == "hochzeiten")}</div></section>'
     body += f'<section class="alt"><div class="wrap narrow">{sec_head("FAQ", "Noch Fragen?")}{faq_list(o["faq"])}<p class="center" style="margin-top:26px"><a href="{{R}}faq/">Alle Fragen ansehen →</a></p></div></section>'

@@ -147,7 +147,7 @@ REGION = ['Karlsruhe', 'Stuttgart', 'Mannheim', 'Heidelberg', 'Baden-Baden', 'Pf
 PACKAGES = [
     {'id': 'Duo', 'name': 'ICONICS DUO', 'desc': 'Gesang mit Gitarre oder Piano. Ideal für Trauung, Sektempfang und Dinner.', 'price': '1.400 €'},
     {'id': 'Trio', 'name': 'ICONICS TRIO', 'desc': 'Gesang, Keys/Gitarre und Drums. Mehr Fülle für Empfang, Dinner und Party.', 'price': '1.800 €'},
-    {'id': 'Band', 'name': 'ICONICS BAND', 'desc': 'Die volle Partyband mit 6 Musikern, inklusive Tontechnik.', 'price': '3.800 €'},
+    {'id': 'Band', 'name': 'ICONICS BAND', 'desc': 'Die volle Partyband mit 5 bis 6 Musikern, inklusive Tontechnik. Ab 3 Sets immer in 6er-Besetzung.', 'price': '3.800 €'},
     {'id': 'Band + DJ', 'name': 'BAND + DJ PARTY', 'desc': 'Live-Band und DJ im Wechsel: Party ohne Pause bis in die Nacht, inklusive Tontechnik.', 'price': '4.700 €'},
     {'id': 'Beratung', 'name': 'Berat mich', 'desc': 'Ihr seid unsicher? Wir finden gemeinsam die passende Besetzung.', 'price': None},
 ]
@@ -157,3 +157,12 @@ EXTRAS = ['Trauung', 'Sektempfang', 'Dinner-Musik', 'Late Night Session', 'Zusat
 BUDGETS = ['unter 2.000 €', '2.000 – 4.000 €', '4.000 – 6.000 €', 'über 6.000 €', 'Noch offen']
 SOURCES = ['Google', 'Instagram', 'Empfehlung', 'Hochzeitsmesse', 'Live gesehen', 'Sonstiges']
 URGENCY = 'Jetzt deinen Termin 2027 sichern'
+
+# Besetzungen auf einen Blick (ohne Preise, für die Angebotsseiten)
+LINEUPS = [
+    ('DUO', '2 Musiker', 'Gesang mit Gitarre oder Piano', 'Trauung, Sektempfang, Dinner'),
+    ('TRIO', '3 Musiker', 'Gesang, Keys/Gitarre, Drums', 'Empfang, Dinner, kleinere Party'),
+    ('BAND', '5–6 Musiker', 'Volle Band, ab 3 Sets immer zu sechst', 'Hochzeitsparty, Firmenfeier, Gala'),
+    ('BAND + DJ', 'Band & DJ', 'Live-Sets und DJ im Wechsel', 'Party ohne Pause bis spät in die Nacht'),
+]
+EXTENDED = ('Erweiterte Besetzung', 'Für längere Abende ab drei Sets spielen wir zu sechst, mit zusätzlichen Musikern aus unserem festen Team. So bleibt die Energie bis zum letzten Song oben.')
