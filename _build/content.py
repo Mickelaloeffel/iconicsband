@@ -145,13 +145,15 @@ REGION = ['Karlsruhe', 'Stuttgart', 'Mannheim', 'Heidelberg', 'Baden-Baden', 'Pf
 
 # Anfrage-Formular: Pakete mit "ab"-Preis (price=None -> kein Preis anzeigen)
 PACKAGES = [
-    {'id': 'Duo', 'name': 'ICONICS DUO', 'desc': 'Gesang & Gitarre/Piano. Ideal für Trauung, Sektempfang und Dinner.', 'price': None},
-    {'id': 'Trio', 'name': 'ICONICS TRIO', 'desc': 'Gesang, Keys/Gitarre und Drums. Mehr Fülle für Empfang, Dinner und Party.', 'price': None},
-    {'id': 'Band', 'name': 'ICONICS BAND', 'desc': 'Die volle Partyband inklusive Ton- und Lichttechnik.', 'price': None},
+    {'id': 'Duo', 'name': 'ICONICS DUO', 'desc': 'Gesang mit Gitarre oder Piano. Ideal für Trauung, Sektempfang und Dinner.', 'price': '1.400 €'},
+    {'id': 'Trio', 'name': 'ICONICS TRIO', 'desc': 'Gesang, Keys/Gitarre und Drums. Mehr Fülle für Empfang, Dinner und Party.', 'price': '1.800 €'},
+    {'id': 'Band', 'name': 'ICONICS BAND', 'desc': 'Die volle Partyband mit 6 Musikern, inklusive Tontechnik.', 'price': '3.800 €'},
+    {'id': 'Band + DJ', 'name': 'BAND + DJ PARTY', 'desc': 'Live-Band und DJ im Wechsel: Party ohne Pause bis in die Nacht, inklusive Tontechnik.', 'price': '4.700 €'},
     {'id': 'Beratung', 'name': 'Berat mich', 'desc': 'Ihr seid unsicher? Wir finden gemeinsam die passende Besetzung.', 'price': None},
 ]
-PRICE_NOTE = 'Alle Preise inkl. Technik, zzgl. Anfahrt ab Karlsruhe. Das genaue Angebot hängt von Dauer, Ort und Extras ab.'
-EXTRAS = ['Trauung', 'Sektempfang', 'Dinner-Musik', 'Late Night Session', 'Zusatzset', 'DJ', 'Lichttechnik']
-BUDGETS = ['unter 1.500 €', '1.500 – 3.000 €', '3.000 – 5.000 €', 'über 5.000 €', 'Noch offen']
+# Preise vorläufig (Stand 02.12.2026), Steuerhinweis erst nach Prüfung final
+PRICE_NOTE = 'Alle Preise sind „ab“-Preise zzgl. Anfahrt ab Karlsruhe. Das genaue Angebot hängt von Dauer, Ort und Extras ab.'
+EXTRAS = ['Trauung', 'Sektempfang', 'Dinner-Musik', 'Late Night Session', 'Zusatzset', 'DJ', 'Lichttechnik', 'Geige', 'Cello', 'Saxofon']
+BUDGETS = ['unter 2.000 €', '2.000 – 4.000 €', '4.000 – 6.000 €', 'über 6.000 €', 'Noch offen']
 SOURCES = ['Google', 'Instagram', 'Empfehlung', 'Hochzeitsmesse', 'Live gesehen', 'Sonstiges']
 URGENCY = 'Jetzt deinen Termin 2027 sichern'
