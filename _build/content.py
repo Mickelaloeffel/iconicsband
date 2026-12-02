@@ -142,3 +142,16 @@ CITIES = {
 }
 
 REGION = ['Karlsruhe', 'Stuttgart', 'Mannheim', 'Heidelberg', 'Baden-Baden', 'Pforzheim', 'Freiburg', 'Heilbronn', 'Ulm', 'Ludwigsburg', 'Esslingen', 'Tübingen', 'Reutlingen', 'Konstanz', 'Ludwigshafen', 'Speyer', 'Landau', 'Mainz', 'Kaiserslautern', 'Worms', 'Trier', 'Koblenz', 'München', 'Nürnberg', 'Augsburg', 'Würzburg']
+
+# Anfrage-Formular: Pakete mit "ab"-Preis (price=None -> kein Preis anzeigen)
+PACKAGES = [
+    {'id': 'Duo', 'name': 'ICONICS DUO', 'desc': 'Gesang & Gitarre/Piano. Ideal für Trauung, Sektempfang und Dinner.', 'price': None},
+    {'id': 'Trio', 'name': 'ICONICS TRIO', 'desc': 'Mehr Fülle im Sound. Für Empfang, Dinner und entspannte Party.', 'price': None},
+    {'id': 'Band', 'name': 'ICONICS BAND', 'desc': 'Die volle Partyband inklusive Ton- und Lichttechnik.', 'price': None},
+    {'id': 'Beratung', 'name': 'Berat mich', 'desc': 'Ihr seid unsicher? Wir finden gemeinsam die passende Besetzung.', 'price': None},
+]
+PRICE_NOTE = 'Alle Preise inkl. Technik, zzgl. Anfahrt ab Karlsruhe. Das genaue Angebot hängt von Dauer, Ort und Extras ab.'
+EXTRAS = ['Trauung', 'Sektempfang', 'Dinner-Musik', 'Late Night Session', 'Zusatzset', 'DJ', 'Lichttechnik']
+BUDGETS = ['unter 1.500 €', '1.500 – 3.000 €', '3.000 – 5.000 €', 'über 5.000 €', 'Noch offen']
+SOURCES = ['Google', 'Instagram', 'Empfehlung', 'Hochzeitsmesse', 'Live gesehen', 'Sonstiges']
+URGENCY = 'Jetzt deinen Termin 2027 sichern'

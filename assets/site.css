@@ -197,3 +197,23 @@ footer .bottom{border-top:1px solid var(--line);margin-top:46px;padding-top:22px
 .small{font-size:.8rem;color:var(--muted)}
 .msg{margin-top:14px;font-size:.9rem}.msg.err{color:#ff9f9f}
 @media(max-width:520px){.opts{grid-template-columns:1fr}.mbox{padding:28px 20px}}
+
+/* Kontakt & Pakete */
+.kontakt{display:grid;grid-template-columns:400px 1fr;gap:34px;align-items:start}
+.person{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:sticky;top:100px}
+.person img{aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;width:100%}
+.person .in{padding:26px}
+.person h3{margin-bottom:10px}
+.direct{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.modal.inline{position:static;display:block;background:none;padding:0;z-index:auto}
+.modal.inline .mbox{max-width:none;max-height:none;overflow:visible}
+.pkgs{grid-template-columns:1fr 1fr}
+.pkg{align-items:flex-start!important}
+.pkg span{display:flex;flex-direction:column;gap:3px}
+.pkg b{color:var(--cream);font-weight:600}
+.pkg .pp{color:var(--gold);font-weight:600;font-size:.9rem}
+.pkg small{color:var(--muted);font-size:.82rem;line-height:1.4}
+.fld select{appearance:auto}
+@media(max-width:900px){.kontakt{grid-template-columns:1fr}.person{position:static}.person img{aspect-ratio:1}}
+@media(max-width:520px){.pkgs{grid-template-columns:1fr}}
+.bad input,.bad select,.opts.bad label{border-color:#ff9f9f!important}

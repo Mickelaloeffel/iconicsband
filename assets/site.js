@@ -17,27 +17,28 @@ if(q)q.addEventListener('input',function(){var v=q.value.toLowerCase();document.
 
 // Anfrage-Formular
 var M=document.getElementById('anfrage');if(!M)return;
-var steps=[].slice.call(M.querySelectorAll('.ws')),cur=0,bar=M.querySelector('.prog i');
-function show(i){steps.forEach(function(s,k){s.classList.toggle('on',k===i)});cur=i;bar.style.width=((i+1)/(steps.length-1)*100)+'%'}
-function open(pre){M.classList.add('open');document.body.style.overflow='hidden';if(pre){var r=M.querySelector('input[name=anlass][value="'+pre+'"]');if(r)r.checked=true}show(0)}
+var INL=M.classList.contains('inline'),steps=[].slice.call(M.querySelectorAll('.ws')),cur=0,bar=M.querySelector('.prog i');
+function show(i){steps.forEach(function(s,k){s.classList.toggle('on',k===i)});cur=i;bar.style.width=((i+1)/(steps.length-1)*100)+'%';if(INL&&i>0&&M.getBoundingClientRect().top<0)M.scrollIntoView({behavior:'smooth'})}
+function open(pre){if(INL){M.scrollIntoView({behavior:'smooth'})}else{M.classList.add('open');document.body.style.overflow='hidden'}if(pre){var r=M.querySelector('input[name=anlass][value="'+pre+'"]');if(r)r.checked=true}show(0)}
 function close(){M.classList.remove('open');document.body.style.overflow=''}
 document.querySelectorAll('[data-anfrage]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();open(b.dataset.anfrage)})});
 M.addEventListener('click',function(e){if(e.target===M)close()});
-M.querySelector('.x').addEventListener('click',close);
-addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-if(location.hash==='#anfrage')open();
+if(!INL)M.querySelector('.x').addEventListener('click',close);
+addEventListener('keydown',function(e){if(e.key==='Escape'&&!INL)close()});
+if(location.hash==='#anfrage'&&!INL)open();
 function val(n){var el=M.querySelector('[name='+n+']:checked')||M.querySelector('[name='+n+']');return el?el.value.trim():''}
 function vals(n){return [].map.call(M.querySelectorAll('[name='+n+']:checked'),function(x){return x.value}).join(', ')}
 function ok(){var s=steps[cur],bad=null;s.querySelectorAll('[required]').forEach(function(f){
   if(bad)return;if(f.type==='radio'){if(!s.querySelector('[name='+f.name+']:checked'))bad=f}else if(f.type==='checkbox'){if(!f.checked)bad=f}else if(!f.checkValidity())bad=f});
+  s.querySelectorAll('.bad').forEach(function(x){x.classList.remove('bad')});if(bad){(bad.closest('.fld')||bad.closest('.opts')||bad.parentNode).classList.add('bad')}
   var m=s.querySelector('.msg');if(bad){m.className='msg err';m.textContent='Bitte fülle die markierten Angaben aus.';return false}m.textContent='';return true}
 M.querySelectorAll('[data-next]').forEach(function(b){b.addEventListener('click',function(){if(ok())show(cur+1)})});
 M.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){show(cur-1)})});
 M.querySelector('form').addEventListener('submit',async function(e){
   e.preventDefault();if(!ok())return;var m=steps[cur].querySelector('.msg'),btn=e.submitter;
   m.className='msg';m.textContent='Anfrage wird gesendet …';btn.disabled=true;
-  var d={name:val('name'),email:val('email'),telefon:val('telefon'),datum:val('datum'),anlass:'ICONICS – '+val('anlass'),
-    paketText:'ICONICS Band: '+val('besetzung')+(vals('teile')?' | Programm: '+vals('teile'):''),budget:val('budget'),ort:val('ort'),region:'ICONICS-Website',gaeste:val('gaeste'),
+  var d={name:val('name'),email:val('email'),telefon:val('telefon'),datum:val('datum'),anlass:'ICONICS – '+val('anlass'),quelle:val('quelle'),
+    paketText:'ICONICS '+val('besetzung')+(vals('teile')?' | Extras: '+vals('teile'):''),budget:val('budget'),ort:val('ort'),region:'ICONICS-Website | gefunden über: '+(val('quelle')||'k. A.'),gaeste:val('gaeste'),
     nachricht:'[Anfrage über iconicsband.de] '+val('nachricht')};
   try{var r=await fetch(M.dataset.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({source:'website',data:d})});
     var j=await r.json();if(!j.ok)throw new Error(j.error||'Fehler');show(steps.length-1)}

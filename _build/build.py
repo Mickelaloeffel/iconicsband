@@ -55,28 +55,39 @@ def footer():
 def radio(name, opts, req=True):
     return '<div class="opts">' + ''.join(f'<label><input type="radio" name="{name}" value="{o}"{" required" if req and i == 0 else ""}> {o}</label>' for i, o in enumerate(opts)) + '</div>'
 
-def modal():
+def pkg_options():
+    out = []
+    for i, p in enumerate(PACKAGES):
+        price = f'<span class="pp">ab {p["price"]}</span>' if p['price'] else ''
+        out.append(f'<label class="pkg"><input type="radio" name="besetzung" value="{p["id"]}"{" required" if i == 0 else ""}><span><b>{p["name"]}</b>{price}<small>{p["desc"]}</small></span></label>')
+    note = f'<p class="small" style="margin-top:10px">{PRICE_NOTE}</p>' if any(p['price'] for p in PACKAGES) else ''
+    return '<div class="opts pkgs">' + ''.join(out) + '</div>' + note
+
+def modal(inline=False):
     nav = lambda back=True, last=False: '<p class="msg"></p><div class="wnav">' + ('<button type="button" class="btn ghost" data-back>Zurück</button>' if back else '<span></span>') + ('<button type="submit" class="btn">Anfrage senden</button>' if last else '<button type="button" class="btn" data-next>Weiter</button>') + '</div>'
-    teile = ''.join(f'<label><input type="checkbox" name="teile" value="{t}"> {t}</label>' for t in ['Trauung', 'Sektempfang', 'Dinner', 'Party'])
-    return f'''<div class="modal" id="anfrage" role="dialog" aria-modal="true" aria-labelledby="anfrageT" data-url="{SITE["form_url"]}"><div class="mbox">
-<button class="x" aria-label="Schließen">×</button><span class="eyebrow">Unverbindlich anfragen</span><h2 id="anfrageT" style="font-size:1.6rem">Band buchen</h2>
+    extras = ''.join(f'<label><input type="checkbox" name="teile" value="{t}"> {t}</label>' for t in EXTRAS)
+    budget = ''.join(f'<option>{b}</option>' for b in BUDGETS)
+    src = ''.join(f'<option>{b}</option>' for b in SOURCES)
+    close = '' if inline else '<button class="x" aria-label="Schließen">×</button>'
+    return f'''<div class="modal{' inline' if inline else ''}" id="anfrage" role="{'region' if inline else 'dialog'}" aria-labelledby="anfrageT" data-url="{SITE["form_url"]}"><div class="mbox">
+{close}<span class="eyebrow">{"In 2 Minuten zum Angebot" if inline else URGENCY}</span><h2 id="anfrageT" style="font-size:1.6rem">Unverbindlich anfragen</h2>
 <div class="prog"><i style="width:25%"></i></div><form novalidate>
 <div class="ws on"><h3>Was feiert ihr?</h3><p class="hint">Schritt 1 von 4</p>{radio("anlass", ["Hochzeit", "Firmenevent", "Geburtstag / Privatfeier", "Sonstiges Event"])}{nav(False)}</div>
-<div class="ws"><h3>Wann und wo?</h3><p class="hint">Schritt 2 von 4</p>
+<div class="ws"><h3>Welches Paket passt?</h3><p class="hint">Schritt 2 von 4</p>{pkg_options()}
+<p class="hint" style="margin:18px 0 10px">Extras (optional):</p><div class="opts">{extras}</div>{nav()}</div>
+<div class="ws"><h3>Wann, wo und wie groß?</h3><p class="hint">Schritt 3 von 4</p>
 <div class="fld"><label for="f-datum">Datum *</label><input id="f-datum" type="date" name="datum" required></div>
 <div class="fld"><label for="f-ort">Ort / Location *</label><input id="f-ort" name="ort" required placeholder="z. B. Karlsruhe, Schlosshotel"></div>
-<div class="fld"><label for="f-gaeste">Anzahl Gäste</label><input id="f-gaeste" name="gaeste" inputmode="numeric" placeholder="ca. 120"></div>{nav()}</div>
-<div class="ws"><h3>Welche Besetzung?</h3><p class="hint">Schritt 3 von 4 · Wir beraten euch gerne, wenn ihr unsicher seid.</p>
-{radio("besetzung", ["Duo", "Trio", "Volle Band", "Weiß ich noch nicht"])}
-<p class="hint" style="margin:18px 0 10px">Musik gewünscht für (optional):</p><div class="opts">{teile}</div>
-<div class="fld" style="margin-top:16px"><label for="f-budget">Budget (optional)</label><input id="f-budget" name="budget" placeholder="z. B. 2.500 €"></div>{nav()}</div>
-<div class="ws"><h3>Wie erreichen wir euch?</h3><p class="hint">Schritt 4 von 4</p>
+<div class="fld"><label for="f-gaeste">Anzahl Gäste</label><input id="f-gaeste" name="gaeste" inputmode="numeric" placeholder="ca. 120"></div>
+<div class="fld"><label for="f-budget">Euer Budget für die Musik *</label><select id="f-budget" name="budget" required><option value="">Bitte wählen</option>{budget}</select></div>{nav()}</div>
+<div class="ws"><h3>Wie erreichen wir euch?</h3><p class="hint">Schritt 4 von 4 · Wir rufen euch innerhalb von 24 Stunden zurück.</p>
 <div class="fld"><label for="f-name">Name *</label><input id="f-name" name="name" required autocomplete="name"></div>
+<div class="fld"><label for="f-tel">Telefon für den Rückruf *</label><input id="f-tel" type="tel" name="telefon" required autocomplete="tel" placeholder="z. B. 0176 12345678"></div>
 <div class="fld"><label for="f-email">E-Mail *</label><input id="f-email" type="email" name="email" required autocomplete="email"></div>
-<div class="fld"><label for="f-tel">Telefon</label><input id="f-tel" type="tel" name="telefon" autocomplete="tel"></div>
+<div class="fld"><label for="f-quelle">Wie habt ihr uns gefunden?</label><select id="f-quelle" name="quelle"><option value="">Bitte wählen</option>{src}</select></div>
 <div class="fld"><label for="f-msg">Nachricht</label><textarea id="f-msg" name="nachricht" placeholder="Was ist euch wichtig? Wunschsongs, Ablauf, Fragen …"></textarea></div>
 <label class="small" style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" required style="margin-top:4px"> Ich habe die <a href="{{R}}datenschutz/" target="_blank">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden.</label>{nav(True, True)}</div>
-<div class="ws"><h3>Danke für eure Anfrage!</h3><p style="margin-top:12px">Wir melden uns in der Regel innerhalb von 48 Stunden mit einem individuellen Angebot. Eilig? Ruft uns an unter <a href="tel:{SITE["phone_link"]}">{SITE["phone"]}</a>.</p></div>
+<div class="ws"><h3>Danke für eure Anfrage!</h3><p style="margin-top:12px">Wir melden uns innerhalb von 24 Stunden telefonisch bei euch. Eilig? Ruft direkt an: <a href="tel:{SITE["phone_link"]}">{SITE["phone"]}</a>.</p></div>
 </form></div></div>'''
 
 def org_schema():
@@ -110,7 +121,7 @@ def page(path, title, desc, body, cur='', schema=None, ogimg='iconics-band-live-
 <script type="application/ld+json">{ld}</script></head>
 <body>{header(cur)}
 <main id="main">{body}</main>
-{footer()}{modal()}
+{footer()}{'' if 'id="anfrage"' in body else modal()}
 <script src="{{R}}assets/site.js?v={TODAY}" defer></script></body></html>'''
     doc = doc.replace('{R}', R)
     out = os.path.join(ROOT, path, 'index.html') if path else os.path.join(ROOT, 'index.html')
@@ -160,8 +171,8 @@ def steps(after=False):
 def faq_list(items):
     return '<div class="faq">' + ''.join(f'<details><summary>{f["q"]}</summary><p>{f["a"]}</p></details>' for f in items) + '</div>'
 
-def cta(h='Lasst uns über euer Event sprechen', lead='Erzählt uns in einer Minute, was ihr plant. Wir melden uns schnell mit einem individuellen Angebot.', pre=''):
-    return f'''<section class="cta" id="kontakt"><div class="wrap narrow"><span class="eyebrow">Jetzt anfragen</span><h2>{h}</h2><p class="lead" style="margin-top:16px">{lead}</p>
+def cta(h=URGENCY, lead='Erzählt uns in einer Minute, was ihr plant. Wir rufen euch innerhalb von 24 Stunden zurück.', pre=''):
+    return f'''<section class="cta" id="kontakt"><div class="wrap narrow"><span class="eyebrow">Rückruf innerhalb von 24 Stunden</span><h2>{h}</h2><p class="lead" style="margin-top:16px">{lead}</p>
 <div class="btns">{btn_anfrage("Unverbindlich anfragen", pre)}<a class="btn ghost" href="{SITE["whatsapp"]}" target="_blank" rel="noopener">WhatsApp schreiben</a></div>
 <div class="contact-row"><a href="tel:{SITE["phone_link"]}">{SITE["phone"]}</a><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></div></div></section>'''
 
@@ -184,7 +195,7 @@ def build_home():
     body += f'''<section class="alt"><div class="wrap">{sec_head("Deine Band", "Fünf Profis, ein Sound", "Ausgebildet an der Popakademie, der Musikhochschule Mannheim und dem Drummers Institute, erprobt auf großen Bühnen.")}{members()}<div class="btns" style="justify-content:center"><a class="btn ghost" href="{{R}}band/">Mehr über die Band</a></div></div></section>'''
     body += f'''<section id="musik"><div class="wrap">{sec_head("Deine Musik", "Hör und sieh selbst", "Ob pulsierende Party-Nacht, stilvolle Gala oder romantische Hochzeit: ICONICS liefert den Soundtrack, mit legendären Klassikern und aktuellen Hits.")}{videos()}<div class="btns" style="justify-content:center"><a class="btn ghost" href="{{R}}musik/">Zur Setlist</a></div></div></section>'''
     body += f'''<section class="alt"><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials()}</div></section>'''
-    body += f'''<section><div class="wrap split"><div>{img("iconics-buehne-gala", "Bühne der ICONICS GALA in Karlsruhe")}</div><div><span class="eyebrow">ICONICS GALA · Karlsruhe</span><h2>Danke für die Gala 2026</h2><p class="lead" style="margin-top:16px">Am 23. Oktober 2026 haben wir den Zieglersaal der Akropolis in Karlsruhe in einen Abend voller ikonischer Songs verwandelt. Danke an alle Gäste, Partner und Sponsoren.</p><div class="btns"><a class="btn ghost" href="{{R}}iconics-gala-2026/">Zur Gala</a></div></div></div></section>'''
+    body += f'''<section><div class="wrap split"><div>{img("iconics-gala-live-mickela", "Mickela Löffel live auf der ICONICS GALA")}</div><div><span class="eyebrow">ICONICS GALA · Karlsruhe</span><h2>Danke für die Gala 2026</h2><p class="lead" style="margin-top:16px">Am 23. Oktober 2026 haben wir den Zieglersaal der Akropolis in Karlsruhe in einen Abend voller ikonischer Songs verwandelt. Danke an alle Gäste, Partner und Sponsoren.</p><div class="btns"><a class="btn ghost" href="{{R}}iconics-gala-2026/">Zur Gala</a></div></div></div></section>'''
     body += f'''<section class="alt"><div class="wrap center">{sec_head("Wir kommen zu dir", "Unterwegs in ganz Süddeutschland", "Wir kommen aus Karlsruhe und spielen vor allem in Baden-Württemberg und den angrenzenden Regionen, auf Anfrage auch deutschlandweit.")}{orte_tags()}</div></section>'''
     body += cta()
     page('', 'ICONICS – Live-Band für Hochzeiten, Firmenfeiern & Events in Karlsruhe',
@@ -248,20 +259,25 @@ def build_faq():
     page('faq/', 'FAQ – Häufige Fragen zur Live-Band | ICONICS', 'Was kostet eine Live-Band? Wie lange spielt ICONICS? Was muss ich bereitstellen? Antworten auf die häufigsten Fragen zu Buchung, Technik und Ablauf.', body, 'faq/', [faq_schema(FAQ)])
 
 def build_kontakt():
-    body = hero('Kontakt', 'Buche jetzt deine Band', 'Buche ICONICS so, wie es zu deinem Event und deinem Budget passt. Ob Duo oder die ganze Band: Wir haben das passende Angebot für dich.', 'iconics-liveband-auftritt', btn_anfrage('Anfrage starten') + '<a class="btn ghost" href="#ablauf">So funktioniert’s</a>')
-    body += f'''<section><div class="wrap grid g3">
-<div class="card"><span class="ico">✉</span><h4>Anfrage-Formular</h4><p>In vier kurzen Schritten zu eurem individuellen Angebot.</p>{btn_anfrage("Formular öffnen")}</div>
-<div class="card"><span class="ico">☎</span><h4>Telefon & WhatsApp</h4><p><a href="tel:{SITE["phone_link"]}">{SITE["phone"]}</a></p><a class="btn ghost" href="{SITE["whatsapp"]}" target="_blank" rel="noopener">WhatsApp schreiben</a></div>
-<div class="card"><span class="ico">@</span><h4>E-Mail</h4><p><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></p><p class="small">ICONICS · {SITE["street"]} · {SITE["zip"]} {SITE["city"]}</p></div>
-</div></section>'''
+    body = f'''<section style="padding-top:140px"><div class="wrap">
+<div class="sec-head center"><span class="eyebrow">{URGENCY}</span><h1>Buche jetzt deine Band</h1><p class="lead">Ob Duo oder die ganze Band: Erzählt uns in zwei Minuten von eurem Event. Wir rufen euch innerhalb von 24 Stunden zurück und erstellen euch ein individuelles Angebot.</p></div>
+<div class="kontakt">
+<aside class="person">{img("mickela-loeffel-ansprechpartnerin", "Mickela Löffel, Sängerin und Bandleaderin von ICONICS")}
+<div class="in"><span class="eyebrow">Deine Ansprechpartnerin</span><h3>Hi, ich bin Mickela!</h3>
+<p>Ich bin Sängerin und Bandleaderin von ICONICS und plane jedes Event persönlich mit euch, vom ersten Telefonat bis zum letzten Song.</p>
+<ul class="checks"><li>Rückruf innerhalb von 24 Stunden</li><li>Persönliche Beratung statt Standardangebot</li><li>Ein fester Ansprechpartner bis zum Event</li></ul>
+<div class="direct"><a class="btn" href="tel:{SITE["phone_link"]}">{SITE["phone"]}</a><a class="btn ghost" href="{SITE["whatsapp"]}" target="_blank" rel="noopener">WhatsApp</a></div>
+<p class="small" style="margin-top:14px"><a href="mailto:{SITE["email"]}">{SITE["email"]}</a><br>ICONICS · {SITE["street"]} · {SITE["zip"]} {SITE["city"]}</p></div></aside>
+<div>{modal(inline=True)}</div>
+</div></div></section>'''
     body += f'<section class="alt" id="ablauf"><div class="wrap">{sec_head("Deine Buchung", "So einfach geht’s")}{steps(True)}</div></section>'
     body += f'<section><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials()}</div></section>'
-    body += f'<section class="alt"><div class="wrap center">{sec_head("Wir kommen zu dir", "Unser Einzugsgebiet", "Wir kommen aus Karlsruhe und spielen vor allem in Süddeutschland.")}{orte_tags()}</div></section>'
+    body += f'<section class="alt"><div class="wrap center">{sec_head("Wir kommen zu dir", "Unser Einzugsgebiet", "Wir kommen aus Karlsruhe und spielen vor allem in Süddeutschland, auf Anfrage auch deutschlandweit.")}{orte_tags()}</div></section>'
     page('kontakt/', 'Kontakt – Buche jetzt deine Band für Hochzeit, Feier oder Event | ICONICS',
-         'Live-Band aus Karlsruhe für Hochzeiten, Firmenfeiern und Events anfragen: Formular, Telefon, WhatsApp oder E-Mail. Wir melden uns schnell mit einem Angebot.', body, 'kontakt/')
+         'Live-Band aus Karlsruhe für Hochzeiten, Firmenfeiern und Events anfragen. Rückruf innerhalb von 24 Stunden. Formular, Telefon, WhatsApp oder E-Mail.', body, 'kontakt/')
 
 def build_gala():
-    body = hero('Karlsruhe · 23. Oktober 2026', 'ICONICS GALA', 'Roter Teppich, Sektempfang, ikonische Live-Musik und DJ-Aftershow im historischen Zieglersaal der Akropolis Karlsruhe.', 'iconics-buehne-gala', '<a class="btn" href="' + SITE['instagram'] + '" target="_blank" rel="noopener">Folgt uns für News</a>' + btn_anfrage('ICONICS buchen', cls='btn ghost'))
+    body = hero('Karlsruhe · 23. Oktober 2026', 'ICONICS GALA', 'Roter Teppich, Sektempfang, ikonische Live-Musik und DJ-Aftershow im historischen Zieglersaal der Akropolis Karlsruhe.', 'iconics-gala-live-mickela', '<a class="btn" href="' + SITE['instagram'] + '" target="_blank" rel="noopener">Folgt uns für News</a>' + btn_anfrage('ICONICS buchen', cls='btn ghost'))
     body += f'''<section><div class="wrap split"><div><span class="eyebrow">Rückblick</span><h2>Danke, Karlsruhe!</h2><p class="lead" style="margin-top:16px">Der Vorhang öffnete sich, die ersten Akkorde erklangen, und mit einem Mal waren alle wieder 20: singend, tanzend, lachend. Am 23. Oktober 2026 haben wir mit euch die ikonischsten Momente der Musikgeschichte gefeiert.</p><p style="margin-top:16px">Danke an alle Gäste, Sponsoren und Partner, die diesen Abend möglich gemacht haben. Und ja: Die ICONICS GALA kommt wieder. Folgt uns auf Instagram, dann erfahrt ihr als Erste, wann es weitergeht.</p><ul class="checks"><li>Roter Teppich & Sektempfang</li><li>Ikonische Live-Songs von ICONICS</li><li>Historischer Zieglersaal der Akropolis</li><li>DJ-Aftershow bis in den frühen Morgen</li></ul></div><div>{img("iconics-gala-plakat", "Plakat der ICONICS GALA 2026")}</div></div></section>'''
     body += cta('Eure eigene Gala mit ICONICS?', 'Firmengala, Jubiläum oder festlicher Abend: Wir bringen die Gala-Show auch auf eure Bühne.', 'Firmenevent')
     page('iconics-gala-2026/', 'ICONICS GALA 2026 – Live-Konzert im Zieglersaal Karlsruhe', 'Rückblick auf die ICONICS GALA am 23. Oktober 2026 im Akropolis Zieglersaal Karlsruhe: roter Teppich, Sektempfang, ikonische Live-Musik und DJ-Aftershow.', body, None, ogimg='iconics-gala-plakat')
