@@ -71,7 +71,7 @@ OFFERS = {
  'hochzeiten': {
   'title': 'Hochzeitsband in Karlsruhe, Heidelberg, Stuttgart, Mannheim | ICONICS',
   'desc': 'Emotionale Live-Musik zur Trauung, Sektempfang, Dinner oder Party? ICONICS spielt als Duo, Trio oder Band. Finde heraus, ob euer Termin noch frei ist.',
-  'eyebrow': 'Hochzeiten', 'h1': 'Deine Hochzeit', 'img': 'hochzeit-brautpaar',
+  'eyebrow': 'Von der Trauung bis zur Party', 'h1': 'Deine Hochzeit', 'img': 'hochzeit-brautpaar',
   'intro': 'Mit ICONICS wird eure Hochzeit musikalisch unvergesslich. Ob gefühlvolle Balladen zur Trauung, entspannte Lounge-Musik zum Dinner oder eine mitreißende Party-Show: Wir sorgen in jedem Moment für die passende Stimmung und begleiten euren großen Tag mit einem maßgeschneiderten Musikkonzept.',
   'cards': [('Sektempfang', 'Beginnt eure Feier stilvoll: Mit Akustik-Arrangements schaffen wir die perfekte Atmosphäre für einen entspannten Empfang, bei dem sich eure Gäste auf den besonderen Tag einstimmen.', 'iconics-duo-gesang'),
             ('Trauung', 'Emotionale Musik für den schönsten Moment eures Lebens. Das ICONICS DUO begleitet eure Trauung mit gefühlvollen Interpretationen, live und mit Gänsehaut-Garantie.', 'hochzeit-trauung-duo'),
@@ -86,7 +86,7 @@ OFFERS = {
  'unternehmen': {
   'title': 'Live-Band für Firmenfeiern, Business Events, Tagungen & Galas | ICONICS',
   'desc': 'Professionelle Live-Band für dein Unternehmen: ICONICS spielt die größten Hits auf Firmenfeier, Messe, Jubiläum, Weihnachtsfeier oder Gala. Jetzt unverbindlich anfragen.',
-  'eyebrow': 'Firmenevents', 'h1': 'Dein Firmenevent', 'img': 'iconics-gala-buehne',
+  'eyebrow': 'Gala, Weihnachtsfeier, Jubiläum', 'h1': 'Dein Firmenevent', 'img': 'iconics-gala-buehne',
   'intro': 'ICONICS macht euer Firmenevent zu einem Erlebnis, über das man noch lange spricht. Unsere professionellen Musiker sorgen für erstklassigen Sound, ob dezente Lounge-Musik, stilvolle Dinner-Begleitung oder mitreißende Party-Show. Mit flexiblen Konzepten und reibungsloser Organisation.',
   'cards': [('Jubiläen', 'Feiert euer Firmenjubiläum mit ICONICS: Elegante Begleitung und mitreißende Hits schaffen eine Atmosphäre, die Kollegen und Gäste begeistert.', 'iconics-firmenevent-gala'),
             ('Tagungen & Messen', 'Ob dezente Hintergrundmusik oder energiegeladene Showeinlage: ICONICS setzt eure Veranstaltung in Szene und beeindruckt Gäste und Geschäftspartner.', 'iconics-team-keys'),
@@ -101,7 +101,7 @@ OFFERS = {
  'veranstaltungen': {
   'title': 'Partyband für Geburtstage, Vereinsfeste & private Feiern | ICONICS',
   'desc': 'Geburtstag, Vereinsfest, Stadtfest oder Charity-Event: ICONICS liefert die perfekte Live-Musik für jede Feier in Karlsruhe, Stuttgart und Umgebung. Jetzt anfragen.',
-  'eyebrow': 'Sonstige Events', 'h1': 'Dein Event', 'img': 'iconics-festival-buehne',
+  'eyebrow': 'Geburtstag, Vereinsfest, Charity', 'h1': 'Dein Event', 'img': 'iconics-festival-buehne',
   'intro': 'ICONICS macht deine Feier zu einem unvergesslichen Erlebnis. Unsere professionellen Musiker sorgen für die passende Stimmung, ob dezente Hintergrundmusik, stimmungsvolle Abendbegleitung oder mitreißende Party-Show. Mit flexiblen Programmen und reibungsloser Organisation.',
   'cards': [('Geburtstage', 'Eine Geburtstagsparty, von der noch lange gesprochen wird: abwechslungsreiches Repertoire, energiegeladene Performance und echte Live-Emotion.', 'mickela-das-fest'),
             ('Vereinsfeste', 'Ob Sportverein, Kulturfest oder Gemeindeveranstaltung: Wir bringen Stimmung auf die Bühne und sorgen für ein Fest, das in Erinnerung bleibt.', 'iconics-vereinsfest-truck'),

@@ -282,7 +282,7 @@ def build_city(k, c):
 
 def build_musik():
     songs = ''.join(f'<li><b>{s.split(" – ")[0]}</b> – {s.split(" – ", 1)[1]}</li>' for s in SETLIST)
-    body = hero('Musik', 'Deine Musik', 'ICONICS steht für ikonische Songs, mitreißende Live-Performances und unvergessliche Momente. Unser Repertoire vereint Klassiker und aktuelle Hits, perfekt für jede Veranstaltung.', 'iconics-konfetti-live', '<a class="btn" href="#setlist">Zur Setlist</a>' + btn_anfrage('Jetzt anfragen', cls='btn ghost'))
+    body = hero('Videos, Hörbeispiele & Setlist', 'Deine Musik', 'ICONICS steht für ikonische Songs, mitreißende Live-Performances und unvergessliche Momente. Unser Repertoire vereint Klassiker und aktuelle Hits, perfekt für jede Veranstaltung.', 'iconics-konfetti-live', '<a class="btn" href="#setlist">Zur Setlist</a>' + btn_anfrage('Jetzt anfragen', cls='btn ghost'))
     body += f'<section><div class="wrap">{sec_head("Schau mal rein", "Live-Mitschnitte")}{videos()}</div></section>'
     body += f'<section class="alt"><div class="wrap narrow">{sec_head("Hörbeispiele", "Studio-Sound von ICONICS")}{audio()}</div></section>'
     body += f'''<section id="setlist"><div class="wrap">{sec_head("Deine Playlist", "Unsere Setlist", "Partykracher, emotionale Balladen oder dezente Hintergrundmusik: Finde deine Lieblingssongs. Wunschtitel studieren wir gerne für euch ein.")}
@@ -293,7 +293,7 @@ def build_musik():
          'Das Repertoire von ICONICS: ikonische Klassiker, gefühlvolle Balladen, Rock- und Pop-Hits und moderne Partykracher. Videos, Hörbeispiele und komplette Setlist.', body, 'musik/', ogimg='iconics-konfetti-live')
 
 def build_band():
-    body = hero('Die Band', 'Deine Band', 'ICONICS, das sind professionelle Musiker mit einer gemeinsamen Leidenschaft: ikonische Songs, die begeistern. Ob Klassiker oder moderne Hits, unsere Musik macht dein Event unvergesslich.', 'iconics-band-gold-buehne', btn_anfrage('Band buchen') + '<a class="btn ghost" href="#musik">Reinhören</a>')
+    body = hero('Live-Band aus Karlsruhe', 'Deine Band', 'ICONICS, das sind professionelle Musiker mit einer gemeinsamen Leidenschaft: ikonische Songs, die begeistern. Ob Klassiker oder moderne Hits, unsere Musik macht dein Event unvergesslich.', 'iconics-band-gold-buehne', btn_anfrage('Termin prüfen', cls='btn gold') + '<a class="btn ghost" href="#musik">Reinhören</a>')
     body += f'<section><div class="wrap split"><div><span class="eyebrow">Über uns</span><h2>Mehr als nur eine Cover-Band</h2><p class="lead" style="margin-top:16px">{json.load(open(os.path.join(os.path.dirname(__file__), "scraped.json")))["about"]}</p></div><div>{img("iconics-band-buehne-publikum", "ICONICS nach der Show mit dem Publikum")}</div></div></section>'
     body += f'<section class="alt"><div class="wrap">{leader_block()}</div></section>'
     body += f'<section id="team"><div class="wrap">{team_block()}</div></section>'
