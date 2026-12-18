@@ -150,7 +150,7 @@ PACKAGES = [
     {'id': 'Trio', 'name': 'ICONICS TRIO', 'desc': 'Gesang, Keys/Gitarre und Drums. Mehr Fülle für Empfang, Dinner und Party.', 'price': '1.800 €'},
     {'id': 'Band', 'name': 'ICONICS BAND', 'desc': 'Die volle Partyband mit 5 bis 6 Musikern, inklusive Tontechnik. Ab 3 Sets immer in 6er-Besetzung.', 'price': '3.800 €'},
     {'id': 'Band + DJ', 'name': 'BAND + DJ PARTY', 'desc': 'Live-Band und DJ im Wechsel: Party ohne Pause bis in die Nacht, inklusive Tontechnik.', 'price': '4.700 €'},
-    {'id': 'Beratung', 'name': 'Berat mich', 'desc': 'Ihr seid unsicher? Wir finden gemeinsam die passende Besetzung.', 'price': None},
+    {'id': 'Beratung', 'name': 'Berate mich', 'desc': 'Ihr seid unsicher? Wir finden gemeinsam die passende Besetzung.', 'price': None},
 ]
 # Preise vorläufig (Stand 02.12.2026), Steuerhinweis erst nach Prüfung final
 PRICE_NOTE = 'Alle Preise sind „ab“-Preise zzgl. Anfahrt ab Karlsruhe. Das genaue Angebot hängt von Dauer, Ort und Extras ab.'
@@ -175,7 +175,7 @@ LEADER = {'name': 'Mickela Löffel', 'role': 'Sängerin & Bandleaderin', 'img': 
 TEAM_TEXT = 'Hinter ICONICS steht ein Team aus hauptberuflichen Musikern: ausgebildet an der Popakademie Baden-Württemberg, der Musikhochschule Mannheim und dem Drummers Institute, erprobt auf großen Bühnen, in TV-Produktionen und auf hunderten Events. Alle spielen mit derselben Setlist, denselben Arrangements und professionellem In-Ear- und Click-System. So klingt ICONICS bei jedem Auftritt nach ICONICS.'
 TEAM_POINTS = ['Hauptberufliche Profimusiker', 'Ausbildung an Popakademie, Musikhochschule & Drummers Institute', 'Eingespielte Arrangements mit Click und In-Ear', 'Mickela ist bei jedem Auftritt live dabei']
 TEAM_NOTE = 'Je nach Termin und Besetzung spielen wir mit festen Musikern aus unserem Team. Wer bei euch spielt, steht in eurem Angebot.'
-TEAM_PHOTOS = [('iconics-band-buehne-publikum', 'ICONICS mit Publikum nach der Show'), ('iconics-team-drums', 'Schlagzeug bei ICONICS live'), ('iconics-team-bass', 'Bass bei ICONICS live'),
+TEAM_PHOTOS = [('iconics-band-buehne-publikum', 'ICONICS mit Publikum nach der Show'), ('iconics-team-drums', 'Schlagzeug bei ICONICS live'), ('iconics-team-bass-live', 'Bass bei ICONICS live'),
                ('iconics-team-keys', 'Keys bei ICONICS live'), ('iconics-team-gitarre', 'Gitarre bei ICONICS live')]
 
 # Hauptmenü nach Kundenfragen: (Label, [(Titel, Erklärzeile, Link)])
