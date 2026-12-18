@@ -30,7 +30,7 @@ def header(cur):
 <header class="hdr"><div class="wrap">
 <a href="{{R}}" class="logo" aria-label="ICONICS Startseite"><img src="{{R}}assets/img/iconics-logo.svg" alt="ICONICS" width="98" height="30"></a>
 <nav class="nav" aria-label="Hauptnavigation">{"".join(items)}{kontakt}</nav>
-<div class="hcta"><a class="htel" href="tel:{SITE["phone_link"]}">{SITE["phone"]}<small>Rückruf in 24 h</small></a>{btn_anfrage("Termin prüfen", cls="btn gold")}</div>
+<div class="hcta"><span class="htel">Rückruf<small>innerhalb von 24 h</small></span>{btn_anfrage("Termin prüfen", cls="btn gold")}</div>
 <button class="burger" data-menu aria-label="Menü öffnen">☰</button>
 </div></header>
 <nav class="mnav" id="mnav" aria-label="Mobile Navigation"><button class="x" data-menu aria-label="Menü schließen">×</button>{"".join(mob)}{btn_anfrage("Termin prüfen", cls="btn gold")}</nav>
