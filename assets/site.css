@@ -273,3 +273,4 @@ footer .bottom{border-top:1px solid var(--line);margin-top:46px;padding-top:22px
 @media(max-width:760px){.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(20,22,23,.96);border-top:1px solid var(--line)}
 .mbar .btn{flex:1;justify-content:center;padding:12px}.wa{display:none}body{padding-bottom:74px}}
 .pkgrow{scroll-margin-top:100px}
+.cta .btns{justify-content:center}
