@@ -19,8 +19,9 @@ if(q)q.addEventListener('input',function(){var v=q.value.toLowerCase();document.
 var M=document.getElementById('anfrage');if(!M)return;
 var INL=M.classList.contains('inline'),steps=[].slice.call(M.querySelectorAll('.ws')),cur=0,bar=M.querySelector('.prog i');
 function show(i){steps.forEach(function(s,k){s.classList.toggle('on',k===i)});cur=i;bar.style.width=((i+1)/(steps.length-1)*100)+'%';if(INL&&i>0&&M.getBoundingClientRect().top<0)M.scrollIntoView({behavior:'smooth'})}
-function open(pre){if(INL){M.scrollIntoView({behavior:'smooth'})}else{M.classList.add('open');document.body.style.overflow='hidden'}if(pre){var r=M.querySelector('input[name=anlass][value="'+pre+'"]');if(r)r.checked=true}show(0)}
+function open(pre,dt){var df=M.querySelector('[name=datum]');if(dt&&df)df.value=dt;if(INL){M.scrollIntoView({behavior:'smooth'})}else{M.classList.add('open');document.body.style.overflow='hidden'}var r=pre?M.querySelector('input[name=anlass][value="'+pre+'"]'):null;if(r)r.checked=true;show(r?1:0)}
 function close(){M.classList.remove('open');document.body.style.overflow=''}
+document.querySelectorAll('[data-dcheck]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();open(f.dc_anlass.value,f.dc_datum.value)})});
 document.querySelectorAll('[data-anfrage]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();open(b.dataset.anfrage)})});
 M.addEventListener('click',function(e){if(e.target===M)close()});
 if(!INL)M.querySelector('.x').addEventListener('click',close);

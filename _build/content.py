@@ -62,6 +62,7 @@ STEPS = [('Anfrage & Beratung', 'Ihr teilt uns die Eckdaten eures Events mit, wi
 STEP_AFTER = ('After-Event-Service', 'Ihr möchtet euer Event noch einmal erleben oder braucht Mitschnitte für Marketing und Social Media? Auf Wunsch gibt es professionelle Aufnahmen eures Abends, perfekt für interne Highlights oder eure Außendarstellung.')
 
 FAQ = _S['faq']  # 27 Fragen von der alten Seite
+FAQ[3] = {'q': FAQ[3]['q'], 'a': 'Die Kosten hängen von Besetzung, Dauer und Veranstaltungsort ab. Die „ab“-Preise aller Pakete seht ihr direkt in unserem Anfrageformular. Danach erhaltet ihr ein individuelles Angebot für eure Feier.'}
 FAQ_GENERAL, FAQ_BUSINESS, FAQ_WEDDING = FAQ[:12], FAQ[12:20], FAQ[20:27]
 
 PROMISE = ['Professionelle Live-Musik', 'Flexible Besetzung', 'Reibungslose Organisation', 'Unvergessliche Atmosphäre']
@@ -176,3 +177,37 @@ TEAM_POINTS = ['Hauptberufliche Profimusiker', 'Ausbildung an Popakademie, Musik
 TEAM_NOTE = 'Je nach Termin und Besetzung spielen wir mit festen Musikern aus unserem Team. Wer bei euch spielt, steht in eurem Angebot.'
 TEAM_PHOTOS = [('iconics-band-buehne-publikum', 'ICONICS mit Publikum nach der Show'), ('iconics-team-drums', 'Schlagzeug bei ICONICS live'), ('iconics-team-bass', 'Bass bei ICONICS live'),
                ('iconics-team-keys', 'Keys bei ICONICS live'), ('iconics-team-gitarre', 'Gitarre bei ICONICS live')]
+
+# Hauptmenü nach Kundenfragen: (Label, [(Titel, Erklärzeile, Link)])
+MENU = [
+    ('Für dein Event', [
+        ('Hochzeit', 'Von der Trauung bis zur Party', 'hochzeiten/'),
+        ('Firmenfeier', 'Gala, Weihnachtsfeier, Jubiläum', 'unternehmen/'),
+        ('Geburtstag & Feste', 'Privatfeier, Vereinsfest, Charity', 'veranstaltungen/'),
+        ('Band in deiner Region', 'Karlsruhe, Mannheim, Stuttgart & mehr', 'hochzeitsband-karlsruhe/'),
+    ]),
+    ('Hör rein', [
+        ('Videos & Hörbeispiele', 'So klingt ICONICS live', 'musik/'),
+        ('Setlist', 'Über 60 Hits zum Durchsuchen', 'musik/#setlist'),
+        ('Live-Fotos', 'Bühne, Gala, Festival', 'band/#team'),
+    ]),
+    ('So arbeiten wir', [
+        ('Mickela & Team', 'Bandleaderin und Profimusiker', 'band/'),
+        ('Ablauf in 4 Schritten', 'Von der Anfrage bis zum letzten Song', 'kontakt/#ablauf'),
+        ('Bewertungen', 'Was Paare und Firmen sagen', '#bewertungen'),
+        ('Häufige Fragen', 'Technik, Dauer, Platz, Kosten', 'faq/'),
+    ]),
+    ('Pakete & Besetzung', [
+        ('ICONICS DUO', 'Trauung, Sektempfang, Dinner', 'pakete/#duo'),
+        ('ICONICS TRIO', 'Empfang, Dinner, kleinere Party', 'pakete/#trio'),
+        ('ICONICS BAND', 'Die volle Partyband, 5 bis 6 Musiker', 'pakete/#band'),
+        ('BAND + DJ', 'Party ohne Pause bis spät', 'pakete/#band-dj'),
+    ]),
+]
+CHIPS = ['The Voice of Germany', 'Das Fest Karlsruhe', '5-Sterne-Bewertungen auf Google']
+USPS = [('Rückruf in 24 Stunden', 'Persönlich, nicht per Bot'), ('Vom Duo bis Band + DJ', 'Die Besetzung, die zu euch passt'), ('Inklusive Tontechnik', 'Ihr kümmert euch um nichts')]
+PAINS = [('Keine Band, die nur Songs abspielt', 'Ihr wollt Musiker, die den Raum lesen und spüren, wann es Zeit für die Tanzfläche ist.'),
+         ('Volle Tanzfläche, von 20 bis 80', 'Eure Gäste sind bunt gemischt. Die Musik soll alle mitnehmen, nicht nur eine Generation.'),
+         ('Sich um nichts kümmern müssen', 'Technik, Ablauf, Absprachen mit Location und DJ: Das soll einfach laufen.'),
+         ('Ein Abend, über den man spricht', 'Eure Gäste sollen noch Wochen später davon erzählen.')]
+HOME_FAQ = [3, 0, 7, 9, 6]
