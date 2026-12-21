@@ -211,7 +211,7 @@ def home_hero():
     return f'''<section class="hero center home">{img("iconics-das-fest-buehne-publikum", "ICONICS live auf der großen Bühne vor Publikum", lazy=False)}<div class="wrap">
 <div class="chips">{chips}</div>
 <h1>Live-Band für Hochzeiten & Firmenfeiern</h1>
-<p class="lead">Vom gefühlvollen Duo zur Trauung bis zur Partyband mit DJ: ICONICS spielt die größten Hits der letzten Jahrzehnte, live, mit Gänsehaut und voller Tanzfläche. Aus Karlsruhe, für ganz Süddeutschland.</p>
+<p class="lead">Vom Duo zur Trauung bis zur Partyband mit DJ. Aus Karlsruhe, für ganz Süddeutschland.</p>
 <form class="dcheck" data-dcheck><label class="sr" for="dc-d">Datum</label><input id="dc-d" type="date" name="dc_datum" aria-label="Datum eures Events">
 <label class="sr" for="dc-a">Anlass</label><select id="dc-a" name="dc_anlass" aria-label="Anlass"><option value="">Anlass wählen</option>{opts}</select>
 <button class="btn gold" type="submit">Termin prüfen</button></form>
@@ -230,8 +230,8 @@ def build_home():
     body += f'''<section class="alt"><div class="wrap">{sec_head("Dein Event", "Für jeden Anlass die passende Besetzung", "Vom Duo bis zur Band mit DJ, in Karlsruhe, Stuttgart, Mannheim und ganz Süddeutschland.")}{event_cards()}</div></section>'''
     body += f'<section><div class="wrap">{leader_block(True)}</div></section>'
     body += f'''<section class="alt" id="musik"><div class="wrap">{sec_head("Hör rein", "So klingt ICONICS live", "Legendäre Klassiker und aktuelle Hits, live gespielt.")}{videos()}<div class="btns" style="justify-content:center"><a class="btn ghost" href="{{R}}musik/">Mehr Videos & Setlist</a></div></div></section>'''
-    body += f'<section id="ablauf"><div class="wrap">{sec_head("So einfach geht’s", "In 4 Schritten zu eurer Band")}{steps(True)}</div></section>'
-    body += f'<section class="alt" id="bewertungen"><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials()}</div></section>'
+    body += f'<section id="ablauf"><div class="wrap">{sec_head("So einfach geht’s", "In 3 Schritten zu eurer Band")}{steps()}</div></section>'
+    body += f'<section class="alt" id="bewertungen"><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials(3)}</div></section>'
     body += f'<section><div class="wrap narrow">{sec_head("FAQ", "Was ihr vorher wissen wollt")}{faq_list([FAQ[i] for i in HOME_FAQ])}<p class="center" style="margin-top:26px"><a href="{{R}}faq/">Alle Fragen ansehen →</a></p></div></section>'
     body += f'<section class="alt"><div class="wrap center">{sec_head("Wir kommen zu dir", "Unterwegs in ganz Süddeutschland")}<div class="tags">' + ''.join(f'<a href="{{R}}hochzeitsband-{k}/">{c["name"]}</a>' for k, c in CITIES.items()) + '</div></div></section>'
     body += cta()
@@ -246,18 +246,17 @@ def build_pakete():
         rows += f'<article class="card pkgrow" id="{ids[i]}"><span class="eyebrow" style="margin:0">{who}</span><h2 style="font-size:1.8rem">{p["name"]}</h2><p class="lead">{p["desc"]}</p><p><strong>Ideal für:</strong> {use}</p>{btn_anfrage("Für dieses Paket anfragen", cls="btn ghost")}</article>'
     body = hero('Pakete & Besetzung', 'Welche Besetzung passt zu euch?', 'Vom Duo für die Trauung bis zur Partyband mit DJ. Für längere Abende kombinieren wir: Duo zur Trauung, Band zur Party. Die „ab“-Preise seht ihr direkt im Anfrageformular.', 'iconics-band-gold-buehne', btn_anfrage('Termin prüfen', cls='btn gold') + '<a class="btn ghost" href="#duo">Pakete ansehen</a>')
     body += f'<section><div class="wrap"><div class="grid g2">{rows}</div><p class="small center" style="margin-top:26px">Alle Pakete erweiterbar mit Geige, Cello, Saxofon, DJ oder Lichttechnik. {EXTENDED[1]}</p></div></section>'
-    body += f'<section class="alt"><div class="wrap">{sec_head("So einfach geht’s", "In 4 Schritten zu eurer Band")}{steps(True)}</div></section>'
+    body += f'<section class="alt"><div class="wrap">{sec_head("So einfach geht’s", "In 3 Schritten zu eurer Band")}{steps()}</div></section>'
     body += cta()
     page('pakete/', 'Pakete & Besetzung – Duo, Trio, Band, Band + DJ | ICONICS', 'ICONICS als Duo, Trio, Partyband mit 5 bis 6 Musikern oder Band + DJ: Welche Besetzung passt zu eurer Hochzeit oder Firmenfeier?', body, 'pakete/')
 
 def build_offer(slug, o):
     body = hero(o['eyebrow'], o['h1'], o['intro'], o['img'], btn_anfrage('Jetzt anfragen', 'Hochzeit' if slug == 'hochzeiten' else 'Firmenevent' if slug == 'unternehmen' else '') + '<a class="btn ghost" href="#ablauf">Zum Ablauf</a>')
-    body += f'''<section><div class="wrap split"><div><span class="eyebrow">Unser Versprechen</span><h2>Erstklassige Live-Musik, perfekte Organisation</h2><p class="lead" style="margin-top:16px">ICONICS steht für unvergessliche Momente. Wir liefern professionelle Performance, maßgeschneiderte Konzepte und eine Atmosphäre, die begeistert.</p><ul class="checks">{"".join(f"<li>{p}</li>" for p in PROMISE)}</ul></div><div>{img("iconics-band-gruppe-outdoor", "Die Band ICONICS")}</div></div></section>'''
     body += '<section class="alt"><div class="wrap">' + sec_head('Unser Angebot', 'Musik für jeden Moment') + '<div class="grid g3">' + ''.join(f'<article class="card img">{img(i, t + " mit ICONICS")}<div class="in"><h3>{t}</h3><p>{d}</p></div></article>' for t, d, i in o['cards']) + '</div></div></section>'
-    body += '<section><div class="wrap">' + sec_head('Dein Vorteil', 'Warum ICONICS') + '<div class="grid g3">' + ''.join(f'<div class="card"><span class="ico">★</span><h4>{t}</h4><p>{d}</p></div>' for t, d in o['adv']) + '</div></div></section>'
+    body += '<section><div class="wrap">' + sec_head('Warum ICONICS', 'Drei Gründe') + '<div class="grid g3">' + ''.join(f'<div class="card"><span class="ico">★</span><h4>{t}</h4><p>{d}</p></div>' for t, d in o['adv']) + '</div></div></section>'
     body += f'<section id="besetzung"><div class="wrap">{sec_head("Besetzungen", "Vom Duo bis zur großen Band", "Ihr wählt die Besetzung, die zu eurem Event passt. Für längere Abende kombinieren wir auch: Duo zur Trauung, Band zur Party.")}{lineup_cards()}</div></section>'
-    body += f'<section class="alt" id="ablauf"><div class="wrap">{sec_head("Deine Buchung", "So einfach geht’s")}{steps(o["after"])}</div></section>'
-    body += f'<section><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials(6, slug == "hochzeiten")}</div></section>'
+    body += f'<section class="alt" id="ablauf"><div class="wrap">{sec_head("Deine Buchung", "So einfach geht’s")}{steps()}</div></section>'
+    body += f'<section><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials(3, slug == "hochzeiten")}</div></section>'
     body += f'<section class="alt"><div class="wrap narrow">{sec_head("FAQ", "Noch Fragen?")}{faq_list(o["faq"])}<p class="center" style="margin-top:26px"><a href="{{R}}faq/">Alle Fragen ansehen →</a></p></div></section>'
     if slug == 'hochzeiten':
         body += f'<section><div class="wrap center">{sec_head("Regionen", "Eure Hochzeitsband in der Region")}{orte_tags()}</div></section>'
@@ -273,12 +272,12 @@ def build_city(k, c):
     body += f'''<section><div class="wrap split"><div><span class="eyebrow">Hochzeit in {n}</span><h2>{c["local_h"]}</h2><p class="lead" style="margin-top:16px">{c["local"]}</p><p style="margin-top:16px">Wir spielen auch in {c["near"]} und überall dazwischen.</p></div><div>{img("iconics-band-gold-buehne", f"ICONICS live auf einer Hochzeit in {n}")}</div></div></section>'''
     body += '<section class="alt"><div class="wrap">' + sec_head('Euer Tag', 'Musik für jeden Moment eurer Hochzeit') + '<div class="grid g3">' + ''.join(f'<article class="card img">{img(i, t + " – Hochzeitsband " + n)}<div class="in"><h3>{t}</h3><p>{d}</p></div></article>' for t, d, i in o['cards']) + '</div></div></section>'
     body += f'<section id="musik"><div class="wrap">{sec_head("Reinhören", "So klingt ICONICS")}{videos()}</div></section>'
-    body += f'<section class="alt"><div class="wrap">{sec_head("Stimmen", "Was Hochzeitspaare sagen")}{testimonials(6, True)}</div></section>'
-    body += f'<section><div class="wrap">{sec_head("Eure Buchung", "In drei Schritten zur Hochzeitsband")}{steps()}</div></section>'
-    body += f'<section class="alt"><div class="wrap narrow">{sec_head("FAQ", f"Fragen zur Hochzeitsband in {n}")}{faq_list(FAQ_WEDDING)}</div></section>'
+    body += f'<section class="alt"><div class="wrap">{sec_head("Stimmen", "Was Hochzeitspaare sagen")}{testimonials(3, True)}</div></section>'
+    body += f'<section><div class="wrap">{sec_head("Eure Buchung", "In 3 Schritten zur Hochzeitsband")}{steps()}</div></section>'
+    body += f'<section class="alt"><div class="wrap narrow">{sec_head("FAQ", f"Fragen zur Hochzeitsband in {n}")}{faq_list(CITY_FAQ)}<p class="center" style="margin-top:26px"><a href="{{R}}faq/">Alle Fragen ansehen →</a></p></div></section>'
     body += cta(f'Eure Hochzeit in {n}: Lasst uns sprechen', 'Unverbindliche Anfrage in unter einer Minute. Wir prüfen euren Termin und melden uns mit einem individuellen Angebot.', 'Hochzeit')
     page(f'hochzeitsband-{k}/', f'Hochzeitsband {n} – ICONICS | Live-Musik für Trauung & Party',
-         f'Hochzeitsband für {n} gesucht? ICONICS spielt als Duo, Trio oder volle Band zur Trauung, zum Sektempfang, Dinner und zur Party. Jetzt Termin prüfen.', body, None, [faq_schema(FAQ_WEDDING)], ogimg=c['img'])
+         f'Hochzeitsband für {n} gesucht? ICONICS spielt als Duo, Trio oder volle Band zur Trauung, zum Sektempfang, Dinner und zur Party. Jetzt Termin prüfen.', body, None, [faq_schema(CITY_FAQ)], ogimg=c['img'])
 
 def build_musik():
     songs = ''.join(f'<li><b>{s.split(" – ")[0]}</b> – {s.split(" – ", 1)[1]}</li>' for s in SETLIST)
@@ -301,7 +300,7 @@ def build_band():
     if SHOW_MEMBERS:
         body += f'<section><div class="wrap">{sec_head("Line-up", "Die Musiker")}{members(True)}</div></section>'
     body += f'<section id="musik"><div class="wrap">{sec_head("Schau mal rein", "ICONICS live")}{videos()}</div></section>'
-    body += f'<section class="alt"><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials()}</div></section>'
+    body += f'<section class="alt"><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials(3)}</div></section>'
     body += cta()
     page('band/', 'ICONICS – Die Band | Professionelle Live-Musik mit Leidenschaft',
          'Lerne ICONICS kennen: Sängerin und Bandleaderin Mickela Löffel (The Voice of Germany) und ein Team aus Profimusikern von Popakademie, Musikhochschule Mannheim und Drummers Institute.', body, 'band/', ogimg='iconics-band-gold-buehne')
@@ -324,8 +323,8 @@ def build_kontakt():
 <p class="small" style="margin-top:14px"><a href="mailto:{SITE["email"]}">{SITE["email"]}</a><br>ICONICS · {SITE["street"]} · {SITE["zip"]} {SITE["city"]}</p></div></aside>
 <div>{modal(inline=True)}</div>
 </div></div></section>'''
-    body += f'<section class="alt" id="ablauf"><div class="wrap">{sec_head("Deine Buchung", "So einfach geht’s")}{steps(True)}</div></section>'
-    body += f'<section><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials()}</div></section>'
+    body += f'<section class="alt" id="ablauf"><div class="wrap">{sec_head("Deine Buchung", "So einfach geht’s")}{steps()}</div></section>'
+    body += f'<section><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials(3)}</div></section>'
     body += f'<section class="alt"><div class="wrap center">{sec_head("Wir kommen zu dir", "Unser Einzugsgebiet", "Wir kommen aus Karlsruhe und spielen vor allem in Süddeutschland, auf Anfrage auch deutschlandweit.")}{orte_tags()}</div></section>'
     page('kontakt/', 'Kontakt – Buche jetzt deine Band für Hochzeit, Feier oder Event | ICONICS',
          'Live-Band aus Karlsruhe für Hochzeiten, Firmenfeiern und Events anfragen. Rückruf innerhalb von 24 Stunden. Formular, Telefon, WhatsApp oder E-Mail.', body, 'kontakt/')

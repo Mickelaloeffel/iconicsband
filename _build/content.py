@@ -193,7 +193,7 @@ MENU = [
     ]),
     ('So arbeiten wir', [
         ('Mickela & Team', 'Bandleaderin und Profimusiker', 'band/'),
-        ('Ablauf in 4 Schritten', 'Von der Anfrage bis zum letzten Song', 'kontakt/#ablauf'),
+        ('Ablauf in 3 Schritten', 'Von der Anfrage bis zum letzten Song', 'kontakt/#ablauf'),
         ('Bewertungen', 'Was Paare und Firmen sagen', '#bewertungen'),
         ('Häufige Fragen', 'Technik, Dauer, Platz, Kosten', 'faq/'),
     ]),
@@ -211,3 +211,41 @@ PAINS = [('Keine Band, die nur Songs abspielt', 'Ihr wollt Musiker, die den Raum
          ('Sich um nichts kümmern müssen', 'Technik, Ablauf, Absprachen mit Location und DJ: Das soll einfach laufen.'),
          ('Ein Abend, über den man spricht', 'Eure Gäste sollen noch Wochen später davon erzählen.')]
 HOME_FAQ = [3, 0, 7, 9, 6]
+
+# ---- Kurzfassungen (Dez 2026): weniger Text auf Kundenseiten, eigene Sprache ----
+STEPS = [('Anfrage', 'Ihr schickt uns Datum, Ort und Anlass. Wir rufen innerhalb von 24 Stunden zurück.'),
+         ('Planung', 'Wir klären Besetzung, Ablauf, Technik und eure Wunschsongs.'),
+         ('Euer Abend', 'Wir bauen auf, machen Soundcheck und spielen. Ihr feiert.')]
+STEP_AFTER = ('Danach', 'Auf Wunsch bekommt ihr Mitschnitte und Fotos vom Abend.')
+
+OFFERS['hochzeiten'].update({
+  'intro': 'Zur Trauung im Duo, beim Dinner leise im Hintergrund, nachts mit voller Band auf der Tanzfläche. Wir begleiten euren Tag so, wie ihr ihn euch vorstellt.',
+  'cards': [('Sektempfang', 'Akustische Songs, während eure Gäste anstoßen und ankommen.', 'iconics-duo-gesang'),
+            ('Trauung', 'Euer Lied zum Einzug, live gesungen, in Kirche, Standesamt oder Garten.', 'hochzeit-trauung-duo'),
+            ('Party', 'Die volle Band, bis die Tanzfläche um zwei Uhr immer noch voll ist.', 'iconics-party-tanz')],
+  'adv': [('Ein Ansprechpartner', 'Mickela plant euren Tag persönlich mit euch, vom ersten Anruf bis zum letzten Song.'),
+          ('Für alle Generationen', 'Von ABBA bis Taylor Swift. Oma tanzt, eure Freunde auch.'),
+          ('Wir kümmern uns um die Technik', 'Ton, Aufbau und Absprache mit der Location übernehmen wir.')]})
+OFFERS['unternehmen'].update({
+  'intro': 'Dezent beim Empfang, unaufdringlich beim Dinner, danach eine Party, über die das Team noch lange spricht. Wir passen Lautstärke, Programm und Timing an euren Ablauf an.',
+  'cards': [('Jubiläum & Gala', 'Ein festlicher Rahmen für Kunden, Partner und Team.', 'iconics-firmenevent-gala'),
+            ('Tagung & Messe', 'Hintergrundmusik oder ein kurzes Live-Set zwischen den Programmpunkten.', 'iconics-team-keys'),
+            ('Weihnachtsfeier', 'Erst Klassiker zum Essen, dann Partyhits bis spät.', 'iconics-band-gold-buehne')],
+  'adv': [('Pünktlich und verlässlich', 'Feste Zeiten, klare Absprachen, eine Rechnung für eure Buchhaltung.'),
+          ('Passend zum Programm', 'Wir spielen leise, wenn geredet wird, und laut, wenn gefeiert wird.'),
+          ('Gespielt für', 'Unter anderem TSG Hoffenheim und Sparkasse.')]})
+OFFERS['veranstaltungen'].update({
+  'intro': 'Runder Geburtstag, Vereinsfest oder Charity-Abend: Vom Duo im Wohnzimmer bis zur Band auf der Festbühne spielen wir, was zu eurer Feier passt.',
+  'cards': [('Geburtstag', 'Eure Lieblingssongs live, ein Set oder bis zum Morgen.', 'mickela-das-fest'),
+            ('Vereinsfest', 'Von der Truck-Bühne bis zum Festzelt, mit eigener Technik.', 'iconics-vereinsfest-truck'),
+            ('Charity', 'Ruhige Songs zum Programm, Stimmung zum Ausklang.', 'mickela-neon-live')],
+  'adv': [('Jede Größe', 'Vom Duo für 30 Gäste bis zur Band für mehrere hundert.'),
+          ('Eigene Technik', 'Wir bringen Ton mit und brauchen nur Strom und Platz.'),
+          ('Kurzfristig möglich', 'Ruft an, wenn es eilt. Oft finden wir noch einen Weg.')]})
+PAINS = [('Keine Band, die nur abspielt', 'Ihr wollt Musiker, die merken, wann es Zeit für die Tanzfläche ist.'),
+         ('Alle sollen tanzen', 'Von 20 bis 80, nicht nur eine Generation.'),
+         ('Keine Arbeit für euch', 'Technik, Ablauf und Absprachen laufen über uns.'),
+         ('Ein Abend, über den man spricht', 'Auch Wochen später noch.')]
+for f in FAQ:
+    f['q'] = f['q'].replace('Wieviele', 'Wie viele').replace('Wieviel', 'Wie viel')
+CITY_FAQ = [FAQ_WEDDING[i] for i in (0, 5, 6)]
