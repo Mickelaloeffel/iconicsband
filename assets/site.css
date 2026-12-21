@@ -300,3 +300,4 @@ footer .bottom{border-top:1px solid var(--line);margin-top:46px;padding-top:22px
 .mnav a.sub small{display:none}
 @media(max-width:1320px){.htel{display:none}}
 @media(max-width:1180px){.nav,.hcta{display:none}.burger{display:block}}
+.card.img img{object-position:50% 12%}
