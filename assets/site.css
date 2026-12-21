@@ -274,3 +274,20 @@ footer .bottom{border-top:1px solid var(--line);margin-top:46px;padding-top:22px
 .mbar .btn{flex:1;justify-content:center;padding:12px}.wa{display:none}body{padding-bottom:74px}}
 .pkgrow{scroll-margin-top:100px}
 .cta .btns{justify-content:center}
+
+/* Dezente Scroll-Animationen */
+@media (prefers-reduced-motion:no-preference){
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.2,.65,.3,1),transform .65s cubic-bezier(.2,.65,.3,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv-img{overflow:hidden;border-radius:var(--r)}
+.js .rv-img img{transform:scale(1.06);transition:transform 1.2s cubic-bezier(.2,.65,.3,1)}
+.js .rv-img.in img{transform:scale(1)}
+.hero .wrap>*{animation:heroIn .8s cubic-bezier(.2,.65,.3,1) both}
+.hero .wrap>*:nth-child(2){animation-delay:.08s}.hero .wrap>*:nth-child(3){animation-delay:.16s}.hero .wrap>*:nth-child(4){animation-delay:.24s}.hero .wrap>*:nth-child(5){animation-delay:.32s}
+.hero>img{animation:heroZoom 1.6s cubic-bezier(.2,.65,.3,1) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes heroZoom{from{transform:scale(1.05)}to{transform:scale(1)}}
+.card,.quote,.member,.tags a,.btn{transition:transform .25s ease,box-shadow .25s ease,background .2s,color .2s,border-color .2s}
+.card:hover,.quote:hover,.member:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.btn:hover{transform:translateY(-1px)}
+}

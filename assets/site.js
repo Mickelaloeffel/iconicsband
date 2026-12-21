@@ -1,5 +1,12 @@
 // ICONICS – Navigation, Videos, Setlist-Suche, Anfrage-Formular
 (function(){
+document.documentElement.classList.add('js');
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+ document.querySelectorAll('main section:not(.hero) .sec-head, main .split>div, main .grid>*, main .usps .wrap>div, main .faq details, main .tags, main .cta .wrap>*, main .person, main .logos').forEach(function(el){
+  el.classList.add('rv');var sib=el.parentNode.children,i=[].indexOf.call(sib,el);if(el.parentNode.classList.contains('grid')||el.parentNode.matches('.usps .wrap'))el.style.setProperty('--d',Math.min(i,5)*0.08+'s');io.observe(el)});
+ document.querySelectorAll('main .split>div>img, main .split>div>.gal').forEach(function(im){var p=im.parentNode;if(im.tagName==='IMG'){p.classList.add('rv-img');io.observe(p)}});
+}
 var h=document.querySelector('.hdr');
 function s(){h.classList.toggle('solid',scrollY>30)}addEventListener('scroll',s,{passive:true});s();
 var mn=document.getElementById('mnav');
