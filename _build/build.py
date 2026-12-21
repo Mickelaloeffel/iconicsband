@@ -164,10 +164,10 @@ def testimonials(n=6, wedding_first=False):
     by = {t['who']: t for t in TESTIMONIALS}
     ts = [by[w] for w in (REVIEW_ORDER_WEDDING if wedding_first else REVIEW_ORDER) if w in by]
     GLOGO = '<span class="glogo" title="Google-Bewertung"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg></span>'
-    cards = ''.join(f'<figure class="quote short"><div class="qtop"><span class="stars" aria-label="5 von 5 Sternen">★★★★★</span>{GLOGO}</div><blockquote>„{SHORT.get(t["who"], t["text"])}“</blockquote><figcaption class="who"><b>{t["who"]}</b><small>{REVIEW_CONTEXT.get(t["who"], "")}</small></figcaption></figure>' for t in ts[:n])
+    cards = ''.join(f'<figure class="quote short"><span class="qmark" aria-hidden="true">“</span><blockquote>{SHORT.get(t["who"], t["text"])}</blockquote><figcaption class="who"><span class="wname"><b>{t["who"]}</b>{GLOGO}</span><small><span class="stars" aria-label="5 von 5 Sternen">★★★★★</span> {REVIEW_CONTEXT.get(t["who"], "")}</small></figcaption></figure>' for t in ts[:n])
     r, c = GOOGLE_RATING
     badge = f'<a class="gbadge" href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener"><b>{r}</b><span class="stars">★★★★★</span><span>{c} Bewertungen auf Google</span></a>'
-    return f'{badge}<div class="grid g3">{cards}</div><div class="btns" style="justify-content:center"><a class="btn ghost" href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">Alle Bewertungen auf Google lesen</a></div>'
+    return f'<div class="grid g3">{cards}</div><div class="btns" style="justify-content:center"><a class="btn ghost" href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">Alle Bewertungen auf Google lesen</a></div>'
 
 def video(vid, title):
     return f'<div><div class="yt" data-id="{vid}" data-title="{e(title)}" role="button" tabindex="0" aria-label="Video abspielen: {e(title)}"><img src="{{R}}assets/img/yt-{vid}.jpg" alt="{e(title)}" loading="lazy"><div class="play"><span></span></div></div><p class="yt-cap">{title}</p><p class="yt-note">Beim Abspielen wird eine Verbindung zu YouTube hergestellt.</p></div>'

@@ -312,3 +312,8 @@ footer .bottom{border-top:1px solid var(--line);margin-top:46px;padding-top:22px
 .quote.short blockquote{font-size:1.02rem}
 .quote.short .who{border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
 .quote.short .who b{font-weight:600;color:var(--cream)}.quote.short .who small{color:var(--muted);font-size:.85rem}
+.quote.short{position:relative;padding-top:54px;background:linear-gradient(180deg,rgba(227,204,120,.06),transparent 40%),var(--card)}
+.qmark{position:absolute;top:6px;left:26px;font-size:4.6rem;line-height:1;color:var(--gold);font-family:Georgia,serif;opacity:.85}
+.quote.short blockquote{font-size:1.05rem;font-style:normal}
+.wname{display:flex;align-items:center;gap:8px}.wname .glogo svg{width:14px;height:14px}
+.quote.short .who small .stars{font-size:.75rem;letter-spacing:1px;margin-right:4px}
