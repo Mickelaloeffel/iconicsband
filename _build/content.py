@@ -260,7 +260,7 @@ _F = [
  ('Welche Musikrichtungen spielt ICONICS?', 'Pop, Rock, Disco, Soul und aktuelle Charts, von den 70ern bis heute. Die komplette Setlist findet ihr auf der Musikseite.'),
  ('Kann die Band flexibel in der Besetzung spielen?', 'Ja. Wir spielen als Duo, Trio, volle Band mit 5 bis 6 Musikern oder als Band + DJ. Auf Wunsch kommen Geige, Cello oder Saxofon dazu.'),
  ('Was muss ich als Veranstalter bereitstellen?', 'Strom, genug Platz und, wenn möglich, einen Raum zum Umziehen. Die Tontechnik bringen wir mit.'),
- ('Wie weit reist ICONICS für Auftritte?', 'Wir kommen aus Karlsruhe und spielen vor allem in Baden-Württemberg und Rheinland-Pfalz. Weitere Strecken sind auf Anfrage möglich, die Anfahrt steht dann im Angebot.'),
+ ('Wie weit reist ICONICS für Auftritte?', 'Überall in Deutschland. Wir kommen aus Karlsruhe, die Anfahrt berechnen wir ab dort und weisen sie in eurem Angebot offen aus.'),
  ('Wann sollte ich eine Live-Band buchen?', 'Für Hochzeiten und Sommertermine am besten 6 bis 12 Monate vorher. Für Firmenfeiern reichen oft ein paar Monate. Fragt trotzdem auch kurzfristig an.'),
  ('Bietet ICONICS auch Moderation oder Ansagen an?', 'Ja, kurze Ansagen übernehmen wir gern, zum Beispiel zum Eröffnungstanz oder zum Buffet. Wir stimmen uns dafür mit eurer Hochzeitsplanung oder dem DJ ab.'),
  ('Kann ICONICS auch die Technik bereitstellen?', 'Ja. Die Tontechnik ist in den Paketen enthalten. Licht bieten wir als Extra an.'),

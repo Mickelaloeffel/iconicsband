@@ -215,7 +215,7 @@ def home_hero():
     return f'''<section class="hero center home">{img("iconics-das-fest-buehne-publikum", "ICONICS live auf der großen Bühne vor Publikum", lazy=False)}<div class="wrap">
 <div class="chips">{chips}</div>
 <h1>Live-Band für Hochzeiten & Firmenfeiern</h1>
-<p class="lead">Vom Duo zur Trauung bis zur Partyband mit DJ. Aus Karlsruhe, für ganz Süddeutschland.</p>
+<p class="lead">Vom Duo zur Trauung bis zur Partyband mit DJ. Aus Karlsruhe, für ganz Deutschland.</p>
 <form class="dcheck" data-dcheck><label class="sr" for="dc-d">Datum</label><input id="dc-d" type="date" name="dc_datum" aria-label="Datum eures Events">
 <label class="sr" for="dc-a">Anlass</label><select id="dc-a" name="dc_anlass" aria-label="Anlass"><option value="">Anlass wählen</option>{opts}</select>
 <button class="btn gold" type="submit">Termin prüfen</button></form>
@@ -231,13 +231,13 @@ def build_home():
     body = home_hero()
     body += logos()
     body += pains()
-    body += f'''<section class="alt"><div class="wrap">{sec_head("Dein Event", "Für jeden Anlass die passende Besetzung", "Vom Duo bis zur Band mit DJ, in Karlsruhe, Stuttgart, Mannheim und ganz Süddeutschland.")}{event_cards()}</div></section>'''
+    body += f'''<section class="alt"><div class="wrap">{sec_head("Dein Event", "Für jeden Anlass die passende Besetzung", "Vom Duo bis zur Band mit DJ, in Karlsruhe, Stuttgart, Mannheim und überall in Deutschland.")}{event_cards()}</div></section>'''
     body += f'<section><div class="wrap">{leader_block(True)}</div></section>'
     body += f'''<section class="alt" id="musik"><div class="wrap">{sec_head("Hör rein", "So klingt ICONICS live", "Legendäre Klassiker und aktuelle Hits, live gespielt.")}{videos()}<div class="btns" style="justify-content:center"><a class="btn ghost" href="{{R}}musik/">Mehr Videos & Setlist</a></div></div></section>'''
     body += f'<section id="ablauf"><div class="wrap">{sec_head("So einfach geht’s", "In 3 Schritten zu eurer Band")}{steps()}</div></section>'
     body += f'<section class="alt" id="bewertungen"><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials(3)}</div></section>'
     body += f'<section><div class="wrap narrow">{sec_head("FAQ", "Was ihr vorher wissen wollt")}{faq_list([FAQ[i] for i in HOME_FAQ])}<p class="center" style="margin-top:26px"><a href="{{R}}faq/">Alle Fragen ansehen →</a></p></div></section>'
-    body += f'<section class="alt"><div class="wrap center">{sec_head("Wir kommen zu dir", "Unterwegs in ganz Süddeutschland")}<div class="tags">' + ''.join(f'<a href="{{R}}hochzeitsband-{k}/">{c["name"]}</a>' for k, c in CITIES.items()) + '</div></div></section>'
+    body += f'<section class="alt"><div class="wrap center">{sec_head("Wir kommen zu dir", "Zuhause in Karlsruhe, unterwegs in ganz Deutschland")}<div class="tags">' + ''.join(f'<a href="{{R}}hochzeitsband-{k}/">{c["name"]}</a>' for k, c in CITIES.items()) + '</div></div></section>'
     body += cta()
     page('', 'ICONICS – Live-Band für Hochzeiten, Firmenfeiern & Events in Karlsruhe',
          'Live-Band für Hochzeiten und Firmenfeiern aus Karlsruhe: vom Duo zur Trauung bis zur Partyband mit DJ. The Voice of Germany, 5-Sterne-Bewertungen, Rückruf in 24 Stunden.', body, '', [faq_schema([FAQ[i] for i in HOME_FAQ])])
@@ -329,7 +329,7 @@ def build_kontakt():
 </div></div></section>'''
     body += f'<section class="alt" id="ablauf"><div class="wrap">{sec_head("Deine Buchung", "So einfach geht’s")}{steps()}</div></section>'
     body += f'<section><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials(3)}</div></section>'
-    body += f'<section class="alt"><div class="wrap center">{sec_head("Wir kommen zu dir", "Unser Einzugsgebiet", "Wir kommen aus Karlsruhe und spielen vor allem in Süddeutschland, auf Anfrage auch deutschlandweit.")}{orte_tags()}</div></section>'
+    body += f'<section class="alt"><div class="wrap center">{sec_head("Wir kommen zu dir", "Unser Einzugsgebiet", "Wir kommen aus Karlsruhe und spielen überall in Deutschland. Die Anfahrt steht transparent in eurem Angebot.")}{orte_tags()}</div></section>'
     page('kontakt/', 'Kontakt – Buche jetzt deine Band für Hochzeit, Feier oder Event | ICONICS',
          'Live-Band aus Karlsruhe für Hochzeiten, Firmenfeiern und Events anfragen. Rückruf innerhalb von 24 Stunden. Formular, Telefon, WhatsApp oder E-Mail.', body, 'kontakt/')
 
