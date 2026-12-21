@@ -317,3 +317,29 @@ FAQ[0]['a'] = 'Ein Set dauert bei uns üblicherweise 45 Minuten, auf Wunsch verl
 FAQ[25]['a'] = 'Das richtet sich nach eurem Ablauf. Ein Set dauert üblicherweise 45 Minuten, auf Wunsch eine Stunde. Ab drei Sets spielen wir immer zu sechst. Den genauen Plan machen wir gemeinsam.'
 FAQ[7]['a'] = 'Für die volle Band braucht ihr eine ebene Spielfläche von etwa 5 × 4 Metern, zwei separat abgesicherte 230-V-Stromanschlüsse in Bühnennähe und eine Zufahrt zum Ausladen. Wir bauen rund zwei Stunden vor Beginn auf. Für den Abend freuen wir uns über Verpflegung und Getränke für die Musiker. Die genauen Anforderungen bekommt ihr mit unserem Technik-Rider.'
 FAQ[8]['a'] = 'Wir nehmen Anfragen von überall an, in ganz Deutschland und auch im Ausland. Zuletzt haben wir zum Beispiel auf Fuerteventura gespielt. Die Anfahrt berechnen wir ab Karlsruhe und weisen sie in eurem Angebot offen aus.'
+
+# Moderation (Stand 22.12.2026)
+FAQ[10]['q'] = 'Bietet ICONICS auch Moderation an?'
+FAQ[10]['a'] = 'Ja. Mickela könnt ihr auch als Moderatorin buchen. Sie führt durch euren Abend, kündigt Programmpunkte, Reden und Überraschungen an und hält den Ablauf zusammen, auf Hochzeiten genauso wie auf Firmenfeiern und Galas. Den Ablauf stimmen wir vorher mit euch, eurer Hochzeitsplanung oder Agentur ab.'
+EXTRAS = EXTRAS + ['Moderation']
+
+# Hochzeit im Ausland
+MENU[0][1].insert(3, ('Hochzeit im Ausland', 'Destination Wedding, Fuerteventura & mehr', 'hochzeitsband-ausland/'))
+AUSLAND = {
+ 'h1': 'Eure Hochzeitsband für die Hochzeit im Ausland',
+ 'lead': 'Ihr heiratet am Meer, in den Bergen oder in der Toskana und wollt trotzdem eine Band, die eure Sprache spricht? ICONICS reist mit. Vom Duo im Handgepäck bis zur vollen Partyband.',
+ 'local_h': 'Eure Band reist mit.',
+ 'local': 'Bei einer Hochzeit im Ausland ist vieles neu: die Location, die Dienstleister vor Ort, oft auch die Sprache. Mit ICONICS habt ihr eine Band, die eure Gäste kennt, deutsche und internationale Hits spielt und Absprachen mit euch auf Deutsch macht. Wir haben schon auf Fuerteventura gespielt und nehmen Anfragen aus ganz Europa und darüber hinaus an.',
+ 'cards': [
+  ('Duo: leicht zu reisen', 'Gesang und Gitarre oder Piano, mit kompakter Technik. Ideal für Trauung, Sektempfang und Dinner am Strand oder auf der Finca.', 'hochzeit-trauung-duo'),
+  ('Volle Band für die Party', '5 bis 6 Musiker für eine Party wie zu Hause. Technik bringen wir mit oder mieten sie vor Ort bei einem Partner, je nachdem, was günstiger ist.', 'iconics-party-tanz'),
+  ('Ein Ansprechpartner', 'Mickela plant mit euch Ablauf, Songs und Technik und stimmt sich mit Location und Weddingplanner vor Ort ab.', 'mickela-loeffel-kontakt'),
+ ],
+}
+AUSLAND_FAQ = [
+ {'q': 'Spielt ICONICS auch auf Hochzeiten im Ausland?', 'a': 'Ja. Wir nehmen Anfragen von überall an und haben zum Beispiel schon auf Fuerteventura gespielt. Ob Mallorca, Italien, Österreich oder die Kanaren: Schreibt uns euer Datum und eure Location.'},
+ {'q': 'Welche Kosten kommen bei einer Hochzeit im Ausland dazu?', 'a': 'Zur Gage kommen Anreise, Unterkunft und Verpflegung für die Musiker. Alles steht einzeln und transparent in eurem Angebot, damit ihr genau wisst, wofür ihr zahlt.'},
+ {'q': 'Bringt ihr die Technik mit?', 'a': 'Beim Duo nehmen wir die Technik meist im Flugzeug mit. Für die volle Band mieten wir Ton und Licht oft bei einem Partner vor Ort. Das ist günstiger und spart Gepäck. Wir kümmern uns um die Absprache.'},
+ {'q': 'Welche Besetzung empfehlt ihr für eine Hochzeit im Ausland?', 'a': 'Für Trauung, Sektempfang und Dinner reicht oft das Duo, das reist am leichtesten. Wenn ihr eine richtige Party wollt, lohnt sich die volle Band. Wir beraten euch gern, was zu eurem Budget passt.'},
+ {'q': 'Wie früh sollten wir anfragen?', 'a': 'So früh wie möglich, am besten 9 bis 12 Monate vorher. Dann lassen sich Flüge und Unterkünfte günstig planen.'},
+]

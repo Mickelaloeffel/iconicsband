@@ -39,7 +39,7 @@ def header(cur):
 
 def footer():
     off = ''.join(f'<li><a href="{{R}}{u}">{l}</a></li>' for l, u in NAV[1][1])
-    orte = ''.join(f'<li><a href="{{R}}hochzeitsband-{k}/">Hochzeitsband {c["name"]}</a></li>' for k, c in CITIES.items())
+    orte = ''.join(f'<li><a href="{{R}}hochzeitsband-{k}/">Hochzeitsband {c["name"]}</a></li>' for k, c in CITIES.items()) + '<li><a href="{R}hochzeitsband-ausland/">Hochzeitsband im Ausland</a></li>'
     return f'''<footer><div class="wrap"><div class="cols">
 <div><img src="{{R}}assets/img/iconics-logo.svg" alt="ICONICS" width="120" height="37" loading="lazy" style="height:34px;width:auto;margin-bottom:16px">
 <p>Live-Band für Hochzeiten, Firmenfeiern und Events aus Karlsruhe. Vom Duo bis zur großen Band.</p>
@@ -218,7 +218,7 @@ def home_hero():
     return f'''<section class="hero center home">{img("iconics-das-fest-buehne-publikum", "ICONICS live auf der großen Bühne vor Publikum", lazy=False)}<div class="wrap">
 <div class="chips">{chips}</div>
 <h1>Live-Band für Hochzeiten & Firmenfeiern</h1>
-<p class="lead">Vom Duo zur Trauung bis zur Partyband mit DJ. Aus Karlsruhe, für ganz Deutschland.</p>
+<p class="lead">Vom Duo zur Trauung bis zur Partyband mit DJ. Aus Karlsruhe, für ganz Deutschland und das Ausland.</p>
 <form class="dcheck" data-dcheck><label class="sr" for="dc-d">Datum</label><input id="dc-d" type="date" name="dc_datum" aria-label="Datum eures Events">
 <label class="sr" for="dc-a">Anlass</label><select id="dc-a" name="dc_anlass" aria-label="Anlass"><option value="">Anlass wählen</option>{opts}</select>
 <button class="btn gold" type="submit">Termin prüfen</button></form>
@@ -237,13 +237,13 @@ def build_home():
     body = home_hero()
     body += logos()
     body += pains()
-    body += f'''<section class="alt"><div class="wrap">{sec_head("Dein Event", "Für jeden Anlass die passende Besetzung", "Vom Duo bis zur Band mit DJ, in Karlsruhe, Stuttgart, Mannheim und überall in Deutschland.")}{event_cards()}</div></section>'''
+    body += f'''<section class="alt"><div class="wrap">{sec_head("Dein Event", "Für jeden Anlass die passende Besetzung", "Vom Duo bis zur Band mit DJ, in Karlsruhe, Stuttgart, Mannheim, überall in Deutschland und im Ausland.")}{event_cards()}</div></section>'''
     body += f'<section><div class="wrap">{leader_block(True)}</div></section>'
     body += f'''<section{bgs("iconics-konfetti-live")} id="musik"><div class="wrap">{sec_head("Hör rein", "So klingt ICONICS live", "Legendäre Klassiker und aktuelle Hits, live gespielt.")}{videos()}<div class="btns" style="justify-content:center"><a class="btn ghost" href="{{R}}musik/">Mehr Videos & Setlist</a></div></div></section>'''
     body += f'<section id="ablauf"><div class="wrap">{sec_head("So einfach geht’s", "In 3 Schritten zu eurer Band")}{steps()}</div></section>'
     body += f'<section class="alt" id="bewertungen"><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials(3)}</div></section>'
     body += f'<section><div class="wrap narrow">{sec_head("FAQ", "Was ihr vorher wissen wollt")}{faq_list([FAQ[i] for i in HOME_FAQ])}<p class="center" style="margin-top:26px"><a href="{{R}}faq/">Alle Fragen ansehen →</a></p></div></section>'
-    body += f'<section class="alt"><div class="wrap center">{sec_head("Wir kommen zu dir", "Zu Hause in Karlsruhe, unterwegs in ganz Deutschland")}<div class="tags">' + ''.join(f'<a href="{{R}}hochzeitsband-{k}/">{c["name"]}</a>' for k, c in CITIES.items()) + '</div></div></section>'
+    body += f'<section class="alt"><div class="wrap center">{sec_head("Wir kommen zu dir", "Zu Hause in Karlsruhe, unterwegs in ganz Deutschland und im Ausland")}<div class="tags">' + ''.join(f'<a href="{{R}}hochzeitsband-{k}/">{c["name"]}</a>' for k, c in CITIES.items()) + '<a href="{R}hochzeitsband-ausland/">Ausland</a></div></div></section>'
     body += cta()
     page('', 'ICONICS – Live-Band für Hochzeiten, Firmenfeiern & Events in Karlsruhe',
          'Live-Band für Hochzeiten und Firmenfeiern aus Karlsruhe: vom Duo zur Trauung bis zur Partyband mit DJ. The Voice of Germany, 5-Sterne-Bewertungen, Rückruf in 24 Stunden.', body, '', [faq_schema([FAQ[i] for i in HOME_FAQ])])
@@ -335,7 +335,7 @@ def build_kontakt():
 </div></div></section>'''
     body += f'<section class="alt" id="ablauf"><div class="wrap">{sec_head("Deine Buchung", "So einfach geht’s")}{steps()}</div></section>'
     body += f'<section><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials(3)}</div></section>'
-    body += f'<section class="alt"><div class="wrap center">{sec_head("Wir kommen zu dir", "Unser Einzugsgebiet", "Wir kommen aus Karlsruhe und spielen überall in Deutschland. Die Anfahrt steht transparent in eurem Angebot.")}{orte_tags()}</div></section>'
+    body += f'<section class="alt"><div class="wrap center">{sec_head("Wir kommen zu dir", "Unser Einzugsgebiet", "Wir kommen aus Karlsruhe und spielen überall in Deutschland und im Ausland. Die Anfahrt steht transparent in eurem Angebot.")}{orte_tags()}</div></section>'
     page('kontakt/', 'Kontakt – Buche jetzt deine Band für Hochzeit, Feier oder Event | ICONICS',
          'Live-Band aus Karlsruhe für Hochzeiten, Firmenfeiern und Events anfragen. Rückruf innerhalb von 24 Stunden. Formular, Telefon, WhatsApp oder E-Mail.', body, 'kontakt/')
 
@@ -389,7 +389,21 @@ def build_extra():
     open(os.path.join(ROOT, 'CNAME'), 'w').write('iconicsband.de\n')
     open(os.path.join(ROOT, '.nojekyll'), 'w').write('')
 
+def build_ausland():
+    a = AUSLAND; o = OFFERS['hochzeiten']
+    body = hero('Hochzeit im Ausland', a['h1'], a['lead'], 'iconics-band-see',
+                btn_anfrage('Termin prüfen', 'Hochzeit') + '<a class="btn ghost" href="#musik">Reinhören</a>', alt='ICONICS live bei einer Hochzeit am See')
+    body += f'''<section><div class="wrap split"><div><span class="eyebrow">Destination Wedding</span><h2>{a["local_h"]}</h2><p class="lead" style="margin-top:16px">{a["local"]}</p></div><div>{img("iconics-band-gala-anzug", "ICONICS Hochzeitsband im Anzug")}</div></div></section>'''
+    body += '<section class="alt"><div class="wrap">' + sec_head('Eure Besetzung', 'So kommt ICONICS zu euch') + '<div class="grid g3">' + ''.join(f'<article class="card img">{img(i, t + " – Hochzeitsband im Ausland")}<div class="in"><h3>{t}</h3><p>{d}</p></div></article>' for t, d, i in a['cards']) + '</div></div></section>'
+    body += f'<section id="musik"><div class="wrap">{sec_head("Reinhören", "So klingt ICONICS")}{videos()}</div></section>'
+    body += f'<section class="alt"><div class="wrap">{sec_head("Stimmen", "Was Hochzeitspaare sagen")}{testimonials(3, True)}</div></section>'
+    body += f'<section><div class="wrap narrow">{sec_head("FAQ", "Fragen zur Hochzeit im Ausland")}{faq_list(AUSLAND_FAQ)}<p class="center" style="margin-top:26px"><a href="{{R}}faq/">Alle Fragen ansehen →</a></p></div></section>'
+    body += cta('Eure Hochzeit im Ausland: Lasst uns sprechen', 'Schreibt uns Datum und Location. Wir melden uns innerhalb von 24 Stunden mit einem Angebot inklusive Anreise.', 'Hochzeit')
+    page('hochzeitsband-ausland/', 'Hochzeitsband im Ausland – ICONICS | Live-Band für eure Destination Wedding',
+         'Hochzeit auf Mallorca, in Italien oder auf den Kanaren? ICONICS aus Karlsruhe reist mit: als Duo oder volle Partyband, deutschsprachig, mit transparenten Reisekosten.', body, None, [faq_schema(AUSLAND_FAQ)], ogimg='iconics-band-see')
+
 build_home()
+build_ausland()
 for k, o in OFFERS.items(): build_offer(k, o)
 for k, c in CITIES.items(): build_city(k, c)
 build_musik(); build_pakete(); build_band(); build_faq(); build_kontakt(); build_gala(); build_legal(); build_extra()
