@@ -291,3 +291,14 @@ for t in TESTIMONIALS:
     t['tag'] = t['tag'].replace(' · Google', '').replace('Google', '').strip() or 'Feier'
 REVIEW_ORDER = ['Tim Zeller', 'Chiara Rinck', 'Stefan Happich', 'Melissa B.', 'Phil Do', 'Annika Pierce-Saunderson']
 REVIEW_ORDER_WEDDING = ['Tim Zeller', 'Melissa B.', 'Chiara Rinck', 'Annika Pierce-Saunderson', 'Stefan Happich', 'Phil Do']
+
+# Kurzzitate wie bei Google (wörtlich aus den Bewertungen)
+SHORT = {
+ 'Tim Zeller': 'Die Band ist perfekt aufeinander abgestimmt, hat sichtlich Spaß am Spielen und steckt damit das ganze Publikum an.',
+ 'Chiara Rinck': 'Diese Band weiß einfach, wie man einen Abend unvergesslich macht.',
+ 'Stefan Happich': 'Schon mit dem ersten Lied haben sie uns in ihren Bann gezogen.',
+ 'Melissa B.': 'Die Musiker sind … unglaublich sympathisch und bereichern jede Feier.',
+ 'Phil Do': 'Die Stimmen, die Musiker, die Atmosphäre … eine absolute Spitzenband.',
+ 'Annika Pierce-Saunderson': 'Verbreiten gute Laune, die Sängerin verbreitet eine Hammer Stimmung!',
+}
+GOOGLE_RATING = ('5,0', 7)  # Stand 21.12.2026
