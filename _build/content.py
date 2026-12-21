@@ -311,3 +311,8 @@ SHORT['Chiara Rinck'] = 'Was für ein Abend! […] Tolle Live-Musik, mega Stimmu
 # FAQ-Preise automatisch aus PACKAGES (Preise nur an einer Stelle pflegen)
 _pp = ', '.join(f"{p['id']} ab {p['price']}" for p in PACKAGES if p['price'])
 FAQ[3]['a'] = f"Das hängt von Besetzung, Dauer und Ort ab. Unsere Richtwerte: {_pp}. Die Band spielt mit 5 bis 6 Musikern, Tontechnik ist bei Band und Band + DJ inklusive. Dazu kommt die Anfahrt ab Karlsruhe. Nach eurer Anfrage bekommt ihr ein genaues Angebot."
+
+# Set-Länge und Veranstalter-Leistungen (Stand 21.12.2026)
+FAQ[0]['a'] = 'Ein Set dauert bei uns üblicherweise 45 Minuten, auf Wunsch verlängern wir es auf eine Stunde. Wie viele Sets ihr braucht, richtet sich nach eurem Ablauf. Ab drei Sets spielen wir immer zu sechst.'
+FAQ[25]['a'] = 'Das richtet sich nach eurem Ablauf. Ein Set dauert üblicherweise 45 Minuten, auf Wunsch eine Stunde. Ab drei Sets spielen wir immer zu sechst. Den genauen Plan machen wir gemeinsam.'
+FAQ[7]['a'] = 'Für die volle Band braucht ihr eine ebene Spielfläche von etwa 5 × 4 Metern, zwei separat abgesicherte 230-V-Stromanschlüsse in Bühnennähe und eine Zufahrt zum Ausladen. Wir bauen rund zwei Stunden vor Beginn auf. Für den Abend freuen wir uns über Verpflegung und Getränke für die Musiker. Die genauen Anforderungen bekommt ihr mit unserem Technik-Rider.'
