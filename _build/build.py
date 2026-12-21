@@ -127,8 +127,9 @@ def page(path, title, desc, body, cur='', schema=None, ogimg='iconics-das-fest-b
     if not noindex: PAGES.append(path)
 
 # ---------- Bausteine ----------
-def hero(eyebrow, h1, lead, image, btns, sub=True, alt=''):
-    return f'''<section class="hero{' sub' if sub else ''} center">{img(image, alt or h1, lazy=False)}<div class="wrap">
+def hero(eyebrow, h1, lead, image, btns, sub=True, alt='', video=None):
+    vid = f'<video class="hvid" autoplay muted loop playsinline preload="none" poster="{{R}}assets/img/{image}.webp" aria-hidden="true"><source src="{{R}}assets/video/{video}.mp4" type="video/mp4"></video>' if video else ''
+    return f'''<section class="hero{' sub' if sub else ''} center">{img(image, alt or h1, lazy=False)}{vid}<div class="wrap">
 <span class="eyebrow">{eyebrow}</span><h1>{h1}</h1><p class="lead">{lead}</p><div class="btns">{btns}</div></div></section>'''
 
 def logos():
@@ -212,7 +213,7 @@ def home_hero():
     chips = ''.join(f'<span>{c}</span>' for c in CHIPS)
     opts = ''.join(f'<option>{o}</option>' for o in ["Hochzeit", "Firmenevent", "Geburtstag / Privatfeier", "Sonstiges Event"])
     usps = ''.join(f'<div><b>{t}</b><small>{d}</small></div>' for t, d in USPS)
-    return f'''<section class="hero center home">{img("iconics-raise-your-glass-poster", "ICONICS live: das Publikum hebt bei Raise Your Glass die Gläser", lazy=False)}<video class="hvid" autoplay muted loop playsinline preload="none" poster="{{R}}assets/img/iconics-raise-your-glass-poster.webp" aria-hidden="true"><source src="{{R}}assets/video/iconics-raise-your-glass-hero.mp4" type="video/mp4"></video><div class="wrap">
+    return f'''<section class="hero center home">{img("iconics-das-fest-buehne-publikum", "ICONICS live auf der großen Bühne vor Publikum", lazy=False)}<div class="wrap">
 <div class="chips">{chips}</div>
 <h1>Live-Band für Hochzeiten & Firmenfeiern</h1>
 <p class="lead">Vom Duo zur Trauung bis zur Partyband mit DJ. Aus Karlsruhe, für ganz Deutschland.</p>
@@ -223,8 +224,8 @@ def home_hero():
 </div></section>
 <section class="usps"><div class="wrap">{usps}</div></section>'''
 
-def bgs(name):
-    return f' class="bgimg" style="--bg:url(/assets/img/{name}.webp)"'
+def bgs(name, pos='center'):
+    return f' class="bgimg" style="--bg:url(/assets/img/{name}.webp);background-position:{pos}"'
 
 def pains():
     cards = ''.join(f'<div class="card pain"><h4>{t}</h4><p>{d}</p></div>' for t, d in PAINS)
@@ -258,9 +259,9 @@ def build_pakete():
     page('pakete/', 'Pakete & Besetzung – Duo, Trio, Band, Band + DJ | ICONICS', 'ICONICS als Duo, Trio, Partyband mit 5 bis 6 Musikern oder Band + DJ: Welche Besetzung passt zu eurer Hochzeit oder Firmenfeier?', body, 'pakete/')
 
 def build_offer(slug, o):
-    body = hero(o['eyebrow'], o['h1'], o['intro'], o['img'], btn_anfrage('Jetzt anfragen', 'Hochzeit' if slug == 'hochzeiten' else 'Firmenevent' if slug == 'unternehmen' else '') + '<a class="btn ghost" href="#ablauf">Zum Ablauf</a>')
+    body = hero(o['eyebrow'], o['h1'], o['intro'], ('iconics-raise-your-glass-poster' if slug == 'unternehmen' else o['img']), btn_anfrage('Jetzt anfragen', 'Hochzeit' if slug == 'hochzeiten' else 'Firmenevent' if slug == 'unternehmen' else '') + '<a class="btn ghost" href="#ablauf">Zum Ablauf</a>', video=('iconics-raise-your-glass-hero' if slug == 'unternehmen' else None))
     body += '<section class="alt"><div class="wrap">' + sec_head('Unser Angebot', 'Musik für jeden Moment') + '<div class="grid g3">' + ''.join(f'<article class="card img">{img(i, t + " mit ICONICS")}<div class="in"><h3>{t}</h3><p>{d}</p></div></article>' for t, d, i in o['cards']) + '</div></div></section>'
-    body += f'<section{bgs("iconics-festival-buehne")}><div class="wrap">' + sec_head('Warum ICONICS', 'Drei Gründe') + '<div class="grid g3">' + ''.join(f'<div class="card"><span class="ico">★</span><h4>{t}</h4><p>{d}</p></div>' for t, d in o['adv']) + '</div></div></section>'
+    body += f'<section{bgs("iconics-buehne-licht", "center 85%")}><div class="wrap">' + sec_head('Warum ICONICS', 'Drei Gründe') + '<div class="grid g3">' + ''.join(f'<div class="card"><span class="ico">★</span><h4>{t}</h4><p>{d}</p></div>' for t, d in o['adv']) + '</div></div></section>'
     body += f'<section id="besetzung"><div class="wrap">{sec_head("Besetzungen", "Vom Duo bis zur großen Band", "Ihr wählt die Besetzung, die zu eurem Event passt. Für längere Abende kombinieren wir auch: Duo zur Trauung, Band zur Party.")}{lineup_cards()}</div></section>'
     body += f'<section class="alt" id="ablauf"><div class="wrap">{sec_head("Deine Buchung", "So einfach geht’s")}{steps()}</div></section>'
     body += f'<section><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials(3, slug == "hochzeiten")}</div></section>'
