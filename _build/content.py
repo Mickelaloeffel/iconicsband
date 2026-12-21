@@ -221,7 +221,7 @@ STEP_AFTER = ('Danach', 'Auf Wunsch bekommt ihr Mitschnitte und Fotos vom Abend.
 OFFERS['hochzeiten'].update({
   'intro': 'Zur Trauung im Duo, beim Dinner leise im Hintergrund, nachts mit voller Band auf der Tanzfläche. Wir begleiten euren Tag so, wie ihr ihn euch vorstellt.',
   'cards': [('Sektempfang', 'Akustische Songs, während eure Gäste anstoßen und ankommen.', 'iconics-duo-gesang'),
-            ('Trauung', 'Euer Lied zum Einzug, live gesungen, in Kirche, Standesamt oder Garten.', 'hochzeit-trauung-duo'),
+            ('Trauung', 'Emotionale Musik mit Gänsehaut-Garantie. Euer Lied zum Einzug, live gesungen, in Kirche, Standesamt oder Garten.', 'hochzeit-trauung-duo'),
             ('Party', 'Die volle Band, bis die Tanzfläche um zwei Uhr immer noch voll ist.', 'iconics-party-tanz')],
   'adv': [('Ein Ansprechpartner', 'Mickela plant euren Tag persönlich mit euch, vom ersten Anruf bis zum letzten Song.'),
           ('Für alle Generationen', 'Von ABBA bis Taylor Swift. Oma tanzt, eure Freunde auch.'),
