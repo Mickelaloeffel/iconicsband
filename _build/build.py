@@ -1,6 +1,6 @@
-import re
 #!/usr/bin/env python3
 # Baut alle Seiten der ICONICS-Website aus content.py. Aufruf: python3 _build/build.py
+import re
 import os, sys, json, html as H, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 from content import *
@@ -124,7 +124,7 @@ def page(path, title, desc, body, cur='', schema=None, ogimg='iconics-das-fest-b
     doc = doc.replace('{R}', R)
     out = os.path.join(ROOT, path, 'index.html') if path else os.path.join(ROOT, 'index.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    doc = re.sub(r'(\d) (€|Uhr|Minuten|Metern|Sets?)\b', '\\1\u00a0\\2', doc)  # Zahl und Einheit nie trennen
+    doc = re.sub(r'(\d) (€|Uhr|Minuten|Metern|Sets?)(?!\w)', '\\1\u00a0\\2', doc)  # Zahl und Einheit nie trennen
     open(out, 'w', encoding='utf-8').write(doc)
     if not noindex: PAGES.append(path)
 
