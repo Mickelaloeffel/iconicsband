@@ -249,3 +249,38 @@ PAINS = [('Keine Band, die nur abspielt', 'Ihr wollt Musiker, die merken, wann e
 for f in FAQ:
     f['q'] = f['q'].replace('Wieviele', 'Wie viele').replace('Wieviel', 'Wie viel')
 CITY_FAQ = [FAQ_WEDDING[i] for i in (0, 5, 6)]
+
+# FAQ neu geschrieben (Dez 2026): kurz, "ihr", keine unbelegten Behauptungen
+_F = [
+ ('Wie lange spielt eine Band auf Events?', 'Das richtet sich nach eurem Ablauf. Meist spielen wir mehrere Sets mit kurzen Pausen dazwischen. Ab drei Sets sind wir immer zu sechst auf der Bühne.'),
+ ('Was macht eine gute Live-Band aus?', 'Sie spielt sauber, liest das Publikum und hält die Tanzfläche voll, ohne dass ihr euch um etwas kümmern müsst. Hört am besten in unsere Videos rein und lest die Bewertungen.'),
+ ('Wie finde ich die passende Band für meine Veranstaltung?', 'Hört euch Live-Mitschnitte an, nicht nur Studioaufnahmen. Fragt nach Referenzen und klärt früh, wer euer Ansprechpartner ist. Bei uns ist das Mickela persönlich.'),
+ ('Was kostet eine professionelle Live-Band?', 'Das hängt von Besetzung, Dauer und Ort ab. Die „ab“-Preise aller Pakete seht ihr im Anfrageformular. Danach bekommt ihr ein Angebot für eure Feier.'),
+ ('Live-Band oder DJ, was ist besser?', 'Eine Band schafft Momente, die ein DJ nicht schafft. Ein DJ spielt dafür ohne Pause. Mit unserem Paket Band + DJ habt ihr beides im Wechsel.'),
+ ('Welche Musikrichtungen spielt ICONICS?', 'Pop, Rock, Disco, Soul und aktuelle Charts, von den 70ern bis heute. Die komplette Setlist findet ihr auf der Musikseite.'),
+ ('Kann die Band flexibel in der Besetzung spielen?', 'Ja. Wir spielen als Duo, Trio, volle Band mit 5 bis 6 Musikern oder als Band + DJ. Auf Wunsch kommen Geige, Cello oder Saxofon dazu.'),
+ ('Was muss ich als Veranstalter bereitstellen?', 'Strom, genug Platz und, wenn möglich, einen Raum zum Umziehen. Die Tontechnik bringen wir mit.'),
+ ('Wie weit reist ICONICS für Auftritte?', 'Wir kommen aus Karlsruhe und spielen vor allem in Baden-Württemberg, der Pfalz und Hessen. Weitere Strecken sind auf Anfrage möglich, die Anfahrt steht dann im Angebot.'),
+ ('Wann sollte ich eine Live-Band buchen?', 'Für Hochzeiten und Sommertermine am besten 6 bis 12 Monate vorher. Für Firmenfeiern reichen oft ein paar Monate. Fragt trotzdem auch kurzfristig an.'),
+ ('Bietet ICONICS auch Moderation oder Ansagen an?', 'Ja, kurze Ansagen übernehmen wir gern, zum Beispiel zum Eröffnungstanz oder zum Buffet. Wir stimmen uns dafür mit eurer Hochzeitsplanung oder dem DJ ab.'),
+ ('Kann ICONICS auch die Technik bereitstellen?', 'Ja. Die Tontechnik ist in den Paketen enthalten. Licht bieten wir als Extra an.'),
+ ('Ist ICONICS für Business-Events geeignet?', 'Ja. Wir spielen auf Firmenfeiern, Galas, Jubiläen, Messen und Weihnachtsfeiern, unter anderem für TSG Hoffenheim und Sparkasse.'),
+ ('Wie passt sich die Band an das Eventformat an?', 'Beim Empfang leise und im Hintergrund, beim Dinner ruhig, zur Party laut. Programm, Lautstärke und Zeiten stimmen wir vorher mit euch ab.'),
+ ('Erhalte ich eine Rechnung für meine Buchhaltung?', 'Ja, ihr bekommt eine ordentliche Rechnung mit allen nötigen Angaben.'),
+ ('Erhalte ich ein Angebot vor der Buchung?', 'Ja. Nach eurer Anfrage bekommt ihr ein unverbindliches Angebot mit Besetzung, Technik, Anfahrt und Extras.'),
+ ('Wie groß sollte eine Band für Firmenfeiern sein?', 'Für einen Empfang reicht oft ein Duo oder Trio. Für eine Party mit vielen Gästen empfehlen wir die volle Band. Wir beraten euch gern.'),
+ ('Spielt ICONICS auch für internationale Gäste?', 'Ja. Der Großteil unseres Repertoires ist englischsprachig und international bekannt.'),
+ ('Gibt es Referenzen von Firmenkunden?', 'Ja, unter anderem TSG Hoffenheim und Sparkasse. Weitere Referenzen schicken wir euch auf Anfrage.'),
+ ('Arbeitet ICONICS mit Eventagenturen zusammen?', 'Ja. Wir stimmen Ablauf, Technik und Zeiten direkt mit Agentur, Location und Technikern ab.'),
+ ('Welche Musik spielt eine Hochzeitsband?', 'Zur Trauung ruhige, persönliche Songs, beim Sektempfang und Dinner entspannte Akustikmusik, abends Partyhits quer durch die Jahrzehnte. Die Setlist findet ihr auf der Musikseite.'),
+ ('Kann die Band auch zum Hochzeitstanz spielen?', 'Ja. Auf Wunsch studieren wir euren Song ein und spielen ihn live.'),
+ ('Ist Live-Musik auch in der Kirche möglich?', 'Ja. Für Kirche und freie Trauung eignet sich unser Duo besonders gut, weil es mit wenig Technik auskommt.'),
+ ('Wie groß sollte eine Hochzeitsband sein?', 'Zur Trauung und zum Sektempfang reicht meist ein Duo. Für die Party empfehlen wir die volle Band. Viele Paare kombinieren beides.'),
+ ('Geht die Band auf Musikwünsche ein?', 'Ja. Eure Wunschsongs besprechen wir vorher. Spontane Wünsche am Abend versuchen wir möglich zu machen.'),
+ ('Wie viele Sets spielt die Band auf einer Hochzeit?', 'Das richtet sich nach eurem Ablauf. Ab drei Sets spielen wir immer zu sechst. Den genauen Plan machen wir gemeinsam.'),
+ ('Wie viel Platz braucht eine Hochzeitsband?', 'Das hängt von der Besetzung ab. Ein Duo braucht wenig Platz, für die volle Band klären wir die Fläche vorher mit eurer Location.'),
+]
+FAQ[:] = [{'q': q, 'a': a} for q, a in _F]
+FAQ_GENERAL, FAQ_BUSINESS, FAQ_WEDDING = FAQ[:12], FAQ[12:20], FAQ[20:27]
+CITY_FAQ = [FAQ_WEDDING[i] for i in (0, 5, 6)]
+OFFERS['hochzeiten']['faq'] = FAQ_WEDDING; OFFERS['unternehmen']['faq'] = FAQ_BUSINESS; OFFERS['veranstaltungen']['faq'] = FAQ_GENERAL[:6]
