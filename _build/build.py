@@ -194,7 +194,7 @@ def faq_list(items):
     return '<div class="faq">' + ''.join(f'<details><summary>{f["q"]}</summary><p>{f["a"]}</p></details>' for f in items) + '</div>'
 
 def cta(h=URGENCY, lead='Erzählt uns in einer Minute, was ihr plant. Wir rufen euch innerhalb von 24 Stunden zurück.', pre=''):
-    return f'''<section class="cta" id="kontakt"><div class="wrap narrow"><span class="eyebrow">Rückruf innerhalb von 24 Stunden</span><h2>{h}</h2><p class="lead" style="margin-top:16px">{lead}</p>
+    return f'''<section class="cta bgimg" style="--bg:url(/assets/img/iconics-gala-buehne.webp)" id="kontakt"><div class="wrap narrow"><span class="eyebrow">Rückruf innerhalb von 24 Stunden</span><h2>{h}</h2><p class="lead" style="margin-top:16px">{lead}</p>
 <div class="btns">{btn_anfrage("Unverbindlich anfragen", pre)}<a class="btn ghost" href="{SITE["whatsapp"]}" target="_blank" rel="noopener">WhatsApp schreiben</a></div>
 <div class="contact-row"><a href="tel:{SITE["phone_link"]}">{SITE["phone"]}</a><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></div></div></section>'''
 
@@ -223,9 +223,12 @@ def home_hero():
 </div></section>
 <section class="usps"><div class="wrap">{usps}</div></section>'''
 
+def bgs(name):
+    return f' class="bgimg" style="--bg:url(/assets/img/{name}.webp)"'
+
 def pains():
     cards = ''.join(f'<div class="card pain"><h4>{t}</h4><p>{d}</p></div>' for t, d in PAINS)
-    return f'<section><div class="wrap">{sec_head("Kennt ihr das?", "Ihr sucht nicht irgendeine Band", "Sondern Musiker, auf die ihr euch an eurem wichtigsten Abend verlassen könnt.")}<div class="grid g4">{cards}</div><p class="center lead" style="margin-top:34px;color:var(--cream)">Genau dafür gibt es ICONICS.</p></div></section>'
+    return f'<section{bgs("iconics-band-buehne-publikum")}><div class="wrap">{sec_head("Kennt ihr das?", "Ihr sucht nicht irgendeine Band", "Sondern Musiker, auf die ihr euch an eurem wichtigsten Abend verlassen könnt.")}<div class="grid g4">{cards}</div><p class="center lead" style="margin-top:34px;color:var(--cream)">Genau dafür gibt es ICONICS.</p></div></section>'
 
 def build_home():
     body = home_hero()
@@ -233,7 +236,7 @@ def build_home():
     body += pains()
     body += f'''<section class="alt"><div class="wrap">{sec_head("Dein Event", "Für jeden Anlass die passende Besetzung", "Vom Duo bis zur Band mit DJ, in Karlsruhe, Stuttgart, Mannheim und überall in Deutschland.")}{event_cards()}</div></section>'''
     body += f'<section><div class="wrap">{leader_block(True)}</div></section>'
-    body += f'''<section class="alt" id="musik"><div class="wrap">{sec_head("Hör rein", "So klingt ICONICS live", "Legendäre Klassiker und aktuelle Hits, live gespielt.")}{videos()}<div class="btns" style="justify-content:center"><a class="btn ghost" href="{{R}}musik/">Mehr Videos & Setlist</a></div></div></section>'''
+    body += f'''<section{bgs("iconics-konfetti-live")} id="musik"><div class="wrap">{sec_head("Hör rein", "So klingt ICONICS live", "Legendäre Klassiker und aktuelle Hits, live gespielt.")}{videos()}<div class="btns" style="justify-content:center"><a class="btn ghost" href="{{R}}musik/">Mehr Videos & Setlist</a></div></div></section>'''
     body += f'<section id="ablauf"><div class="wrap">{sec_head("So einfach geht’s", "In 3 Schritten zu eurer Band")}{steps()}</div></section>'
     body += f'<section class="alt" id="bewertungen"><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials(3)}</div></section>'
     body += f'<section><div class="wrap narrow">{sec_head("FAQ", "Was ihr vorher wissen wollt")}{faq_list([FAQ[i] for i in HOME_FAQ])}<p class="center" style="margin-top:26px"><a href="{{R}}faq/">Alle Fragen ansehen →</a></p></div></section>'
@@ -257,7 +260,7 @@ def build_pakete():
 def build_offer(slug, o):
     body = hero(o['eyebrow'], o['h1'], o['intro'], o['img'], btn_anfrage('Jetzt anfragen', 'Hochzeit' if slug == 'hochzeiten' else 'Firmenevent' if slug == 'unternehmen' else '') + '<a class="btn ghost" href="#ablauf">Zum Ablauf</a>')
     body += '<section class="alt"><div class="wrap">' + sec_head('Unser Angebot', 'Musik für jeden Moment') + '<div class="grid g3">' + ''.join(f'<article class="card img">{img(i, t + " mit ICONICS")}<div class="in"><h3>{t}</h3><p>{d}</p></div></article>' for t, d, i in o['cards']) + '</div></div></section>'
-    body += '<section><div class="wrap">' + sec_head('Warum ICONICS', 'Drei Gründe') + '<div class="grid g3">' + ''.join(f'<div class="card"><span class="ico">★</span><h4>{t}</h4><p>{d}</p></div>' for t, d in o['adv']) + '</div></div></section>'
+    body += f'<section{bgs("iconics-festival-buehne")}><div class="wrap">' + sec_head('Warum ICONICS', 'Drei Gründe') + '<div class="grid g3">' + ''.join(f'<div class="card"><span class="ico">★</span><h4>{t}</h4><p>{d}</p></div>' for t, d in o['adv']) + '</div></div></section>'
     body += f'<section id="besetzung"><div class="wrap">{sec_head("Besetzungen", "Vom Duo bis zur großen Band", "Ihr wählt die Besetzung, die zu eurem Event passt. Für längere Abende kombinieren wir auch: Duo zur Trauung, Band zur Party.")}{lineup_cards()}</div></section>'
     body += f'<section class="alt" id="ablauf"><div class="wrap">{sec_head("Deine Buchung", "So einfach geht’s")}{steps()}</div></section>'
     body += f'<section><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials(3, slug == "hochzeiten")}</div></section>'
