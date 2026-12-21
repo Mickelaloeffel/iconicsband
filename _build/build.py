@@ -284,7 +284,7 @@ def build_musik():
     body = hero('Videos, Hörbeispiele & Setlist', 'Deine Musik', 'ICONICS steht für ikonische Songs, mitreißende Live-Performances und unvergessliche Momente. Unser Repertoire vereint Klassiker und aktuelle Hits, perfekt für jede Veranstaltung.', 'iconics-konfetti-live', '<a class="btn" href="#setlist">Zur Setlist</a>' + btn_anfrage('Jetzt anfragen', cls='btn ghost'))
     body += f'<section><div class="wrap">{sec_head("Schau mal rein", "Live-Mitschnitte")}{videos()}</div></section>'
     body += f'<section class="alt"><div class="wrap narrow">{sec_head("Hörbeispiele", "Studio-Sound von ICONICS")}{audio()}</div></section>'
-    body += f'''<section id="setlist"><div class="wrap">{sec_head("Deine Playlist", "Unsere Setlist", "Partykracher, emotionale Balladen oder dezente Hintergrundmusik: Finde deine Lieblingssongs. Wunschtitel studieren wir gerne für euch ein.")}
+    body += f'''<section id="setlist"><div class="wrap">{sec_head("Deine Playlist", "Unsere Setlist", "Partykracher, emotionale Balladen oder dezente Hintergrundmusik: Finde deine Lieblingssongs. Wunschtitel studieren wir gern für euch ein.")}
 <input id="setq" class="setsearch" type="search" placeholder="Song oder Künstler suchen …" aria-label="Setlist durchsuchen"><ul class="setlist">{songs}</ul>
 <div class="btns" style="justify-content:center"><a class="btn ghost" href="{SITE["spotify"]}" target="_blank" rel="noopener">Playlist auf Spotify</a></div></div></section>'''
     body += cta()

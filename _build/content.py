@@ -118,7 +118,7 @@ OFFERS = {
 CITIES = {
  'karlsruhe': {'name': 'Karlsruhe', 'img': 'iconics-das-fest-karlsruhe',
   'local_h': 'Karlsruhe ist unser Zuhause.',
-  'local': 'ICONICS ist in Karlsruhe zuhause. Für euch heißt das: kurze Wege, persönliche Vorgespräche und eine Band, die die Locations der Region kennt. Ob Trauung mit Blick aufs Schloss, Feier auf einem Weingut am Turmberg in Durlach oder Scheunenhochzeit im Umland: Wir bringen auf Wunsch die komplette Ton- und Lichttechnik mit und stimmen Aufbau und Ablauf direkt mit eurer Location ab.',
+  'local': 'ICONICS ist in Karlsruhe zu Hause. Für euch heißt das: kurze Wege, persönliche Vorgespräche und eine Band, die die Locations der Region kennt. Ob Trauung mit Blick aufs Schloss, Feier auf einem Weingut am Turmberg in Durlach oder Scheunenhochzeit im Umland: Wir bringen auf Wunsch die komplette Ton- und Lichttechnik mit und stimmen Aufbau und Ablauf direkt mit eurer Location ab.',
   'near': 'Durlach, Ettlingen, Bruchsal, Rastatt, Stutensee, Rheinstetten'},
  'mannheim': {'name': 'Mannheim', 'img': 'iconics-band-live-blau',
   'local_h': 'Mannheim: unsere musikalische Heimat.',
@@ -138,7 +138,7 @@ CITIES = {
   'near': 'Mannheim, Schwetzingen, Wiesloch, Leimen, Neckargemünd, Sinsheim'},
  'pforzheim': {'name': 'Pforzheim', 'img': 'iconics-band-see',
   'local_h': 'Pforzheim: Goldstadt am Tor zum Schwarzwald.',
-  'local': 'Zwischen Enz, Nordschwarzwald und Kraichgau gibt es wunderschöne Orte zum Heiraten, von der Gartenlocation bis zum festlichen Saal. Pforzheim liegt nur rund eine halbe Stunde von unserem Zuhause in Karlsruhe entfernt, ihr bekommt also eine Band aus der Region, die eure Location gerne vorab kennenlernt und den Abend mit euch Schritt für Schritt plant.',
+  'local': 'Zwischen Enz, Nordschwarzwald und Kraichgau gibt es wunderschöne Orte zum Heiraten, von der Gartenlocation bis zum festlichen Saal. Pforzheim liegt nur rund eine halbe Stunde von unserem Zuhause in Karlsruhe entfernt, ihr bekommt also eine Band aus der Region, die eure Location gern vorab kennenlernt und den Abend mit euch Schritt für Schritt plant.',
   'near': 'Mühlacker, Calw, Bad Liebenzell, Neuenbürg, Bretten, Bad Wildbad'},
 }
 
