@@ -317,3 +317,11 @@ footer .bottom{border-top:1px solid var(--line);margin-top:46px;padding-top:22px
 .quote.short blockquote{font-size:1.05rem;font-style:normal}
 .wname{display:flex;align-items:center;gap:8px}.wname .glogo svg{width:14px;height:14px}
 .quote.short .who small .stars{font-size:.75rem;letter-spacing:1px;margin-right:4px}
+/* Logos: besser lesbar, beim Drüberfahren größer und farbig */
+.logos{gap:28px 54px}
+.logos img{height:46px;opacity:.85;transition:transform .25s ease,filter .25s ease,opacity .25s ease}
+.logos img[alt="TSG Hoffenheim"],.logos img[alt="Das Fest Karlsruhe"]{height:58px}
+.logos img:hover{transform:scale(1.18);filter:none;opacity:1}
+.usps .wrap div{transition:transform .25s ease}
+.usps .wrap div:hover{transform:translateY(-3px)}
+@media(max-width:640px){.logos img{height:38px}.logos img[alt="TSG Hoffenheim"],.logos img[alt="Das Fest Karlsruhe"]{height:48px}}
