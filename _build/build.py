@@ -212,7 +212,7 @@ def home_hero():
     chips = ''.join(f'<span>{c}</span>' for c in CHIPS)
     opts = ''.join(f'<option>{o}</option>' for o in ["Hochzeit", "Firmenevent", "Geburtstag / Privatfeier", "Sonstiges Event"])
     usps = ''.join(f'<div><b>{t}</b><small>{d}</small></div>' for t, d in USPS)
-    return f'''<section class="hero center home">{img("iconics-das-fest-buehne-publikum", "ICONICS live auf der großen Bühne vor Publikum", lazy=False)}<div class="wrap">
+    return f'''<section class="hero center home">{img("iconics-raise-your-glass-poster", "ICONICS live: das Publikum hebt bei Raise Your Glass die Gläser", lazy=False)}<video class="hvid" autoplay muted loop playsinline preload="none" poster="{{R}}assets/img/iconics-raise-your-glass-poster.webp" aria-hidden="true"><source src="{{R}}assets/video/iconics-raise-your-glass-hero.mp4" type="video/mp4"></video><div class="wrap">
 <div class="chips">{chips}</div>
 <h1>Live-Band für Hochzeiten & Firmenfeiern</h1>
 <p class="lead">Vom Duo zur Trauung bis zur Partyband mit DJ. Aus Karlsruhe, für ganz Deutschland.</p>
