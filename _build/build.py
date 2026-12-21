@@ -237,7 +237,7 @@ def build_home():
     body += f'<section id="ablauf"><div class="wrap">{sec_head("So einfach geht’s", "In 3 Schritten zu eurer Band")}{steps()}</div></section>'
     body += f'<section class="alt" id="bewertungen"><div class="wrap">{sec_head("Stimmen", "Was Kunden sagen")}{testimonials(3)}</div></section>'
     body += f'<section><div class="wrap narrow">{sec_head("FAQ", "Was ihr vorher wissen wollt")}{faq_list([FAQ[i] for i in HOME_FAQ])}<p class="center" style="margin-top:26px"><a href="{{R}}faq/">Alle Fragen ansehen →</a></p></div></section>'
-    body += f'<section class="alt"><div class="wrap center">{sec_head("Wir kommen zu dir", "Zuhause in Karlsruhe, unterwegs in ganz Deutschland")}<div class="tags">' + ''.join(f'<a href="{{R}}hochzeitsband-{k}/">{c["name"]}</a>' for k, c in CITIES.items()) + '</div></div></section>'
+    body += f'<section class="alt"><div class="wrap center">{sec_head("Wir kommen zu dir", "Zu Hause in Karlsruhe, unterwegs in ganz Deutschland")}<div class="tags">' + ''.join(f'<a href="{{R}}hochzeitsband-{k}/">{c["name"]}</a>' for k, c in CITIES.items()) + '</div></div></section>'
     body += cta()
     page('', 'ICONICS – Live-Band für Hochzeiten, Firmenfeiern & Events in Karlsruhe',
          'Live-Band für Hochzeiten und Firmenfeiern aus Karlsruhe: vom Duo zur Trauung bis zur Partyband mit DJ. The Voice of Germany, 5-Sterne-Bewertungen, Rückruf in 24 Stunden.', body, '', [faq_schema([FAQ[i] for i in HOME_FAQ])])
