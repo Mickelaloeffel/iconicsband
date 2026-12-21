@@ -309,5 +309,5 @@ SHORT['Tim Zeller'] = '[…] Gerade Mickela, die Lead-Sängerin, ist für mich e
 SHORT['Chiara Rinck'] = 'Was für ein Abend! […] Tolle Live-Musik, mega Stimmung und einfach richtig gute Vibes. Diese Band weiß einfach, wie man einen Abend unvergesslich macht.'
 
 # FAQ-Preise automatisch aus PACKAGES (Preise nur an einer Stelle pflegen)
-_pp = ', '.join(f"{p['name'].replace('ICONICS ', '')} ab {p['price']}" for p in PACKAGES if p['price'])
+_pp = ', '.join(f"{p['id']} ab {p['price']}" for p in PACKAGES if p['price'])
 FAQ[3]['a'] = f"Das hängt von Besetzung, Dauer und Ort ab. Unsere Richtwerte: {_pp}. Die Band spielt mit 5 bis 6 Musikern, Tontechnik ist bei Band und Band + DJ inklusive. Dazu kommt die Anfahrt ab Karlsruhe. Nach eurer Anfrage bekommt ihr ein genaues Angebot."
