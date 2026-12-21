@@ -377,8 +377,7 @@ def build_extra():
     sm = ''.join(f'<url><loc>{SITE["url"]}/{p}</loc><lastmod>{TODAY}</lastmod></url>' for p in PAGES)
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
     open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE["url"]}/sitemap.xml\n')
-    # CNAME erst beim Domain-Umzug aktivieren:
-    # open(os.path.join(ROOT, 'CNAME'), 'w').write('iconicsband.de\n')
+    open(os.path.join(ROOT, 'CNAME'), 'w').write('iconicsband.de\n')
     open(os.path.join(ROOT, '.nojekyll'), 'w').write('')
 
 build_home()
