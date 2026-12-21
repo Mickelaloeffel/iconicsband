@@ -161,9 +161,11 @@ def team_block():
     return f'''<div class="split" style="align-items:start"><div><span class="eyebrow">Das Team</span><h2>Profis, auf die ihr euch verlassen könnt</h2><p class="lead" style="margin-top:16px">{TEAM_TEXT}</p><ul class="checks">{pts}</ul><p class="small" style="margin-top:18px">{TEAM_NOTE}</p></div><div class="gal">{gal}</div></div>'''
 
 def testimonials(n=6, wedding_first=False):
-    ts = TESTIMONIALS if wedding_first else [TESTIMONIALS[i] for i in (3, 4, 0, 2, 1, 5, 6, 7) if i < len(TESTIMONIALS)]
-    cards = ''.join(f'<figure class="quote"><span class="tag">{t["tag"]}</span><span class="stars" aria-label="5 von 5 Sternen">★★★★★</span><p>{t["text"]}</p><figcaption class="who">{t["who"]}</figcaption></figure>' for t in ts[:n])
-    return f'<div class="grid g3">{cards}</div><div class="btns" style="justify-content:center"><a class="btn ghost" href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">Alle Bewertungen auf Google</a></div>'
+    by = {t['who']: t for t in TESTIMONIALS}
+    ts = [by[w] for w in (REVIEW_ORDER_WEDDING if wedding_first else REVIEW_ORDER) if w in by]
+    g = '<span class="gsrc"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>Google-Bewertung</span>'
+    cards = ''.join(f'<figure class="quote"><span class="tag">{t["tag"]}</span><span class="stars" aria-label="5 von 5 Sternen">★★★★★</span><p>{t["text"]}</p><figcaption class="who">{t["who"]}{g}</figcaption></figure>' for t in ts[:n])
+    return f'<div class="grid g3">{cards}</div><div class="btns" style="justify-content:center"><a class="btn ghost" href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">Alle Bewertungen auf Google lesen</a></div>'
 
 def video(vid, title):
     return f'<div><div class="yt" data-id="{vid}" data-title="{e(title)}" role="button" tabindex="0" aria-label="Video abspielen: {e(title)}"><img src="{{R}}assets/img/yt-{vid}.jpg" alt="{e(title)}" loading="lazy"><div class="play"><span></span></div></div><p class="yt-cap">{title}</p><p class="yt-note">Beim Abspielen wird eine Verbindung zu YouTube hergestellt.</p></div>'

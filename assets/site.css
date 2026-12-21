@@ -301,3 +301,4 @@ footer .bottom{border-top:1px solid var(--line);margin-top:46px;padding-top:22px
 @media(max-width:1320px){.htel{display:none}}
 @media(max-width:1180px){.nav,.hcta{display:none}.burger{display:block}}
 .card.img img{object-position:50% 12%}
+.quote .who{display:flex;flex-direction:column;gap:4px}.gsrc{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:400;color:var(--muted)}

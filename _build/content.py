@@ -284,3 +284,10 @@ FAQ[:] = [{'q': q, 'a': a} for q, a in _F]
 FAQ_GENERAL, FAQ_BUSINESS, FAQ_WEDDING = FAQ[:12], FAQ[12:20], FAQ[20:27]
 CITY_FAQ = [FAQ_WEDDING[i] for i in (0, 5, 6)]
 OFFERS['hochzeiten']['faq'] = FAQ_WEDDING; OFFERS['unternehmen']['faq'] = FAQ_BUSINESS; OFFERS['veranstaltungen']['faq'] = FAQ_GENERAL[:6]
+
+# Nur noch echte Google-Bewertungen über ICONICS (Duo-Bewertungen mit Nico entfernt, Dez 2026)
+TESTIMONIALS = [t for t in TESTIMONIALS if 'Nico' not in t['text']]
+for t in TESTIMONIALS:
+    t['tag'] = t['tag'].replace(' · Google', '').replace('Google', '').strip() or 'Feier'
+REVIEW_ORDER = ['Tim Zeller', 'Chiara Rinck', 'Stefan Happich', 'Melissa B.', 'Phil Do', 'Annika Pierce-Saunderson']
+REVIEW_ORDER_WEDDING = ['Tim Zeller', 'Melissa B.', 'Chiara Rinck', 'Annika Pierce-Saunderson', 'Stefan Happich', 'Phil Do']
