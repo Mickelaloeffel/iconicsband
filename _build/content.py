@@ -343,3 +343,4 @@ AUSLAND_FAQ = [
  {'q': 'Welche Besetzung empfehlt ihr für eine Hochzeit im Ausland?', 'a': 'Für Trauung, Sektempfang und Dinner reicht oft das Duo, das reist am leichtesten. Wenn ihr eine richtige Party wollt, lohnt sich die volle Band. Wir beraten euch gern, was zu eurem Budget passt.'},
  {'q': 'Wie früh sollten wir anfragen?', 'a': 'So früh wie möglich, am besten 9 bis 12 Monate vorher. Dann lassen sich Flüge und Unterkünfte günstig planen.'},
 ]
+FAQ[2]['a'] = 'Hört euch Live-Mitschnitte an, nicht nur Studioaufnahmen, und fragt nach Referenzen. Achtet außerdem darauf, ob ihr eine feste Band bucht oder über eine Agentur vermittelt werdet. Bei Agenturen steht oft erst kurz vorher fest, welche Musiker kommen, und ein Teil eures Budgets geht an die Vermittlung. ICONICS bucht ihr direkt: ein eingespieltes Team, ein fester Sound und mit Mickela eine Ansprechpartnerin von der ersten Anfrage bis zum letzten Song. Ihr wisst also genau, was ihr bekommt.'
