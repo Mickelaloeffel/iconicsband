@@ -306,3 +306,9 @@ footer .bottom{border-top:1px solid var(--line);margin-top:46px;padding-top:22px
 .gbadge{display:flex;align-items:center;justify-content:center;gap:12px;margin:-18px auto 30px;color:var(--muted);font-size:.95rem;width:max-content;max-width:100%;flex-wrap:wrap}
 .gbadge b{font-size:2rem;color:var(--cream);font-weight:800}.gbadge .stars{color:var(--gold);letter-spacing:2px}
 .gbadge:hover span:last-child{color:var(--gold);text-decoration:underline}
+.quote.short{gap:16px}
+.qtop{display:flex;justify-content:space-between;align-items:center}
+.glogo svg{width:18px;height:18px}
+.quote.short blockquote{font-size:1.02rem}
+.quote.short .who{border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+.quote.short .who b{font-weight:600;color:var(--cream)}.quote.short .who small{color:var(--muted);font-size:.85rem}

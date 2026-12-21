@@ -302,3 +302,8 @@ SHORT = {
  'Annika Pierce-Saunderson': 'Verbreiten gute Laune, die Sängerin verbreitet eine Hammer Stimmung!',
 }
 GOOGLE_RATING = ('5,0', 7)  # Stand 21.12.2026
+REVIEW_CONTEXT = {'Tim Zeller': 'Mehrfach gebucht · Partyband', 'Chiara Rinck': 'ICONICS GALA 2026', 'Stefan Happich': 'Geburtstag · Band mit Zusatzset',
+                  'Melissa B.': 'Feier', 'Phil Do': 'ICONICS GALA 2026', 'Annika Pierce-Saunderson': 'Konzert'}
+SHORT['Stefan Happich'] = '[…] Vom Aufbau über Soundcheck war alles reibungslos. […] Schon mit dem ersten Lied haben sie uns in ihren Bann gezogen. […]'
+SHORT['Tim Zeller'] = '[…] Gerade Mickela, die Lead-Sängerin, ist für mich ein echter Star. […] Die Band ist perfekt aufeinander abgestimmt, hat sichtlich Spaß am Spielen und steckt damit das ganze Publikum an.'
+SHORT['Chiara Rinck'] = 'Was für ein Abend! […] Tolle Live-Musik, mega Stimmung und einfach richtig gute Vibes. Diese Band weiß einfach, wie man einen Abend unvergesslich macht.'
