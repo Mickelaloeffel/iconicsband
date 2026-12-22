@@ -352,3 +352,7 @@ footer .bottom{border-top:1px solid var(--line);margin-top:46px;padding-top:22px
 .hero.home .slogan{font-weight:800;text-transform:uppercase;letter-spacing:-.015em;line-height:1.12;color:var(--gold);font-size:clamp(2.1rem,5.4vw,3.6rem);margin:0;text-wrap:balance}
 .hero.home h1.kw{font-size:clamp(1.05rem,1.6vw,1.2rem);text-transform:none;letter-spacing:0;color:var(--cream);font-weight:600;line-height:1.4;margin:18px 0 4px}
 .hero.home h1.kw+.lead{margin-top:0}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:max(14px,.88rem);line-height:1.55;color:#cfc9bd;cursor:pointer;margin-top:6px}
+.consent input{flex:0 0 18px;width:18px;height:18px;margin:2px 0 0;accent-color:var(--gold);cursor:pointer}
+.consent span{flex:1}
+.consent a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}

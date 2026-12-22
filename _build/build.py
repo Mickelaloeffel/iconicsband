@@ -84,7 +84,7 @@ def modal(inline=False):
 <div class="fld"><label for="f-email">E-Mail *</label><input id="f-email" type="email" name="email" required autocomplete="email"></div>
 <div class="fld"><label for="f-quelle">Wie habt ihr uns gefunden?</label><select id="f-quelle" name="quelle"><option value="">Bitte wählen</option>{src}</select></div>
 <div class="fld"><label for="f-msg">Nachricht</label><textarea id="f-msg" name="nachricht" placeholder="Was ist euch wichtig? Wunschsongs, Ablauf, Fragen …"></textarea></div>
-<label class="small" style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" required style="margin-top:4px"> Ich habe die <a href="{{R}}datenschutz/" target="_blank">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden.</label>{nav(True, True)}</div>
+<label class="consent"><input type="checkbox" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. Mehr dazu in der <a href="{{R}}datenschutz/" target="_blank">Datenschutzerklärung</a>.</span></label>{nav(True, True)}</div>
 <div class="ws"><h3>Danke für eure Anfrage!</h3><p style="margin-top:12px">Wir melden uns innerhalb von 24 Stunden telefonisch bei euch. Eilig? Ruft direkt an: <a href="tel:{SITE["phone_link"]}">{SITE["phone"]}</a>.</p></div>
 </form></div></div>'''
 
