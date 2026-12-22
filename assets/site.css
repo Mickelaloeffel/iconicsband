@@ -348,3 +348,4 @@ footer .bottom{border-top:1px solid var(--line);margin-top:46px;padding-top:22px
 .micro.rating .glogo svg{width:16px;height:16px;display:block}
 @media(max-width:640px){.hero.home .proof{font-size:.68rem;letter-spacing:.18em;line-height:1.7}.hero.home .proof i{display:block;height:0;overflow:hidden;margin:0}}
 .micro.rating .mx{display:inline-flex;gap:10px}@media(max-width:640px){.micro.rating .mx{display:none}}
+.hero.home .lead strong{color:var(--cream);font-weight:600;display:block;margin-bottom:4px;font-size:1.12em}

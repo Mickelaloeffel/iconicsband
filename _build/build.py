@@ -218,9 +218,9 @@ def home_hero():
     opts = ''.join(f'<option>{o}</option>' for o in ["Hochzeit", "Firmenevent", "Geburtstag / Privatfeier", "Sonstiges Event"])
     usps = ''.join(f'<div><b>{t}</b><small>{d}</small></div>' for t, d in USPS)
     return f'''<section class="hero center home">{img("iconics-das-fest-buehne-publikum", "ICONICS live auf der großen Bühne vor Publikum", lazy=False)}<div class="wrap">
-<span class="eyebrow proof">Bekannt aus The Voice of Germany <i>·</i> Live auf Das Fest Karlsruhe</span>
-<h1>Live-Band für Hochzeiten & Firmenfeiern</h1>
-<p class="lead">Vom Duo zur Trauung bis zur Partyband mit DJ. Aus Karlsruhe, für Deutschland und das Ausland.</p>
+<span class="eyebrow proof">The Voice of Germany <i>·</i> Das Fest Karlsruhe</span>
+<h1>Dein Event. Deine Band.</h1>
+<p class="lead"><strong>Live-Band für Hochzeiten & Firmenfeiern.</strong> Vom Duo zur Trauung bis zur Partyband mit DJ, aus Karlsruhe für Deutschland und das Ausland.</p>
 <form class="dcheck" data-dcheck><label class="sr" for="dc-d">Datum</label><input id="dc-d" type="date" name="dc_datum" aria-label="Datum eures Events">
 <label class="sr" for="dc-a">Anlass</label><select id="dc-a" name="dc_anlass" aria-label="Anlass"><option value="">Anlass wählen</option>{opts}</select>
 <button class="btn gold" type="submit">Termin prüfen</button></form>
