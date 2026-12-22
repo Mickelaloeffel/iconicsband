@@ -349,3 +349,6 @@ footer .bottom{border-top:1px solid var(--line);margin-top:46px;padding-top:22px
 @media(max-width:640px){.hero.home .proof{font-size:.68rem;letter-spacing:.18em;line-height:1.7}.hero.home .proof i{display:block;height:0;overflow:hidden;margin:0}}
 .micro.rating .mx{display:inline-flex;gap:10px}@media(max-width:640px){.micro.rating .mx{display:none}}
 .hero.home .lead strong{color:var(--cream);font-weight:600;display:block;margin-bottom:4px;font-size:1.12em}
+.hero.home .slogan{font-weight:800;text-transform:uppercase;letter-spacing:-.015em;line-height:1.12;color:var(--gold);font-size:clamp(2.1rem,5.4vw,3.6rem);margin:0;text-wrap:balance}
+.hero.home h1.kw{font-size:clamp(1.05rem,1.6vw,1.2rem);text-transform:none;letter-spacing:0;color:var(--cream);font-weight:600;line-height:1.4;margin:18px 0 4px}
+.hero.home h1.kw+.lead{margin-top:0}
