@@ -49,7 +49,7 @@ M.querySelector('form').addEventListener('submit',async function(e){
   var d={name:val('name'),email:val('email'),telefon:val('telefon'),datum:val('datum'),anlass:'ICONICS – '+val('anlass'),quelle:val('quelle'),
     paketText:'ICONICS '+val('besetzung')+(vals('teile')?' | Extras: '+vals('teile'):''),budget:val('budget'),ort:val('ort'),region:'ICONICS-Website | gefunden über: '+(val('quelle')||'k. A.'),gaeste:val('gaeste'),
     nachricht:'[Anfrage über iconicsband.de] '+val('nachricht')};
-  try{var r=await fetch(M.dataset.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({source:'website',data:d})});
+  try{var r=await fetch(M.dataset.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({source:'iconics',data:d})});
     var j=await r.json();if(!j.ok)throw new Error(j.error||'Fehler');show(steps.length-1)}
   catch(err){m.className='msg err';m.innerHTML='Das hat leider nicht geklappt. Schreib uns direkt an <a href="mailto:info@iconicsband.de">info@iconicsband.de</a> oder per WhatsApp.';btn.disabled=false}
 });
