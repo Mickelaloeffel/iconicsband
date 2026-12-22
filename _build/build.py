@@ -211,18 +211,20 @@ def event_cards():
     return '<div class="grid g3">' + ''.join(f'<div class="card gold"><h3>{t}</h3><p>{d}</p><a class="btn" href="{{R}}{u}">Zum Angebot →</a></div>' for t, d, u, _ in data) + '</div>'
 
 # ---------- Seiten ----------
+GLOGO_HERO = '<span class="glogo" title="Google-Bewertung"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg></span>'
+
 def home_hero():
     chips = ''.join(f'<span>{c}</span>' for c in CHIPS)
     opts = ''.join(f'<option>{o}</option>' for o in ["Hochzeit", "Firmenevent", "Geburtstag / Privatfeier", "Sonstiges Event"])
     usps = ''.join(f'<div><b>{t}</b><small>{d}</small></div>' for t, d in USPS)
     return f'''<section class="hero center home">{img("iconics-das-fest-buehne-publikum", "ICONICS live auf der großen Bühne vor Publikum", lazy=False)}<div class="wrap">
-<div class="chips">{chips}</div>
+<span class="eyebrow proof">Bekannt aus The Voice of Germany <i>·</i> Live auf Das Fest Karlsruhe</span>
 <h1>Live-Band für Hochzeiten & Firmenfeiern</h1>
-<p class="lead">Vom Duo zur Trauung bis zur Partyband mit DJ. Aus Karlsruhe, für ganz Deutschland und das Ausland.</p>
+<p class="lead">Vom Duo zur Trauung bis zur Partyband mit DJ. Aus Karlsruhe, für Deutschland und das Ausland.</p>
 <form class="dcheck" data-dcheck><label class="sr" for="dc-d">Datum</label><input id="dc-d" type="date" name="dc_datum" aria-label="Datum eures Events">
 <label class="sr" for="dc-a">Anlass</label><select id="dc-a" name="dc_anlass" aria-label="Anlass"><option value="">Anlass wählen</option>{opts}</select>
 <button class="btn gold" type="submit">Termin prüfen</button></form>
-<p class="micro">Unverbindlich · Rückruf innerhalb von 24 Stunden · <a href="#musik">oder erst reinhören</a></p>
+<p class="micro rating"><a href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">{GLOGO_HERO}<span class="stars" aria-hidden="true">★★★★★</span> 5,0 auf Google</a><span class="mx"><i>·</i> Unverbindlich <i>·</i> Rückruf in 24 Stunden</span></p>
 </div></section>
 <section class="usps"><div class="wrap">{usps}</div></section>'''
 

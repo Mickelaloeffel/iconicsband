@@ -336,3 +336,15 @@ footer .bottom{border-top:1px solid var(--line);margin-top:46px;padding-top:22px
 @media(max-width:760px),(prefers-reduced-motion:reduce){.hero>video.hvid{display:none}}
 .hero>img[src*="das-fest-karlsruhe"]{object-position:50% 45%}
 .hero>img[src*="band-gold-buehne"]{object-position:50% 15%}
+/* Hero: Beweiszeile + Bewertung */
+.hero.home .proof{color:var(--pink);font-size:.78rem;letter-spacing:.26em;margin-bottom:18px}
+.hero.home .proof i{font-style:normal;color:var(--gold);margin:0 .5em}
+.hero .lead{text-wrap:balance}h1,h2{text-wrap:balance}
+.micro.rating{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px}
+.micro.rating a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--cream);font-weight:500}
+.micro.rating a:hover{color:var(--gold)}
+.micro.rating .stars{color:var(--gold);letter-spacing:2px}
+.micro.rating i{font-style:normal;color:var(--pink)}
+.micro.rating .glogo svg{width:16px;height:16px;display:block}
+@media(max-width:640px){.hero.home .proof{font-size:.68rem;letter-spacing:.18em;line-height:1.7}.hero.home .proof i{display:block;height:0;overflow:hidden;margin:0}}
+.micro.rating .mx{display:inline-flex;gap:10px}@media(max-width:640px){.micro.rating .mx{display:none}}
